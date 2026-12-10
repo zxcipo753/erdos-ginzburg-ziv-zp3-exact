@@ -1,7 +1,7 @@
 # Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of $\mathbb{Z}_p^3$ for Large Primes
 
 **Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`) and Peiwei Wu  
-**Zenodo Preprint:** [10.5281/zenodo.25055994](https://doi.org/10.5281/zenodo.25055994) (Concept DOI: [10.5281/zenodo.25055993](https://doi.org/10.5281/zenodo.25055993))
+**Zenodo Preprint:** [10.5281/zenodo.25058532](https://doi.org/10.5281/zenodo.25058532) (Concept DOI: [10.5281/zenodo.25055993](https://doi.org/10.5281/zenodo.25055993))
 
 ## Main Results
 
@@ -14,15 +14,30 @@
 ## Repository Contents
 
 - `egz_zp3_exact.tex` / `egz_zp3_exact.pdf` — Complete manuscript.
-- `verify.py` — Standalone pure-Python verification script (standard library only, exact integer and rational arithmetic) certifying all twelve bounded maximal hollow 3-polytopes (42/42 admissible 9-sets project onto $D$, $\max_K |K \cap \mathbb{Z}^3| = 23$), planar capacitated checks, exact zonotope/lattice witness tests, and exhaustive finite-field deficit-absorption checks for $p = 5, 7$.
+- `verify.py` — Standalone pure-Python verification script (standard library only, exact integer and rational arithmetic) certifying all twelve bounded maximal hollow 3-polytopes (42/42 admissible 9-sets project onto $D$, $\max_K |K \cap \mathbb{Z}^3| = 23$), planar capacitated checks (2,133 non-$D$ half-integer configurations), exact zonotope/lattice witness tests, and exhaustive finite-field deficit-absorption checks for $p = 5, 7$.
+- `lean/` — Self-contained pure-kernel **Lean 4.35.0** formalization (`EGZ3D`, 7 Lean files, 5,858 lines, **zero Mathlib dependency**, zero `sorry`, zero custom axioms, zero `native_decide`, axiom footprints strictly within `{propext, Classical.choice, Quot.sound}`):
+  - `lean/EGZ3D/SpecGate.lean` — Transparent, human-auditable top-level specifications over exact integer arithmetic.
+  - `lean/EGZ3D/AKW12Certs.lean` & `lean/EGZ3D/AKW12Models.lean` — Complete pure-kernel certification of all 12 AKW maximal integral lattice-free 3-polytopes (exact facets, unbounded $\mathbb{Z}^3$ lattice-point completeness, vertex minimality with no redundant vertices, maximal hollowness, all 66 pairwise unimodular inequivalences, and exhaustion showing all 42 admissible 9-sets are affine prism copies satisfying the side identity $B_{ij}^+ + B_{ij}^- = A_i + A_j$, with 0 non-prism witnesses).
+  - `lean/EGZ3D/PlanarCapacitated.lean` — Arbitrary-denominator planar capacitated theorem on $L_7 = D \cup \{(2,2)\}$, exact count of 2,133 non-$D$ half-integer configurations, and discrete geometric core of Lemma 3.1 and Theorem 4.
+  - `lean/EGZ3D/AbsorptionAndLocal.lean` — Algebraic gain-$\ge 3/2$ vertex absorption estimates (Lemma 5.1 & Theorem 5), exact strict-witness and counterexample certificates (including all 27 half-weight prism absorption instances), Section 2 defect/budget bounds, the full General Deficit Absorption Lemma (Lemma 2.2) for all $p \ge 2$ and $1 \le R \le (p+1)/2$, and the odd-modulus lower bound certifying $s(C_n^3) \ge 9n - 8$ and $\eta(C_n^3) \ge 8n - 7$.
+  - `lean/EGZ3D/Audit.lean` — Definitional (`rfl`) spec-gate locks and `#print axioms` audit for all 34 target theorems.
+  - `lean/check_lean.py` & `lean/audit_report.json` — Standalone multi-kernel verifier reproducing `lake --wfail build`, `#print axioms`, `leanexport` (4,506 exported declarations), `leanchecker`, `leanchecker-paranoid`, `leanchecker --fresh`, and the independent Rust kernel `nanoda_bin` (4,901 checked declarations, 0 errors).
+  - *Scope boundary:* The topological compactness, real-limit extraction, and finite-group Fourier-analytic steps (Sections 3, 5, and 6) remain in the prose manuscript.
 - `CITATION.cff`, `.zenodo.json`, `LICENSE`, `SHA256SUMS.txt` — Release metadata and checksums.
 
 ## Running Verification
 
+### Python exact-integer verifier
 ```bash
 python3 verify.py
 ```
 
+### Lean 4.35.0 & multi-kernel (`nanoda_bin`) audit
+```bash
+cd lean
+python3 check_lean.py --fresh --json-out audit_report.json
+```
+
 ## Author Contributions and Use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.

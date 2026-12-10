@@ -1,0 +1,11 @@
+name = "egz3d"
+version = "0.1.0"
+defaultTargets = ["EGZ3D"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "EGZ3D"

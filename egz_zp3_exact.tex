@@ -619,9 +619,11 @@ models \(K\) of \cite{AWW,AKW}, form \(L=K\cap\Z^3\). Test nine-element
 subsets of \(L\), forbidding a collinear triple, five coplanar points,
 and a coplanar quadruple for which no disjoint pairing gives parallel
 segments. Call the nines passing these incidence tests admissible.
-The finite certificate \texttt{verify.py} checks that \emph{every}
-admissible nine is contained in the inverse image of \(D\) under a
-surjective affine lattice map. Here and below this reported exact
+The finite certificate \texttt{verify.py}---and independently the
+pure-kernel Lean~4.35.0 module \texttt{EGZ3D.AKW12Models}---checks
+that \emph{every} admissible nine is contained in the inverse image of
+\(D\) under a surjective affine lattice map (and satisfies the side
+identity~\eqref{eq:sideidentity}). Here and below this reported exact
 enumeration is used as a finite input. Its tests can equivalently be
 specified as follows.
 
@@ -1364,8 +1366,46 @@ odd-exponent lower construction gives equality; for \(n=1\) the
 formula holds directly.
 \end{proof}
 
+\paragraph{Formal verification.}
+In addition to the standalone script \texttt{verify.py}, the finite,
+combinatorial, and algebraic cores of the proof are independently
+formalized in a self-contained Lean~4.35.0 package (\texttt{lean/},
+seven source files, 5{,}858 lines, with no Mathlib dependency). Every
+top-level specification is stated over exact integer arithmetic in
+\texttt{EGZ3D.SpecGate} and locked definitionally by \texttt{rfl} in
+\texttt{EGZ3D.Audit}. Within the pure Lean kernel---using only the
+standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}},
+with zero \texttt{sorry}, zero custom axioms, and zero
+\texttt{native\_decide}---the formalization proves: (i) the complete
+Section~\ref{sec:unit} certificate for all twelve maximal integral
+lattice-free three-polytopes of \cite{AKW} (exact facets, unbounded
+lattice-point completeness in \(\Z^3\), vertex minimality with no
+redundant vertices, maximal hollowness, all \(66\) pairwise unimodular
+inequivalences, and the exhaustion showing that all \(42\) admissible
+nines satisfy both a saturated projection onto \(D\) and the side
+identity~\eqref{eq:sideidentity}, with zero non-prism witnesses);
+(ii) the arbitrary-denominator planar capacitated theorem on
+\(L_7=D\cup\{(2,2)\}\) together with the exact count of \(2{,}133\)
+non-\(D\) half-integer configurations and the discrete geometric core
+of Lemma~\ref{lem:hollowpolygon} and Theorem~\ref{thm:planar};
+(iii) the algebraic gain-\(\ge 3/2\) vertex absorption estimates of
+Lemma~\ref{lem:gain} and Theorem~\ref{thm:lattice} together with exact
+strict-witness and counterexample certificates (including all \(27\)
+half-weight prism absorption instances); and (iv) the Section~2 defect
+and budget inequalities, the full General Deficit Absorption Lemma
+(Lemma~\ref{lem:defabs}) for every \(p\ge 2\) and
+\(1\le R\le (p+1)/2\), and the odd-modulus lower bound for
+\(X(\mathbf d)\) certifying \(s(C_n^3)\ge 9n-8\) and
+\(\eta(C_n^3)\ge 8n-7\). The topological compactness, real-limit
+extraction, and finite-group Fourier-analytic arguments in Sections~3,
+5, and~6 remain in the prose proof above. The complete proof export
+(\(4{,}506\) exported declarations) passes \texttt{lake --wfail build},
+\texttt{leanchecker}, \texttt{leanchecker-paranoid},
+\texttt{leanchecker --fresh}, and the independent Rust kernel
+\texttt{nanoda\_bin} (\(4{,}901\) checked declarations, zero errors).
+
 \section*{Author Contributions and Use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begingroup
 \small

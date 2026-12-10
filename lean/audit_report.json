@@ -1,0 +1,229 @@
+{
+  "file_count": 7,
+  "total_lines": 5858,
+  "per_file_lines": {
+    "EGZ3D.lean": 8,
+    "EGZ3D/AKW12Certs.lean": 1369,
+    "EGZ3D/AKW12Models.lean": 1548,
+    "EGZ3D/AbsorptionAndLocal.lean": 1628,
+    "EGZ3D/Audit.lean": 124,
+    "EGZ3D/PlanarCapacitated.lean": 640,
+    "EGZ3D/SpecGate.lean": 541
+  },
+  "build_seconds": 60.63,
+  "axioms": {
+    "EGZ3D.Audit.verified_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.statement_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.akw12_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.planar_continuous_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.planar_half_int_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.planar_discrete_spec_rfl": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.vertex_absorption_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.lattice_certificates_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.local_stability_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AKW12Models.akw12_pairwise_inequiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AKW12Models.akw12_models_verified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AKW12Models.akw12_all_42_enumerated_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.planar_L7_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.planar_L7_half_integer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.hollow_polygon_chord_classification": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.five_lattice_points_midpoint_pigeonhole": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.width_one_planar_mass_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.marker_replacement_strict_increase": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.PlanarCapacitated.planar_discrete_core": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.vertex_absorption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.deleted_pile_two_point_no_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.height_noise_99_100_has_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.tiny_height_noise_no_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.half_weight_27_instances_have_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.partial_replacement_before_no_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.partial_replacement_after_has_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.lattice_certificates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.general_deficit_absorption_lemma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.prism_p_hollow_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.AbsorptionAndLocal.local_stability_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EGZ3D.Audit.verified_counts_bundle": [],
+    "EGZ3D.AKW12Models.akw12_valid_counts_eq": [],
+    "EGZ3D.AKW12Models.akw12_vertex_and_lattice_stats": [],
+    "EGZ3D.PlanarCapacitated.planar_L7_nonD_count": []
+  },
+  "export": {
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "bytes": 35769595,
+    "lines": 709550,
+    "sha256": "b6df8e0c44a6aa675e920f1d9e48c1c423fa154d28c18f769eaa44d3e3c78639",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets": [
+      "EGZ3D.AKW12Models.akw12_all_42_enumerated_valid",
+      "EGZ3D.AKW12Models.akw12_models_verified",
+      "EGZ3D.AKW12Models.akw12_pairwise_inequiv",
+      "EGZ3D.AKW12Models.akw12_valid_counts_eq",
+      "EGZ3D.AKW12Models.akw12_vertex_and_lattice_stats",
+      "EGZ3D.AbsorptionAndLocal.deleted_pile_two_point_no_witness",
+      "EGZ3D.AbsorptionAndLocal.general_deficit_absorption_lemma",
+      "EGZ3D.AbsorptionAndLocal.half_weight_27_instances_have_witness",
+      "EGZ3D.AbsorptionAndLocal.height_noise_99_100_has_witness",
+      "EGZ3D.AbsorptionAndLocal.lattice_certificates",
+      "EGZ3D.AbsorptionAndLocal.local_stability_core",
+      "EGZ3D.AbsorptionAndLocal.partial_replacement_after_has_witness",
+      "EGZ3D.AbsorptionAndLocal.partial_replacement_before_no_witness",
+      "EGZ3D.AbsorptionAndLocal.prism_p_hollow_lower_bound",
+      "EGZ3D.AbsorptionAndLocal.tiny_height_noise_no_witness",
+      "EGZ3D.AbsorptionAndLocal.vertex_absorption",
+      "EGZ3D.Audit.akw12_spec_rfl",
+      "EGZ3D.Audit.lattice_certificates_spec_rfl",
+      "EGZ3D.Audit.local_stability_spec_rfl",
+      "EGZ3D.Audit.planar_continuous_spec_rfl",
+      "EGZ3D.Audit.planar_discrete_spec_rfl",
+      "EGZ3D.Audit.planar_half_int_spec_rfl",
+      "EGZ3D.Audit.statement_rfl",
+      "EGZ3D.Audit.verified_bundle",
+      "EGZ3D.Audit.verified_counts_bundle",
+      "EGZ3D.Audit.vertex_absorption_spec_rfl",
+      "EGZ3D.PlanarCapacitated.five_lattice_points_midpoint_pigeonhole",
+      "EGZ3D.PlanarCapacitated.hollow_polygon_chord_classification",
+      "EGZ3D.PlanarCapacitated.marker_replacement_strict_increase",
+      "EGZ3D.PlanarCapacitated.planar_L7_continuous",
+      "EGZ3D.PlanarCapacitated.planar_L7_half_integer",
+      "EGZ3D.PlanarCapacitated.planar_L7_nonD_count",
+      "EGZ3D.PlanarCapacitated.planar_discrete_core",
+      "EGZ3D.PlanarCapacitated.width_one_planar_mass_bound"
+    ],
+    "decl_counts": {
+      "inductive": 169,
+      "def": 1744,
+      "thm": 2584,
+      "axiom": 3,
+      "quot": 4,
+      "opaque": 2
+    },
+    "total_exported_decls": 4506,
+    "export_seconds": 3.01
+  },
+  "leanchecker_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_seconds": 40.39,
+  "leanchecker_paranoid_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_paranoid_seconds": 62.67,
+  "leanchecker_fresh": "exit 0",
+  "leanchecker_fresh_seconds": 114.01,
+  "nanoda_bin": "Checked 4901 declarations with no errors",
+  "nanoda_seconds": 22.13,
+  "elapsed_seconds": 304.49
+}

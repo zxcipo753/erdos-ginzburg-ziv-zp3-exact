@@ -1,0 +1,6 @@
+.lake/
+*.export
+*.ndjson
+*.ndjson.gz
+__pycache__/
+.DS_Store

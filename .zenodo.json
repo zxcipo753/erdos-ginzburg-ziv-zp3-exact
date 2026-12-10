@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-10",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "access_right": "open",
   "license": "cc-by-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We determine the exact Erdős–Ginzburg–Ziv constant s(Z_p^3) = 9p - 8 and the exact short zero-sum constant eta(Z_p^3) = 8p - 7 for all sufficiently large primes p >= p_0. By standard multiplicative induction together with the known evaluations s(Z_3^3) = 19 and s(Z_5^3) = 37, it follows that s(Z_n^3) = 9n - 8 for every positive integer n whose prime divisors all lie in {3, 5} union {p >= p_0}. The proof combines three components: (1) an effective local stability theorem for all primes p >= 2000 ruling out any p-zero-sum-free sequence of length 9p - 8 with at least (9 - 1/1000)p terms in an affine triangular prism pi^{-1}(D), established via one-dimensional inverse EGZ stability, a general multi-outlier deficit absorption lemma, and the unrestricted covering identity (p-1)X(d) = F_p^3; (2) a window-independent uniform weighted stability theorem over Z^3 with quantitative gain >= 3/2 (yielding outlier mass <= 2 delta), proved via slice-flatness compactness, a planar capacitated theorem, ambient-lattice descent, and an exact-integer verification over the twelve bounded maximal hollow integral 3-polytopes of Averkov–Krümpelmann–Weltge; and (3) a direct finite-group interior-chart compactness lift stepping through chart ranks r = 0, 1, 2, 3 via elementary moves, truncated group-algebra density, and Parseval averaging.",
+  "description": "We determine the exact Erdős–Ginzburg–Ziv constant s(Z_p^3) = 9p - 8 and the exact short zero-sum constant eta(Z_p^3) = 8p - 7 for all sufficiently large primes p >= p_0. By standard multiplicative induction together with the known evaluations s(Z_3^3) = 19 and s(Z_5^3) = 37, it follows that s(Z_n^3) = 9n - 8 for every positive integer n whose prime divisors all lie in {3, 5} union {p >= p_0}. The proof combines three components: (1) an effective local stability theorem for all primes p >= 2000 ruling out any p-zero-sum-free sequence of length 9p - 8 with at least (9 - 1/1000)p terms in an affine triangular prism pi^{-1}(D), established via one-dimensional inverse cyclic stability, a general multi-outlier deficit absorption lemma for all p >= 2 and 1 <= R <= (p+1)/2, and the unrestricted covering identity (p-1)X(d) = F_p^3; (2) a window-independent uniform weighted stability theorem over Z^3 with quantitative vertex absorption gain >= 3/2 (yielding outlier mass <= 2 delta), proved via slice-flatness compactness, an arbitrary-denominator planar capacitated theorem, ambient-lattice descent, and an exact-integer exhaustion over the twelve bounded maximal hollow integral 3-polytopes of Averkov–Krümpelmann–Weltge (including vertex minimality, all 66 pairwise unimodular inequivalences, and all 42 admissible prismatic nines); and (3) a direct finite-group interior-chart compactness lift stepping through chart ranks r = 0, 1, 2, 3 via elementary moves, truncated group-algebra density, and Parseval averaging.",
   "keywords": [
     "Erdős-Ginzburg-Ziv constant",
     "zero-sum problems",
