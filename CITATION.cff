@@ -2,9 +2,17 @@ cff-version: 1.2.0
 message: "If you use this manuscript or verification script, please cite it as below."
 title: "Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of Z_p^3 for Large Primes"
 version: "1.0.0"
+doi: "10.5281/zenodo.25055994"
 date-released: "2026-12-10"
 license: "MIT"
 repository-code: "https://github.com/zxcipo753/erdos-ginzburg-ziv-zp3-exact"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25055994"
+    description: "Zenodo version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25055993"
+    description: "Zenodo concept DOI (all versions)"
 authors:
   - family-names: "Peng"
     given-names: "Qian"

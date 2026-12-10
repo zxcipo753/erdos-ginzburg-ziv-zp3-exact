@@ -1,6 +1,7 @@
 # Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of $\mathbb{Z}_p^3$ for Large Primes
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`) and Peiwei Wu
+**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`) and Peiwei Wu  
+**Zenodo Preprint:** [10.5281/zenodo.25055994](https://doi.org/10.5281/zenodo.25055994) (Concept DOI: [10.5281/zenodo.25055993](https://doi.org/10.5281/zenodo.25055993))
 
 ## Main Results
 
