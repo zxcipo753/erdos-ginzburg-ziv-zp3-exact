@@ -1,43 +1,59 @@
-# Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of $\mathbb{Z}_p^3$ for Large Primes
+# Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of $\mathbb Z_p^3$ for Large Primes
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`) and Peiwei Wu  
-**Zenodo Preprint:** [10.5281/zenodo.25058532](https://doi.org/10.5281/zenodo.25058532) (Concept DOI: [10.5281/zenodo.25055993](https://doi.org/10.5281/zenodo.25055993))
+Qian Peng (corresponding author, qianpeng@student.unimelb.edu.au) and Peiwei Wu. [Qian Peng’s ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu’s ORCID](https://orcid.org/0009-0008-3096-1669)
 
-## Main Results
+[Manuscript PDF](egz_zp3_exact.pdf) · [LaTeX source](egz_zp3_exact.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25055993) · [Earlier deposited manuscript](https://doi.org/10.5281/zenodo.25058532)
 
-- **Exact Rank-Three Constants for Large Primes:** There exists an ineffective threshold $p_0$ such that for every prime $p \ge p_0$,
-  $$s(\mathbb{Z}_p^3) = 9p - 8 \qquad \text{and} \qquad \eta(\mathbb{Z}_p^3) = 8p - 7.$$
-- **Odd Composite Exponents:** Combining this with the known small-prime evaluations $s(\mathbb{Z}_3^3) = 19$ and $s(\mathbb{Z}_5^3) = 37$ and multiplicative subgroup induction yields $s(\mathbb{Z}_n^3) = 9n - 8$ for every positive integer $n$ whose prime divisors all lie in $\{3, 5\} \cup \{p \ge p_0\}$.
-- **Effective Local Stability ($p \ge 2000$):** No $p$-zero-sum-free sequence of length $9p - 8$ in $\mathbb{F}_p^3$ places at least $(9 - 1/1000)p$ terms inside any affine triangular prism $\pi^{-1}(D)$ ($D = 2\Delta_2 \cap \mathbb{Z}^2$), established via a general multi-outlier deficit absorption lemma valid in arbitrary dimension $d$ and the unrestricted sumset identity $(p-1)X(\mathbf{d}) = \mathbb{F}_p^3$.
-- **Window-Independent Weighted Stability & Direct Finite-Group Lift:** Proved via slice-flatness compactness over $\mathbb{Z}^3$, a planar capacitated theorem, exact-mass weight rounding, ambient-lattice descent, quantitative vertex absorption with gain $\ge 3/2$, an exact-integer certificate over the twelve bounded maximal hollow integral 3-polytopes of Averkov–Krümpelmann–Weltge, and a direct finite-group interior-chart compactness lift stepping through chart ranks $r = 0, 1, 2, 3$.
+## Results
 
-## Repository Contents
+Write $C_n=\mathbb Z/n\mathbb Z$. The constants $s(G)$ and $\eta(G)$ force a zero-sum subsequence of length equal to the exponent of $G$, or of positive length at most that exponent, respectively. Repetitions are allowed and subsequences are indexed.
 
-- `egz_zp3_exact.tex` / `egz_zp3_exact.pdf` — Complete manuscript.
-- `verify.py` — Standalone pure-Python verification script (standard library only, exact integer and rational arithmetic) certifying all twelve bounded maximal hollow 3-polytopes (42/42 admissible 9-sets project onto $D$, $\max_K |K \cap \mathbb{Z}^3| = 23$), planar capacitated checks (2,133 non-$D$ half-integer configurations), exact zonotope/lattice witness tests, and exhaustive finite-field deficit-absorption checks for $p = 5, 7$.
-- `lean/` — Self-contained pure-kernel **Lean 4.35.0** formalization (`EGZ3D`, 7 Lean files, 5,858 lines, **zero Mathlib dependency**, zero `sorry`, zero custom axioms, zero `native_decide`, axiom footprints strictly within `{propext, Classical.choice, Quot.sound}`):
-  - `lean/EGZ3D/SpecGate.lean` — Transparent, human-auditable top-level specifications over exact integer arithmetic.
-  - `lean/EGZ3D/AKW12Certs.lean` & `lean/EGZ3D/AKW12Models.lean` — Complete pure-kernel certification of all 12 AKW maximal integral lattice-free 3-polytopes (exact facets, unbounded $\mathbb{Z}^3$ lattice-point completeness, vertex minimality with no redundant vertices, maximal hollowness, all 66 pairwise unimodular inequivalences, and exhaustion showing all 42 admissible 9-sets are affine prism copies satisfying the side identity $B_{ij}^+ + B_{ij}^- = A_i + A_j$, with 0 non-prism witnesses).
-  - `lean/EGZ3D/PlanarCapacitated.lean` — Arbitrary-denominator planar capacitated theorem on $L_7 = D \cup \{(2,2)\}$, exact count of 2,133 non-$D$ half-integer configurations, and discrete geometric core of Lemma 3.1 and Theorem 4.
-  - `lean/EGZ3D/AbsorptionAndLocal.lean` — Algebraic gain-$\ge 3/2$ vertex absorption estimates (Lemma 5.1 & Theorem 5), exact strict-witness and counterexample certificates (including all 27 half-weight prism absorption instances), Section 2 defect/budget bounds, the full General Deficit Absorption Lemma (Lemma 2.2) for all $p \ge 2$ and $1 \le R \le (p+1)/2$, and the odd-modulus lower bound certifying $s(C_n^3) \ge 9n - 8$ and $\eta(C_n^3) \ge 8n - 7$.
-  - `lean/EGZ3D/Audit.lean` — Definitional (`rfl`) spec-gate locks and `#print axioms` audit for all 34 target theorems.
-  - `lean/check_lean.py` & `lean/audit_report.json` — Standalone multi-kernel verifier reproducing `lake --wfail build`, `#print axioms`, `leanexport` (4,506 exported declarations), `leanchecker`, `leanchecker-paranoid`, `leanchecker --fresh`, and the independent Rust kernel `nanoda_bin` (4,901 checked declarations, 0 errors).
-  - *Scope boundary:* The topological compactness, real-limit extraction, and finite-group Fourier-analytic steps (Sections 3, 5, and 6) remain in the prose manuscript.
-- `CITATION.cff`, `.zenodo.json`, `LICENSE`, `SHA256SUMS.txt` — Release metadata and checksums.
+- **Exact constants.** For every prime $p\ge p_0=2^{10^{13}}$, the paper proves $s(C_p^3)=9p-8$ and $\eta(C_p^3)=8p-7$. Subgroup induction gives $s(C_n^3)=9n-8$ whenever every prime divisor of $n$ lies in $\{3,5\}\cup\{p:p\ge p_0\}$. The input $s(C_5^3)=37$ is Proposition 5.6 of [Gao, Hou, Schmid, and Thangadurai](https://math.colgate.edu/~integers/h21/h21.pdf#page=16).
+- **Local stability.** Let $p\ge11$ be prime and $S$ have $9p-8$ terms. If $r$ terms lie outside the inverse image of the triangular base $D=2\Delta_2\cap\mathbb Z^2$ under an affine surjection, then $66r\le p+59$ forces a $p$-term zero-sum. In particular the conclusion holds for $p\ge2000$ when at least $(9-1/1000)p$ terms lie over $D$. The proof combines an inverse cyclic estimate, the covering identity $(p-1)X(\mathbf d)=\mathbb F_p^3$, and simultaneous absorption of several exceptional terms.
+- **Effective lattice stability and the finite-group lift.** A rank-three weighted table with atom cap one, no strict witness, and ambient hollow capped interior has mass at most nine. At deficit $0\le\delta\le2^{-4{,}000{,}000}$ it has a prismatic nine with each weight greater than $3/4$ and outside mass at most $2\delta$. The gain at each assigned outside atom is at least $3/2$. Explicit flatness windows recover the nine. Bounded charts of ranks zero through three transfer the estimate to the finite group, with integer correction in the lattice generated by the selected columns.
+- **At seven.** The bounds are $55\le s(C_7^3)\le103$ and $49\le\eta(C_7^3)\le97$. Every **55-term** sequence having at least 49 terms over a triangular base contains a seven-term zero-sum. The 54-term lower example lies entirely over the base. At length 55 all 49 solutions of the normalized symmetric Chevalley–Warning count congruences occur. The exact values of the two constants at seven remain open in the manuscript.
 
-## Running Verification
+## Python verification
 
-### Python exact-integer verifier
-```bash
+Both scripts run independently from the repository root with Python 3.10 or newer and the standard library. The effective and seven-term verifier also runs on Python 3.8 and 3.9. Run with assertions enabled.
+
+~~~sh
 python3 verify.py
-```
+python3 verify_effective_and_p7.py
+~~~
 
-### Lean 4.35.0 & multi-kernel (`nanoda_bin`) audit
-```bash
+[verify.py](verify.py) generates the 12 bounded maximal hollow integral three-polytopes, checks the lattice points (at most 23 per model), and finds a projection onto $D$ for all 42 admissible nines. Its supplementary checks cover 2,133 planar non-$D$ half-integer configurations, rational zonotope and lattice witnesses, vertex absorption, and small-prime deficit absorption. The last tests run over 16 normalized height triples at $p=5$ with 55 deficit vectors each, and two height triples at $p=7$ with 220 vectors each.
+
+[verify_effective_and_p7.py](verify_effective_and_p7.py) contains four checks.
+
+| Calculation | What is checked |
+| --- | --- |
+| Quantitative estimates | All lattice windows and chart exponents, the fixed-model determinant bound, local outlier inequalities, and finite examples of integer correction and Fourier estimates. The largest required binary prime exponent is 1,913,979,790,760. |
+| Fourier upper bound at seven | Rational bounds on the three cosines, all 105 extremal plane pencils, the energy bound 199,650, and the positive numerator 6,514,622,471,520 for the seven-term count. |
+| Triangular-base certificate | All three side tests on indexed heights, all 216 unrestricted sixfold sumsets, 1,122 fiber-size profiles, and direct outside-extension searches on all 53,649 normalized tables. No zero-sum-free extension reaches length 55. |
+| Count residues | Rank five for the 31 congruence rows, the explicit affine parametrization by two residues, and 49 actual plane-capped examples realizing all 49 vectors. The script also checks degree-only identities and a transvection example for short sums. |
+
+## Lean formalization
+
+[lean/](lean/) contains a self-contained Lean 4.35.0 development with seven Lean source files, 5,858 lines, and no Mathlib dependency. Its recorded audit covers 34 named theorems. It uses no `sorry`, `native_decide`, or custom axioms. The recorded axiom sets are contained in `{propext, Classical.choice, Quot.sound}`.
+
+- [EGZ3D.lean](lean/EGZ3D.lean) is the package entry point. [SpecGate.lean](lean/EGZ3D/SpecGate.lean) gives the top-level specifications over exact coordinates.
+- [AKW12Certs.lean](lean/EGZ3D/AKW12Certs.lean) and [AKW12Models.lean](lean/EGZ3D/AKW12Models.lean) certify all 12 models, their exact facets, completeness of their lattice-point lists over $\mathbb Z^3$, vertex minimality, facet blockers, and all 66 pairwise unimodular inequivalences. The 42 admissible nines have certified surjective projections and satisfy the three side identities. The paper invokes the published AKW classification to exhaust the bounded classes.
+- [PlanarCapacitated.lean](lean/EGZ3D/PlanarCapacitated.lean) proves the arbitrary-denominator calculation on $L_7=D\cup\{(2,2)\}$, the exact count of 2,133 non-$D$ half-integer configurations, and the discrete geometric core used in Lemma 3.1 and Theorem 4.
+- [AbsorptionAndLocal.lean](lean/EGZ3D/AbsorptionAndLocal.lean) contains the algebraic gain-$3/2$ estimates, the exact witness and counterexample certificates (including 27 half-weight prism instances), and the defect identities and budget inequalities. It proves the nine-site, rank-three specialization of Lemma 2.2 for $p\ge2$ and $1\le R\le(p+1)/2$, given a single-exception representation for each outlier. Its odd-modulus theorem proves that a zero-sum of length $n$ on the nine with invertible midpoint heights must use $n$ identical sites. This supplies the obstruction for the two lower bounds.
+- [Audit.lean](lean/EGZ3D/Audit.lean) checks definitional agreement with the specifications and records `#print axioms`. [check_lean.py](lean/check_lean.py) and [audit_report.json](lean/audit_report.json) document the multi-kernel audit. The stored report includes `lake --wfail build`, 4,506 declarations exported by `leanexport`, the standard, paranoid, and fresh `leanchecker` checks, and 4,901 declarations accepted by the independent Rust kernel `nanoda_bin`.
+
+The manuscript proves the real-capacity arguments, quantitative flatness and coordinate estimates, finite-group chart construction, and Fourier inequalities. The numerical constants and finite calculations at seven are checked in the standalone Python script.
+
+To reproduce the recorded Lean audit with its kernel tools installed, run
+
+~~~sh
 cd lean
 python3 check_lean.py --fresh --json-out audit_report.json
-```
+~~~
 
-## Author Contributions and Use of AI
+[CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) contain the citation and deposit metadata. [SHA256SUMS.txt](SHA256SUMS.txt) lists the checksums of the manuscript, code, and accompanying files.
+
+## Author contributions and use of AI
 
 Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
