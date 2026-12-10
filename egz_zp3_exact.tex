@@ -1,0 +1,1448 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Exact Erdos-Ginzburg-Ziv and Short Zero-Sum Constants of Zp3 for Large Primes},
+  pdfauthor={Qian Peng and Peiwei Wu}
+}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=0.25em,topsep=0.4em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\affZ}{\operatorname{aff}_{\Z}}
+\newcommand{\intr}{\operatorname{int}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\width}{width}
+
+\title{Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants of
+\(\mathbb{Z}_p^3\) for Large Primes}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For all sufficiently large primes \(p\), every sequence of \(9p-8\)
+elements of \((\Z/p\Z)^3\) has a zero-sum subsequence of length \(p\).
+The bound is sharp, and the corresponding short zero-sum constant is
+\(8p-7\). We prove an effective local theorem near the inverse image of
+the lattice points of twice a unimodular triangle. Its main ingredient
+is a deficit absorption lemma that allows several exceptional terms
+to be used in a single zero-sum. To reach the local theorem we establish
+weighted stability in the three-dimensional lattice and construct
+bounded charts of increasing rank directly in the finite group. The
+lattice argument uses the classification of maximal integral
+lattice-free three-polytopes and a finite exact-integer certificate.
+\end{abstract}
+
+\section{Introduction and statements}
+
+Write \(C_n=\Z/n\Z\), also denoted by \(\Z_n\). For a finite abelian
+group \(G\) of exponent \(n\), let \(s(G)\) be the least length forcing a
+zero-sum subsequence of length \(n\), and let \(\eta(G)\) be the least
+length forcing a nonempty zero-sum subsequence of length at most \(n\).
+Subsequences are selections of indices; all counts, including counts
+in a set, are with multiplicity.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+There is a prime threshold \(p_0\) such that, for every prime
+\(p\ge p_0\),
+\[
+ s(C_p^3)=9p-8,\qquad \eta(C_p^3)=8p-7 .
+\]
+The threshold obtained here is ineffective.
+\end{theorem}
+
+\begin{corollary}[Odd composite exponents]\label{cor:product}
+If every prime divisor of the positive integer \(n\) belongs to
+\(\{3,5\}\cup\{p:p\text{ is prime and }p\ge p_0\}\), then
+\(s(C_n^3)=9n-8\).
+\end{corollary}
+
+The linear scale of the problem is classical
+\cite{AlonDubiner,Elsholtz,Edel}. Even the asymptotic formula
+\(s(C_p^3)=9p+o(p)\), in the setting of
+\cite{Zakharov,HanZhang}, does not give the exact threshold.
+If all but \(r=o(p)\) terms have been placed over a triangular base,
+there can still be \(2(r-1)\) units of edge and fiber defect. A
+representation of a boundary target using a single exceptional term
+may call for copies missing from precisely the pile on which it relies.
+We combine a local argument that adds the savings from several
+exceptional terms, a uniform lattice stability theorem with an
+absorption gain of at least \(3/2\), and a finite-group construction of
+successive interior charts. The latter does not use Zakharov's
+flag-poset machinery.
+
+\paragraph{The triangular base.}
+Put \(e_1=(0,0), e_2=(1,0), e_3=(0,1)\) and
+\(\Delta_2=\conv\{e_1,e_2,e_3\}\). Our base is
+\[
+ \begin{split}
+ D=(2\Delta_2)\cap\Z^2
+ &=\{2e_1,2e_2,2e_3\}\cup\{e_i+e_j:1\le i<j\le3\}\\
+ &=\{(0,0),(2,0),(0,2),(1,0),(0,1),(1,1)\}.
+ \end{split}
+\]
+We use the same letter for its reduction modulo an odd prime. For
+\(\mathbf d=(d_{12},d_{13},d_{23})\in(\F_p^\times)^3\), set
+\[
+ X(\mathbf d)=\{(2e_i,0):1\le i\le3\}
+ \ \cup\ \{(e_i+e_j,\pm d_{ij}):1\le i<j\le3\}.
+\]
+Over the integers, a \emph{prismatic nine} consists of nine points
+over an affine lattice surjection onto \(\Z^2\): one point \(A_i\)
+above each \(2e_i\), two distinct points \(B_{ij}^+,B_{ij}^-\) above
+each \(e_i+e_j\), and
+\begin{equation}\label{eq:sideidentity}
+ B_{ij}^++B_{ij}^-=A_i+A_j\qquad(i<j).
+\end{equation}
+This definition does not require an integral height shear making the
+corner heights zero.
+
+\begin{theorem}[Local stability around the triangular prism]\label{thm:local}
+Let \(p\ge2000\) be prime, let \(S\) have length \(9p-8\) in
+\(\F_p^3\), and let \(\pi:\F_p^3\to\F_p^2\) be an affine surjection.
+Set \(T=S|_{\pi^{-1}(D)}\) and \(r=|S|-|T|\), and write \(n_i,m_{ij}\)
+for the numbers of terms above \(2e_i,e_i+e_j\), respectively. If
+\[
+ |T|\ge (9-1/1000)p ,
+\]
+then \(S\) has a zero-sum of length \(p\).
+\end{theorem}
+
+\paragraph{Capacities and lattices.}
+A table \(\alpha\) on \(\Z^j\) has a nonnegative capacity \(\alpha_x\)
+at \(x\); its support consists of the positive atoms. Write
+\(\alpha(E)=\sum_{x\in E}\alpha_x\) and \(\|\alpha\|=\alpha(\Z^j)\).
+For a finite table set
+\[
+ P_\alpha=\left\{\sum_x t_xx:\ 0\le t_x\le\alpha_x,\
+                                  \sum_x t_x=1\right\}.
+\]
+For a countable table we take the \emph{closure of the set of finite
+mass-one selections}, that is, the closure of the barycenters given by
+the same formula with \(t\) finitely supported. For a nonempty finite
+set \(U\), the lattice \(\affZ U\) consists of the integral affine
+combinations of its points; for arbitrary \(U\) such combinations
+still have finite support. A \emph{strict witness} is a selection on a
+nonempty finite used set \(U\) such that
+\[
+ 0<t_x<\alpha_x\ (x\in U),\qquad
+ \sum_{x\in U}t_x=1,\qquad \sum_{x\in U}t_xx\in\affZ U .
+\]
+A unit table gives capacity one to each of its points. Unqualified
+interior is ambient interior; relative interior is indicated explicitly.
+
+\begin{theorem}[Planar capacitated stability]\label{thm:planar}
+Let a table on \(\Z^2\) have point masses at most \(2\), line masses
+at most \(4\), and total mass greater than \(8\). If
+\(\intr P_\alpha\cap\Z^2=\varnothing\), its entire support lies in an
+affine unimodular copy of \(D\).
+\end{theorem}
+
+\begin{theorem}[Uniform window-independent lattice stability]\label{thm:lattice}
+There is an absolute \(\delta_*>0\) with the following property. Let
+\(\alpha\) be a rank-three table on \(\Z^3\), of atom bounds at most one,
+with no strict witness, and assume
+\begin{equation}\label{eq:ambient}
+                 \intr P_\alpha\cap\Z^3=\varnothing .
+\end{equation}
+Then \(\|\alpha\|\le9\). If \(\delta=9-\|\alpha\|\le\delta_*\), there
+is a prismatic nine \(X\) over an \emph{ambient} lattice surjection,
+with \(\min_{v\in X}\alpha_v>3/4\). The outside atoms can be assigned
+to \(v\in X\) with gains \(g_W\ge3/2\) satisfying
+\[
+ \sum_{W\ \mathrm{assigned\ to}\ v}g_W\alpha_W\le1-\alpha_v .
+\]
+In particular \(\alpha(X^c)\le2\delta\). There is no bound on the
+initial support window.
+\end{theorem}
+
+Condition \eqref{eq:ambient} follows from absence of a strict witness
+in the full-support generated lattice at mass greater than one, but
+need not hold in a superlattice. For example, start with the integral
+nine with corner heights zero and paired heights \(\pm1\). It is unit
+witness-free: each side is a parallelogram with no nonvertex lattice
+point in its vertex lattice, and an integer base target has to lie on
+a side. Dilation to \(kX\) preserves strict-witness-freeness. For
+\(k\ge3\) all projected differences under an ambient integral map are
+divisible by \(k\), whereas a rank-two image with that property cannot
+fit in \(D\). In fact \((1,1,0)\) is interior to this dilated hull.
+
+\paragraph{Charts.}
+A chart of rank \(j\) is an affine surjection
+\(\F_p^3\to\F_p^j\); on a retained sequence it is \emph{bounded} along
+a sequence of primes if all its values have representatives in a fixed
+finite integer box. A box may depend on the previously extracted
+subsequence. Limiting fiber masses are counts divided by \(p\).
+
+\begin{theorem}[Finite-group interior chart lemma and compactness lift]
+\label{thm:chart}
+Suppose \(p\to\infty\) and a retained sequence with no \(p\)-term
+zero-sum has a bounded chart of rank \(j<3\), with limiting mass
+\(M>8\). Discard fibers of zero limiting mass and normalize the positive
+limiting support \(Q\) in its generated affine lattice. Let \(f\) be
+its mass table. If \(\intr P_f\) contains an integer point in these
+coordinates, then for each sufficiently small fixed \(\tau>0\), on a
+subsequence, there is a bounded chart of rank \(j+1\) at additional
+loss at most \(\tau p+o(p)\).
+
+In particular, starting at rank zero on any putative unbounded family
+of \(p\)-zero-sum-free sequences of length \(9p-8\), rank stepping and
+Theorems~\ref{thm:planar} and~\ref{thm:lattice} give affine
+surjections \(\pi_p\) on a subsequence with
+\[
+ \liminf_{p\to\infty}\frac{|S\cap\pi_p^{-1}(D)|}{p}>9-1/1000 .
+\]
+\end{theorem}
+
+\paragraph{External inputs.}
+We use the cyclic Erd\H{o}s--Ginzburg--Ziv theorem \cite{EGZ} and
+Reiher's theorem on Kemnitz' conjecture \cite{Kemnitz,Reiher}, with
+thresholds \(2p-1\) and \(4p-3\), as well as the classical
+Cauchy--Davenport inequality and Pick's formula. The geometric inputs
+are the flatness theorem of Khinchin (see \cite{Flatness}), bounding
+the lattice width of a convex body with lattice-free interior in each
+fixed dimension, and the maximal real lattice-free structure theorem
+\cite{Lovasz,Basu}: a full-dimensional convex set with lattice-free
+interior is contained in a maximal such body, a polyhedron with a
+relative-interior lattice blocker on every facet. Conversely this
+facet condition certifies maximality for a full-dimensional
+lattice-free polyhedron. We use the following integral
+three-dimensional alternative from \cite{AWW,AKW}: a full-dimensional
+hollow integral three-polytope either admits a lattice projection onto
+a hollow lattice polygon or is contained, up to affine lattice
+equivalence, in one of the twelve bounded maximal integral examples.
+Here \emph{hollow} means that the interior contains no lattice point.
+The finite computation on those twelve classes used below is the
+exact-integer certificate \texttt{verify.py}; we specify the predicates
+and the required output in Section~\ref{sec:unit}. The two small-prime
+evaluations used for Corollary~\ref{cor:product} are due to Harborth
+\cite{Harborth} and Edel et al.\ \cite{Edel}.
+
+\section{The effective local theorem}
+
+Put \(q=p-1\). Affine isomorphisms preserve zero-sums of length \(p\);
+in particular, we may use the given affine projection as base
+coordinates and complete it by a height coordinate. Suppose throughout
+the recovery argument that \(S\) has no \(p\)-term zero-sum.
+
+\subsection{Defects and an inverse cyclic estimate}
+
+The midpoint fibers are lines, and the three fibers on each side of
+the base are in an affine plane. Thus the six numbers
+\[
+ F_{ij}=2q-m_{ij},\qquad L_{ij}=4q-n_i-n_j-m_{ij}\qquad(i<j)
+\]
+are nonnegative, by the cyclic and planar theorems. They satisfy
+\begin{equation}\label{eq:defects}
+ \sum_{i<j}(F_{ij}+L_{ij})=18q-2|T|=2(r-1).
+\end{equation}
+In particular \(r\ge1\). Write \(e=r-1\). Since
+\(n_i+n_j=2q+F_{ij}-L_{ij}\), adding two pair equations and
+subtracting the third gives
+\begin{equation}\label{eq:fibercounts}
+ 2q-2e\le m_{ij}\le2q,\qquad q-e\le n_i\le q+e.
+\end{equation}
+Indeed, in \(2n_i-2q\) each of the six defects has coefficient \(1\)
+or \(-1\).
+
+\begin{lemma}[Inverse cyclic estimate]\label{lem:cyclic}
+Let \(p\ge5\) be prime and \(0\le D'\le q/16\) be an integer. A
+sequence of \(2q-D'\) terms in \(\F_p\) with no \(p\)-term zero-sum
+has two distinct values of multiplicities at least \(q-D'\) and
+\(q-2D'\), respectively. At most \(D'\) terms are outside this pair.
+\end{lemma}
+
+\begin{proof}
+Set \(t=2q-D'-p=q-1-D'>0\). If all multiplicities are at most \(t\),
+list equal values consecutively and deal cyclically into \(t\) blocks.
+The blocks are nonempty with distinct values within each block.
+Cauchy--Davenport shows that the sums of one value per block fill the
+field: the untruncated lower bound is \(2q-D'-t+1=p+1\).
+Selecting the total sum would leave \(p\) terms of sum zero.
+
+The largest multiplicity is consequently \(q-k\), where
+\(0\le k\le D'\); it cannot exceed \(q\). Translate that value to
+zero. The nonzero sequence \(N\) has length \(q-D'+k\le q\). Every
+zero-sum in it has length at most \(k\), since a longer one could be
+padded to length \(p\). Remove a longest zero-sum, possibly empty.
+The remainder \(U\) is zero-sum-free and has length \(m\ge q-D'\).
+
+Given \(j\) disjoint unequal pairs in \(U\), each pair has four
+distinct subsums including zero: its entries are nonzero, unequal
+and not opposites. Apply Cauchy--Davenport to these blocks and the
+remaining singletons, removing the empty choice from one block. This
+gives at least \(\min(p,m+j)\) nonempty subsums. Hence \(j\le q-m\).
+For maximum multiplicity \(h\), the maximum possible number of pairs
+is \(\min(\lfloor m/2\rfloor,m-h)\): pair against the majority if
+there is one; otherwise, dropping one term for odd length, pair
+positions half the resulting length apart in sorted order. Since
+\(\lfloor m/2\rfloor>D'\ge q-m\), we have
+\(h\ge2m-q\ge q-2D'\). Dilate this value to \(1\), and let \(l\) be
+its multiplicity in \(N\).
+
+An exception \(c\), represented in \([2,p-1]\), either satisfies
+\(c\le q-l\), or is \(p-v\) with \(1\le v\le k-1\). Indeed, if
+\(p-c\le l\), then \(c\) and \(p-c\) ones give a zero-sum of length
+at most \(k\). For the first kind the sum of the integer representatives
+is at most \(q-l\). Otherwise a first crossing gives a sum \(u\) with
+\[
+ q-l<u\le2(q-l)\le4D'<p-k .
+\]
+Adding \(p-u\le l\) ones gives a forbidden zero-sum of length greater
+than \(k\). For the second kind we have \(\sum(v+1)\le k\): a first
+crossing would give a sum at most \(2k\), and \(2k\le l\) ones suffice
+to cancel the selected negative terms. If \(B,C\) are the two counts,
+then
+\[
+ 2B\le q-l,\qquad 2C\le k,\qquad l+B+C=q-D'+k .
+\]
+Substitution gives \(B+C\le D'-k+2C\le D'\).
+\end{proof}
+
+\subsection{Recovery on the three sides}
+
+It suffices to work with \(1\le r\le p/1000\). On a midpoint fiber
+apply Lemma~\ref{lem:cyclic} with \(D'=F_{ij}\le2e\le q/16\).
+Each of the two recovered heights \(u,v\) occurs at least \(q-4e\)
+times; the total midpoint noise is at most \(\sum F_{ij}\le2e\).
+Set \(K=2e+1\). For the moment normalize height on a given side by
+\(z\mapsto(z-v)/(u-v)\). Take any \(k\) terms from each endpoint,
+where \(K\le k\le2K\), and denote their total normalized height by
+\(w\). Adding \(p-2k\) midpoint terms completes the base sum to zero.
+Their heights can sum to every integer from \(0\) to \(p-2k\), since
+each normalized pile has at least \(q-4e\ge p-2K\) terms. With
+\([\,\cdot\,]_p\) denoting least nonnegative residue, it follows that
+\begin{equation}\label{eq:shortinterval}
+                     [w]_p\in[1,2k-1].
+\end{equation}
+
+There cannot be \(K\) disjoint triples of three distinct heights in
+one endpoint fiber. Choosing one per triple and fixing a \(K\)-selection
+at the other endpoint would give at least \(\min(p,2K+1)\) sums,
+contrary to \eqref{eq:shortinterval}. Remove a maximal disjoint family
+of such triples. At most two values remain and their combined count
+is at least \(n_i-3(K-1)\ge q-7e\ge4K\). In particular a height
+occurs at least \(2K\) times.
+
+Suppose \(a,b\) are heights, each of multiplicity at least \(2K\), at
+opposite ends of this side, now in the original coordinates. Put
+\(c=(a+b-2v)/(u-v)\). For \(K\le k\le2K\) the integers
+\(h_k=[kc]_p\) lie in \([1,2k-1]\). Their successive differences are
+congruent and lie in \((-4K,4K)\), so are equal to an integer \(s\),
+as \(8K<p\). Also \(h_{2K}=2h_K\), without wrap. Hence
+\(Ks=h_K\in[1,2K-1]\), forcing \(s=1\). This gives \(a+b=u+v\).
+The inequalities used here hold for \(p\ge2000\) and
+\(e\le p/1000-1\), also when \(K=1\).
+
+A heavy height at a neighbor therefore determines the unique height
+\(a_i\) of multiplicity at least \(2K\) at vertex \(i\). Its noise is
+at most \(3(K-1)+2K-1=5K-4\) by the triple removal. Subtract the
+affine function of the base taking the values \(a_i\) at \(2e_i\).
+The side identities just proved make the nine recovered sites exactly
+\(X=X(\mathbf d)\) with each \(d_{ij}\ne0\). Count as core \emph{all}
+terms at these sites. The number \(R\) of remaining terms satisfies
+\begin{equation}\label{eq:corecount}
+ R\le r+2e+3(5K-4)=33r-29\le33r .
+\end{equation}
+Writing the core multiplicities as \(q-\delta_x\), we have
+\begin{equation}\label{eq:piledeficit}
+ 0\le\delta_x\le q,\qquad \sum_{x\in X}\delta_x=R-1 ,
+\end{equation}
+by the pile cap \(q\) and \(|S|=9q+1\).
+
+\subsection{Combining exceptional terms}
+
+For a set \(X\), \(kX\) in a sumset formula denotes the sum of \(k\)
+copies of \(X\), with repetitions unrestricted.
+
+\begin{lemma}[General deficit absorption lemma]\label{lem:defabs}
+Let \(X\subset\F_p^d\) satisfy \(qX=\F_p^d\), in arbitrary dimension
+\(d\). Take \(q-\delta_x\) copies at each \(x\in X\) and \(R\)
+additional terms, where \eqref{eq:piledeficit} holds and
+\(1\le R\le(p+1)/2\). The sequence has a \(p\)-term zero-sum.
+\end{lemma}
+
+\begin{proof}
+For each additional term \(y_j\) fix one certificate
+\[
+ y_j+\sum_{a\in X}c_{ja}a=0,\qquad
+ c_{ja}\in\Z_{\ge0},\quad \sum_a c_{ja}=q .
+\]
+If none fits, assign each \(j\) to an \(x\) with
+\(c_{jx}>q-\delta_x\). Some pile receives at least \(\delta_x+1\)
+assignments. For these put \(w_j=p-c_{jx}=1+\sum_{a\ne x}c_{ja}\).
+Then \(1\le w_j\le\delta_x\), and translating the certificate gives
+\[
+ (y_j-x)+\sum_{a\ne x}c_{ja}(a-x)=0 .
+\]
+A first partial sum \(W\) reaching \(\delta_x+1\) lies between
+\(\delta_x+1\) and \(2\delta_x\). Use the selected additional terms
+with their non-\(x\) certificate terms, and pad by \(p-W\) copies of
+\(x\). The sum is zero, and \(0\le p-W\le q-\delta_x\). At any
+\(a\ne x\) the demand is at most \(W\le2\delta_x\le q-\delta_a\),
+since \(2\delta_x+\delta_a\le2(R-1)\le q\).
+\end{proof}
+
+\subsection{The unrestricted sumset}
+
+\begin{lemma}\label{lem:sumset}
+For every odd prime \(p\) and every \(\mathbf d\in(\F_p^\times)^3\),
+one has \((p-1)X(\mathbf d)=\F_p^3\).
+\end{lemma}
+
+\begin{proof}
+Use doubled barycentric units: \(2e_i\) contributes two units at
+\(i\), and \(e_i+e_j\) one each at \(i,j\). For a target base the
+three required residues \(\beta_i\in[0,q]\) are determined by the two
+base coordinates and total \(2q\bmod p\). Their integer sum is \(2q\)
+or \(p-2\).
+
+If it is \(2q\), use \(q-\beta_i\) midpoints on the side opposite
+\(i\), for each \(i\). The counts give the prescribed base, and the
+\(q\) independent two-letter height alphabets fill the field by
+Cauchy--Davenport. For the remaining sum we distinguish two cases.
+
+\smallskip
+\noindent\emph{Case A: no relation
+\(\pm d_{12}\pm d_{13}\pm d_{23}=0\) holds.}
+Order \(\beta_i\le\beta_j\le\beta_k\). A representation uses
+\(\beta_i+1\) copies of \(2e_i\), \(\beta_j\) of \(e_i+e_j\), and
+\(\beta_k\) of \(e_i+e_k\); the unit count at \(i\) is \(\beta_i+p\).
+Pair \(\beta_j\) midpoints of one kind with as many of the other.
+Each pair can alternatively be \(2e_i\) and \(e_j+e_k\). Its height
+alphabet contains
+\[
+             \{\pm d_{ij}\pm d_{ik}\}\ \cup\ \{\pm d_{jk}\}.
+\]
+Indeed the first set has four elements if \(d_{ij}\ne\pm d_{ik}\),
+and otherwise has the three distinct elements \(0,\pm2d_{ij}\).
+The second has two distinct elements, and any intersection would
+give exactly a forbidden signed relation. Thus there are at least
+five choices. Together with the unpaired midpoints the height sumset
+has size at least
+\[
+ \min(p,1+4\beta_j+\beta_k-\beta_j)
+       =\min(p,p-1+2\beta_j-\beta_i).
+\]
+This is \(p\) if \(\beta_j>0\). Otherwise \(\beta_i=\beta_j=0\) and
+\(\beta_k=p-2\). The \(p-2\) signed midpoint choices yield every
+nonzero height: their coefficients \(2a-(p-2)\), \(0\le a\le p-2\),
+are distinct and nonzero modulo \(p\). Taking \(q\) copies of
+corner \(2e_k\) gives height zero at the same base.
+
+\smallskip
+\noindent\emph{Case B: a relation
+\(\pm d_{12}\pm d_{13}\pm d_{23}=0\) holds.}
+Choose signs around the triangle so the directed differences sum to
+zero, and integrate them to \(t_i\in\F_p\). Thus
+\(d_{ij}=\pm(t_i-t_j)\) and the \(t_i\) are distinct. We have
+\[
+ X(\mathbf d)=\{(e_i,t_i)+(e_j,-t_j):1\le i,j\le3\}.
+\]
+For any target height \(z\) consider, over the field,
+\[
+ \sum_i\alpha_i=q,\qquad \gamma_i=\beta_i-\alpha_i,\qquad
+                    \sum_i(2\alpha_i-\beta_i)t_i=z .
+\]
+The solutions for \(\alpha\) form a line. A direction vector has
+coordinates proportional to \(t_2-t_3,t_3-t_1,t_1-t_2\), so each
+coordinate ranges over the field. The integer representative sum of
+\(\alpha\) is \(q\) or \(q+p\) and averages \(3q/2\). It is therefore
+\(q\) at \((p+1)/2\) of the \(p\) points. The same holds for
+\(\gamma\), whose field sum is also \(q\). The two good sets intersect.
+Pair the two resulting integral multiplicity lists of length \(q\)
+arbitrarily. Their sums give the target in \(qX(\mathbf d)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+The hypothesis gives \(r\le p/1000\), and \eqref{eq:defects}
+excludes \(r=0\) for a counterexample. Recover the core as in
+\eqref{eq:corecount}. By \eqref{eq:piledeficit}, \(R\ge1\); also
+\(R\le33r\le(p+1)/2\). Lemmas~\ref{lem:defabs} and~\ref{lem:sumset}
+now contradict zero-sum-freeness.
+\end{proof}
+
+\section{Capped bodies and the planar theorem}
+
+We record some selection facts. For a finite positive table of mass
+\(M>1\), the box slice defining \(P_\alpha\) contains the strictly
+feasible vector \(\alpha/M\). The image of its relative interior is
+the relative interior of \(P_\alpha\): for instance, an interior image
+point can be written as a small positive multiple of the image of
+\(\alpha/M\) plus the complementary multiple of another image point,
+by extending the intervening segment. Consequently every relative
+interior point is the barycenter of a selection strict on the whole
+support. The affine span of the image is the affine span of the
+support, by perturbing the strictly feasible vector.
+
+For countable tables of mass greater than one, finite selections
+strictly below the positive bounds are dense in the capped body:
+mix a finite selection with a small amount of a fixed finite strict
+one, then use the closure convention. If a point is interior, finitely
+many such selections already surround it in their convex hull. One
+can thus take a finite restriction having that point in its interior
+and containing any prescribed finite set of atoms. In particular, in
+the lattice generated by the support, an interior integer point gives
+a strict witness: include a finite affine generating subset first.
+Such a subset exists because subgroups of \(\Z^j\) are finitely
+generated. Another consequence is that, under pointwise convergence
+of capacities, an interior point of a full-dimensional limiting
+capped body belongs, with a fixed surrounding ball, to the
+approximating bodies eventually. Indeed finitely many strict
+selections surrounding a ball remain feasible. These observations
+apply in the affine span when it is the chosen ambient space.
+
+Under a projection one adds capacities on a fiber. For finite tables
+the capped body of the projection is the projection of the capped
+body: distribute each selected fiber weight up to the individual
+bounds. For countable tables of mass greater than one the same
+identity holds after closure, by finite approximation with slack.
+
+\paragraph{Closed caps.}
+Let \(P_\alpha\) lie in \(\ell\le b\). If any positive support is
+strictly beyond this halfspace, then
+\begin{equation}\label{eq:closedcap}
+                         \alpha(\ell\ge b)<1 .
+\end{equation}
+Otherwise one can select mass one in the closed cap, giving positive
+weight strictly beyond it. In the countable equality case, keep some
+fixed strictly violating weight, approximate the rest from within the
+cap, and complete with vanishing weight at fixed finite distance
+when needed. This gives the same contradiction at mass greater than
+one. For finite tables the assertion also applies at mass one, and
+is automatic at smaller mass.
+
+Suppose a polyhedral container \(K\) for the capped body has a
+relative-interior lattice blocker on each facet. Call a facet violated
+if the support goes strictly beyond its inequality. Delete all mass
+in the union of the \emph{closed} outer caps of the violated facets,
+and put one unit marker at a blocker of each such facet. If any facet
+was violated the mass increases strictly by \eqref{eq:closedcap}.
+What remains lies in \(K\), and each violated facet contains only its
+own marker. In particular a combination using that marker and any
+other point of the new support is interior to \(K\) if all its used
+coefficients are positive: no facet inequality can be tight.
+
+\begin{lemma}\label{lem:hollowpolygon}
+A full-dimensional hollow integral polygon has lattice width one or
+is affinely unimodularly equivalent to \(2\Delta_2\).
+\end{lemma}
+
+\begin{proof}
+Put an edge of lattice length \(l\ge2\), if present, at height zero
+and let \(h\) be the maximum lattice height. If \(h\ge2\), the chord
+at height one has length at least \(l(1-1/h)\) in lattice units and
+at most one by hollowness. Hence \(l=h=2\), and the chord is a unit
+interval with integer endpoints. The top is a single point (a top
+edge would enlarge the chord). The triangle from the bottom edge to
+this point already gives the whole chord, so there is no further
+vertex. Integrality of the chord endpoints allows a shear to
+\(2\Delta_2\).
+
+If all edges are primitive, equal parities among two vertices would
+give a lattice midpoint, impossible on a primitive edge or in the
+interior. There are at most four vertices. Pick's formula gives a
+unimodular triangle or a quadrangle of area one. In the latter case
+a diagonal cuts off two unimodular triangles. Put it at
+\([(0,0),(1,0)]\) and shear one opposite vertex to \((0,1)\); the
+other is \((k,-1)\), with \(0<k/2<1\) by strict crossing of the
+diagonals. This is a unit parallelogram.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:planar}]
+First suppose the support finite. Its capped body is full-dimensional
+by the mass and line bounds. Place it in a maximal real lattice-free
+\(K\), and carry out closed-cap replacement as above. The new measure
+\(\sigma\) still obeys the point and line bounds. A supporting line
+of \(K\) gains nothing unless it is a marked facet line, on which
+there is only its marker. A line meeting the interior has at most two
+lattice points of \(K\), since the middle of three would be interior.
+This reasoning also applies for unbounded \(K\).
+
+Now \(C=\conv(\supp\sigma)\) is a hollow integral polygon of mass
+greater than \(8\). Width one is impossible by the line bound.
+Lemma~\ref{lem:hollowpolygon} gives \(C\simeq2\Delta_2\). This triangle
+is already maximal real lattice-free since each edge has a
+relative-interior blocker. Thus \(K=C\). Each facet has both its
+endpoints in \(\supp\sigma\), which is impossible for a marked facet.
+There were no violations, proving the conclusion.
+
+For arbitrary support take an exhaustion by finite restrictions of
+mass greater than \(8\) containing three fixed affinely independent
+atoms, which exist by the line bound. Interior hollowness is
+inherited by restriction. There are only finitely many affine maps
+taking the three fixed points into \(D\), since their ordered images
+determine the map. One of the unimodular maps works along a cofinal
+subsequence, hence on the entire support.
+\end{proof}
+
+\section{Unit configurations and sharp mass bounds}\label{sec:unit}
+
+A unit witness-free support is in convex position. A nonvertex atom
+could be used with positive weight less than one together with a
+representation by other atoms, targeting that atom itself. For any
+subset the same witness prohibition holds. On its affine span,
+normalized in its own generated lattice, the hull of a
+positive-dimensional unit subset is hollow, by the strict selection
+fact. In particular a line has at most two such points, a plane at
+most four, and four coplanar points must be a trapezoid, allowing a
+parallelogram. Indeed Lemma~\ref{lem:hollowpolygon} in the plane
+lattice gives at most two vertices per row in width one, and just
+three vertices for the exceptional triangle. These conditions do not
+require edges of the selected set to be primitive in the ambient
+lattice.
+
+\subsection{The finite certificate and its use}
+
+We detail the computer-assisted input. For each of the twelve bounded
+models \(K\) of \cite{AWW,AKW}, form \(L=K\cap\Z^3\). Test nine-element
+subsets of \(L\), forbidding a collinear triple, five coplanar points,
+and a coplanar quadruple for which no disjoint pairing gives parallel
+segments. Call the nines passing these incidence tests admissible.
+The finite certificate \texttt{verify.py} checks that \emph{every}
+admissible nine is contained in the inverse image of \(D\) under a
+surjective affine lattice map. Here and below this reported exact
+enumeration is used as a finite input. Its tests can equivalently be
+specified as follows.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Use vertex lists, not redundant point presentations. Enumerate
+supporting planes from noncollinear triples, retaining an oriented
+inequality if all vertices lie on its inner side. A bounding-box
+scan gives \(L\) by the integral inequalities. Reject an interior
+lattice point or a facet with no lattice point tight on that facet
+alone. To test equivalence of two vertex lists of equal size, fix an
+affine frame in the first and try all ordered image frames in the
+second. For the difference matrices \(M,N\), test \(NM^{-1}\) by
+adjugate and determinant for integrality and determinant \(\pm1\),
+and test the images of all vertices. This is equivalence in the
+ambient lattice.
+
+One can start directly with the published representatives. For model
+generation, twelve genuine pairwise inequivalent bounded integral
+models with the above blockers are already an exhaustion certificate
+by the twelve-class theorem. In particular no conclusion about an
+unvisited determinant in a normal-form search is needed. Hull
+vertices, full dimension, hollowness and the facet blockers can all
+be checked before the equivalence test.
+
+\item Form the forbidden subsets by cross products and plane
+incidences. Extend subsets in increasing index order, rejecting a
+branch as soon as it contains a forbidden subset. This visits every
+admissible nine. To form the positive projection tests, try primitive
+directions of differences of pairs in \(L\): a nine projecting into
+six sites has such a kernel direction. Quotient by the primitive
+direction in a lattice basis, equivalently by two integral rows
+annihilating it whose cross product is that direction up to sign.
+This quotient is onto \(\Z^2\).
+
+\item In the quotient try three corners \(b_0,b_1,b_2\) in the
+projected list. Require \(h_i=(b_i-b_0)/2\) to be integral for
+\(i=1,2\), with \(|\det(h_1,h_2)|=1\), and test containment in
+\[
+       b_0+\{0,h_1,h_2,2h_1,2h_2,h_1+h_2\}.
+\]
+Equivalently one stores the inverse-image masks in \(L\) and tests
+containment of the nine in one mask. Every acceptance exhibits an
+ambient projection. Conversely, for a projected admissible nine the
+corners are present, by the side and fiber count below.
+\end{enumerate}
+
+The fail-closed checks are
+\[
+\begin{aligned}
+ \operatorname{sorted}(|V(K)|)
+   &=(4,4,4,4,4,4,4,5,5,6,6,8),\\
+ H_{\max}:=\max_K|K\cap\Z^3|&=23 .
+\end{aligned}
+\]
+Thus the sorted list consists of seven fours, two fives, two sixes
+and one eight. The remaining counts, over all twelve lists, are
+\[
+\begin{array}{lr}
+ \toprule
+ \text{Admissible nines} &42\\
+ \text{With a certified projection onto }D &42\\
+ \text{Non-prism witnesses} &0\\
+ \bottomrule
+\end{array}
+\]
+The driver requires a null counterexample (\texttt{w is None}) for
+every model, not merely that the search return normally, and checks
+the class, point and nine counts. The supplementary checks reported
+for \texttt{verify.py} include \(2{,}133\) planar non-\(D\)
+configurations, exact zonotope/lattice witness tests, and exhaustive
+small-prime deficit-absorption checks at \(p=5,7\). For rational
+bounds the exact witness predicate on \(U\) is membership of
+\((1,u)\) in the relative interior of
+\(\sum_{x\in U}[0,\alpha_x](1,x)\), together with
+\(u\in\affZ U\); these are rational facet and integer lattice tests
+after clearing denominators. The supplementary tests are not used to
+infer an assertion for arbitrary real capacities or arbitrary primes.
+
+\begin{proposition}\label{prop:unit}
+A unit witness-free nine of rank three whose hull is ambient hollow
+is a prismatic nine over an ambient surjection. In arbitrary generated
+lattices the maximum sizes of unit witness-free sets in ranks one,
+two and three are at most \(2,4,9\), respectively.
+\end{proposition}
+
+\begin{proof}
+Apply the integral three-dimensional alternative to the hull of the
+nine in the stated ambient lattice. In the bounded exceptional
+models the incidence exclusions proved above permit application of
+the certificate. In the projection case the hollow image polygon
+cannot have width one, since two planes hold at most eight points.
+It is \(2\Delta_2\) by Lemma~\ref{lem:hollowpolygon}. Thus in either
+case there is an ambient projection into \(D\).
+
+Add the three side-plane and three midpoint-line counts. Each point
+is counted twice, so that \(2\cdot9\le3\cdot4+3\cdot2\) holds with
+equality throughout. Each midpoint has two lifts and each pair of
+corners has total count two, giving one lift per corner. The four
+points on a side have level coordinates \(0,1,1,2\). A parallel
+disjoint pairing cannot pair the vertical middle segment with the
+corner segment. Either other parallel pairing, by the equal level
+increments, gives \eqref{eq:sideidentity}. This also proves the
+count assertion used in the projection test.
+
+For the bound of nine, suppose ten points were unit witness-free and
+normalize \emph{the ten} in their generated lattice. They have rank
+three by the plane bound, and their hull is hollow there. Each
+nine-subset has full dimension, hence hollow hull in the same
+lattice, and is prismatic by the result just proved. The sum of the
+points of a prismatic nine is three times the sum of its corners, by
+\eqref{eq:sideidentity}. Subtract the sums omitting two different
+points of the ten. Every difference of the ten lies in \(3\Z^3\),
+contrary to generation. This excludes larger sets as well. The
+lower-rank upper bounds were proved before the enumeration.
+\end{proof}
+
+\subsection{Passing from unit sets to real weights}
+
+\begin{lemma}[Mass rounding]\label{lem:round}
+For rank at most \(j\), let \(b\) be an upper bound for the size of
+a unit witness-free set, including the lower ranks. A finite
+witness-free table of atom bounds at most one and rank at most \(j\)
+has mass at most \(b\); at equality it is a unit table.
+\end{lemma}
+
+\begin{proof}
+Let \(C\) be the support hull. Call a positive-dimensional face \(F\),
+including possibly \(C\), bad if the finite set
+\[
+ B=\relint F\cap\affZ(\supp\alpha\cap F)
+\]
+is nonempty. Choose an inclusion-maximal bad face. In its affine
+space we construct a full-dimensional polyhedron \(K\) containing
+\(P_{\alpha|F}\), avoiding \(B\) in its interior, and blocked on each
+facet by a point of \(B\) in the relative interior. When the face
+mass exceeds one, the capped body on \(F\) is full-dimensional and
+its interior avoids \(B\) by strict feasibility. At mass one, start
+with a small full-dimensional ball containing the singleton capped
+body, putting the singleton on its boundary if it belongs to \(B\),
+with interior avoiding all of \(B\). At mass less than one the capped
+constraint is empty and one may start with a small ball missing \(B\).
+
+Separate each point of \(B\) from the interior of the starting body
+by a halfspace containing that body. In the intersection process each
+inequality in turn. Among blockers satisfying all other inequalities
+strictly, take the first met moving the current bound outwards, or
+delete the inequality if there is none. No blocker is passed in the
+interior; any blocker obtained is tight on its inequality alone and
+subsequent expansions preserve this. This gives \(K\).
+
+Perform closed-cap replacement within \(F\), using these blockers
+as markers. There is a violation, since otherwise \(F\subset K\)
+would put \(B\) in its interior. Mass strictly increases. Consider a
+prospective witness using a marker and the minimal face of the
+\emph{old} \(C\) containing its barycenter. This face contains \(F\)
+since the marker lies in \(\relint F\). If it strictly contains \(F\),
+its generated lattice has not grown, since the markers are in the
+old face lattice of \(F\). Such a witness would make this superface
+bad. If the minimal face is \(F\), the target belongs to \(B\), and
+all used atoms lie in \(F\). A marker alone has bound one, whereas a
+combination with another atom lies in the interior of \(K\), which
+avoids \(B\). A witness not using a marker was already forbidden.
+
+A vertex of \(F\) strictly beyond a violated facet was removed, and
+all new points lie in \(\relint F\). Thus the integral support hull
+shrinks strictly. The procedure terminates by the number of lattice
+points in the original hull. With no bad face, all support points
+are vertices (a nonvertex atom would itself certify a bad face).
+Raising their bounds to one gives no witness: a nonsingleton
+selection has target in the relative interior of the minimal face
+containing the used points and would make it bad. The final mass is
+therefore at most \(b\). Any replacement increased mass strictly;
+with none, equality already requires unit weights.
+\end{proof}
+
+Consequently the bounds \(2,4,9\) hold for real tables without strict
+witnesses, and by finite restriction also for countable tables. In
+particular a line or plane in a witness-free three-dimensional table
+of atom bounds at most one has mass at most \(2\) or \(4\),
+respectively. These assertions use the intrinsic lattices on the
+restrictions and require no superlattice hollowness.
+
+\section{Uniform lattice stability}
+
+We first prove that for a sequence of tables as in
+Theorem~\ref{thm:lattice} with mass tending to \(9\), some ambient
+prisms carry mass tending to \(9\) on a subsequence. We may work with
+finite tables for this qualitative assertion: take finite restrictions
+of mass within \(o(1)\) of the original mass. Witness prohibition and
+ambient interior hollowness are inherited, and the mass bound has
+already been proved. Write \(P_n=P_{\alpha_n}\) and
+\(M_n=\|\alpha_n\|\to9\). These bodies have full dimension for large
+\(n\).
+
+\subsection{Tight coordinates and extension from a slice}
+
+Allow separate integral affine changes of coordinates for each \(n\).
+Maintain \(j\) coordinates in which the projections of the \(P_n\)
+lie in a fixed box, starting with \(j=0\). Boundedness here implies
+tightness of the projected \emph{mass}. In fact let \(s\) be one such
+coordinate, \(\bar s\) its mass mean, \(f=\operatorname{sgn}(s-\bar s)\),
+and \(\bar f\) its mass mean. The selection with density
+\((1+(f-\bar f)/2)/M_n\) relative to \(\alpha_n\) is admissible for
+\(M_n\ge2\). Comparing it with the constant density \(1/M_n\) gives
+\[
+            \int |s-\bar s|\,d\alpha_n
+                      \le 2M_n\width_s P_n .
+\]
+The means themselves are in the projected box. The tail bound and
+diagonal extraction give a pointwise limit of the projected tables
+of full mass \(9\), possibly of infinite support. For \(j>0\) the
+limit has rank \(j\), since a projected hyperplane has preimage a
+hyperplane of mass at most \(4\); the bound passes by finite restriction.
+
+Suppose \(j<3\) and an ambient lattice point \(z\) lies in the
+interior of the limiting projected capped body. A fixed ball
+\(B(z,\rho)\) is in the projections of \(P_n\) eventually, by the
+finite strict selection argument. At rank zero use the unique base
+point. The slice of \(P_n\) over \(z\) is full-dimensional in the
+kernel, and its relative interior is in \(\intr P_n\): the base is
+interior in the projection, so the slice meets \(\intr P_n\), and
+the assertion follows by convexity. Thus the slice has lattice-free
+interior in the kernel lattice. Flatness gives a primitive integral
+functional \(l_n\) there of slice width at most the dimension
+\(3-j\) flatness constant \(F_{3-j}\). Extend it integrally across
+the base coordinates.
+
+Here is the bounded-width extension to the whole body. At \(z\) take
+an affine upper support \(h_n\) to the concave upper envelope of
+\(l_n\) on the fibers, equal to that envelope at \(z\). For any base
+point \(b\) in the projection write
+\(z=\lambda b+(1-\lambda)b'\) with \(b'\) in the projection and
+\(\lambda\ge c>0\) uniformly; use the ball opposite \(b\) and the
+bounded base box. For \(b=z\) use the slice itself. Interpolating a
+point over \(b\) with any lift of \(b'\), the nonnegative gap
+\(h_n-l_n\) at the interpolated point is at most \(F_{3-j}\).
+It follows that everywhere on \(P_n\)
+\[
+                   0\le h_n-l_n\le F_{3-j}/c .
+\]
+Rounding slopes and intercept of \(h_n\) to integers adds bounded
+error on the box. Subtract the rounded function from \(l_n\) for
+the next bounded coordinate. Primitivity on the kernel makes the
+enlarged chart part of a unimodular coordinate system. In rank zero
+this is just flatness and an integral translation. We can now
+continue at rank \(j+1\).
+
+\subsection{Stopping in bounded coordinates}
+
+Rank zero cannot stop. If at rank one the limiting body has no
+interior integer, it lies in a closed unit interval \([a,a+1]\)
+with integral endpoints. At a violated endpoint the entire closed
+outer cap has mass less than one by \eqref{eq:closedcap}. At an
+unviolated endpoint this cap consists, in mass, only of its level,
+of mass at most \(4\). The two caps exhaust the lattice and give
+mass at most \(8\), a contradiction.
+
+In rank two the limiting point and line bounds are \(2\) and \(4\)
+from the original line and plane bounds. Absence of an interior
+integer gives Theorem~\ref{thm:planar}, so that the entire limit
+lies in an ambient copy of \(D\). Finite subsets of the limit carry
+mass arbitrarily close to \(9\); the pulled-back prism therefore
+carries mass tending to \(9\).
+
+In rank three there is tightness in all coordinates. The limit table
+has no strict witness, since a strict witness uses only finitely many
+strict inequalities and persists under convergence. Its capped body
+has ambient lattice-free interior, by finite interior containment.
+For intrinsic mass tests we normalize its positive support in its
+generated affine lattice; for a projection in the original ambient
+lattice we retain the separate ambient interior conclusion. If the
+limit is finite, Lemma~\ref{lem:round} at equality gives a unit
+nine. Its hull is its capped body, so
+Proposition~\ref{prop:unit}, applied in the \emph{ambient} lattice,
+gives the required projection, without identifying a finite-index
+lattice with its superlattice.
+
+Suppose instead the limit is infinite. Enclose its closed capped
+body in a maximal real lattice-free \(K\). If any facet is violated,
+closed-cap replacement gives a table of mass strictly greater than
+\(9\) without a witness: a marker cannot be used alone, and if used
+with another point its target is interior to \(K\). Without markers
+a witness is inherited. A finite restriction now contradicts the
+mass bound. Hence the entire support is in \(K\). Exhaust it by
+finite subsets containing four fixed affinely independent atoms.
+Their integral hulls are hollow, and eventually have more than
+\[
+                    H_{\max}=\max_K |K\cap\Z^3|
+\]
+lattice points, where here the maximum is over the twelve bounded
+integral models. These hulls cannot be contained in any such model.
+They eventually carry mass greater than \(8\), excluding width one.
+The integral alternative and Lemma~\ref{lem:hollowpolygon} give
+ambient projections into \(D\). The images of the four fixed atoms
+admit only finitely many choices and determine the affine map, so
+one map works on the entire limit. Again finite subsets transfer
+mass tending to \(9\) into a prism in the sequence.
+
+This proves qualitative prism stability uniformly: failure at any
+fixed positive tolerance along deficits tending to zero would give
+the contradiction sequence just treated. In particular no truncating
+window was chosen in relation to a stability gap for that window.
+
+\subsection{Concentration on nine sites}
+
+Restrict the sequence of tables to the recovered prisms, losing
+\(o(1)\) mass, and identify each quotient base with \(D\). Denote
+corner and midpoint masses by \(a_i,b_{ij}\). We have
+\(b_{ij}\le2\) and \(a_i+a_j+b_{ij}\le4\). Adding the six inequalities
+counts the mass twice. Since the mass tends to \(9\), each inequality
+is asymptotically tight, and \(b_{ij}\to2,\ a_i\to1\).
+
+Consider one side in its generated affine lattice, which has rank
+two eventually by the line bound. The level coordinate \(0,1,2\)
+is primitive there since all levels occur. The capped body has
+lattice-free interior in this lattice: an interior lattice point
+would have a full-support strict representation. The projected
+capped interval contains a fixed neighborhood of \(1\), by the
+level masses tending to \(1,2,1\). The slice argument at \(1\), in
+kernel dimension one, supplies a second bounded coordinate after
+integral shear. In these coordinates take a tight limit of mass
+\(4\). It is witness-free and has ambient hollow capped interior in
+the side chart, just as in rank three above.
+
+If finite, the limit is a unit four by Lemma~\ref{lem:round}. To
+exclude an infinite limit, closed-cap replacement in a maximal
+planar lattice-free body again forces the entire support into that
+body, since any strict mass increase contradicts the bound \(4\).
+Large finite hulls there have more than six lattice points and hence
+width one by Lemma~\ref{lem:hollowpolygon}. Fixing three affinely
+independent atoms gives only finitely many affine level maps to
+\(\{0,1\}\) on these atoms. Thus two parallel lattice lines contain
+the entire limit, and each has mass exactly \(2\).
+
+On either line work in the lattice generated by its own positive
+atoms. In testing the capped interval, include a \emph{finite affine
+generating subset} of the line support in a finite restriction. An
+interior intrinsic lattice point would already be interior for such
+a restriction, by finite interior containment, and would yield a
+strict witness. The capped interval therefore lies in a closed
+intrinsic unit interval. A violated endpoint has closed cap mass
+less than one; an unviolated one has cap mass at most one by the
+atom bound. Equality of total mass with two forces no violations and
+two unit atoms. The supposed infinite side limit is thus impossible.
+
+The unit four has two middle lifts and one atom at each outer level.
+It is a trapezoid by the planar unit argument, and hence a
+parallelogram by the equal level increments. These four exact
+positions carry mass \(1-o(1)\) each in the normalized charts, so
+the parallelogram identity is exact on pulling them back. Do this
+on each of the three sides on a common subsequence. The two recovered
+corner atoms at an incident pair of sides must agree, since each
+has mass \(1-o(1)\) and their fiber has total mass tending to one.
+This gives a prismatic nine \(X\) in each table, all of whose weights
+are \(1-o(1)\).
+
+The recovered nine is unit witness-free: an integer base target is
+a corner or a midpoint, and at a corner the single lift cannot be
+used strictly with mass one. At a midpoint all used atoms lie in
+one side parallelogram, unimodular in its vertex lattice, so there
+is no nonvertex target in the used affine lattice and no nontrivial
+strict witness.
+
+\subsection{The gain in absorption}
+
+\begin{lemma}\label{lem:gain}
+Let \(X\) be a unit witness-free prismatic nine over an ambient
+surjection \(\pi\), and \(W\in\Z^3\setminus X\). At least one of the
+following holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item any positive capacity at \(W\), with capacities at least \(1/2\)
+on \(X\), gives a strict witness;
+\item for some \(v\in X\) there are \(\lambda_x\ge0\) such that
+\[
+ W-v=\sum_{x\in X\setminus\{v\}}\lambda_x(v-x),\qquad
+                       g_W:=1+\sum_{x\ne v}\lambda_x\ge3/2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Give \(X\) unit bounds and \(W\) a positive bound tending to zero.
+The mass bound \(9\) forces strict witnesses, necessarily using
+\(W\). Pass to a subsequence with a common integer target \(u\), as
+the hull is fixed and bounded. The limit puts \(u\) in \(\conv X\).
+
+If \(u\) is not a vertex, its integral base is a midpoint and \(u\)
+is strictly between its two lifts \(v,v'\). Indeed on the side
+only the four parallelogram atoms occur and the middle section is
+the lift segment. The minimal face \(F\) of \(\conv(X\cup\{W\})\)
+containing \(u\) contains \(W\) by positive use, both lifts, and both
+side corners by \eqref{eq:sideidentity}. Its atom lattice contains
+\(u\). On the lift line this lattice divides the segment into
+\(n\ge2\) equal steps, so there is a lattice point \(u'\) at parameter
+\(s\in[1/3,2/3]\). It too is in \(\relint F\), since points of the
+open segment have the same minimal face. Give the corners weights
+\(1/4,1/4\) and the lifts weights \(1/4\pm(s-1/2)\) in the
+appropriate order. These represent \(u'\) with all weights at most
+\(5/12\). Mix with a sufficiently small positive representation of
+the same point on all atoms of \(F\) (that is, give such a
+representation a sufficiently small mixing coefficient). The target
+is in their affine lattice, the coefficient at \(W\) is arbitrarily
+small and positive, and all weights on \(X\) are less than \(1/2\).
+This proves (a).
+
+Otherwise \(u=v\) is a vertex. Dividing a witness identity centered
+at \(v\) by the coefficient of \(W\) gives the asserted cone identity.
+If \(\pi W\ne\pi v\), then the projected left side has infinity norm
+at least one, while each \(\pi v-\pi x\) has norm at most two. Thus
+\(\sum\lambda_x\ge1/2\). At the same corner base the identity is
+impossible: a supporting functional exposing that corner restricts
+the right side to the same fiber.
+
+It remains that \(v,W\) have the same midpoint base. Write \(v'\)
+for the opposite lift. If \(W-v\) is not an integral multiple of
+\(v-v'\), the lattice of the four side atoms and \(W\) subdivides
+the lift segment into at least two steps. The middle-third construction
+applies again: the open segment is interior in the side parallelogram,
+hence relatively interior in the enlarged side hull as well. This
+gives (a). In the integral-multiple case, a supporting functional
+restricts the cone identity to the side, and the level coordinate
+forces the two corner coefficients to be equal. By
+\eqref{eq:sideidentity} their joint contribution is a nonnegative
+multiple of \(v-v'\), as is that of \(v'\). Thus \(W-v\) is a
+positive integral multiple of \(v-v'\), and using \(v'\) alone on
+the right gives \(g_W\ge2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+The mass bound is Lemma~\ref{lem:round} and finite restriction.
+The sequential concentration argument shows that, below some
+absolute positive deficit threshold, a nine exists with all weights
+greater than \(3/4\); otherwise a sequence with deficits tending to
+zero would contradict that argument. For countable tables the finite
+restrictions used for qualitative concentration only decreased the
+available capacities.
+
+Write \(e_v=1-\alpha_v\). Alternative (a) of Lemma~\ref{lem:gain}
+is impossible, so assign each outside atom to a site as in (b).
+If the assigned sum \(\sum g_W\alpha_W\) at some \(v\) exceeds
+\(e_v\), first choose a \emph{finite} over-deficit subfamily. Scale
+its capacities to \(0<s_W<\alpha_W\) so that
+\[
+                e_v<G:=\sum_W g_Ws_W<1/2 .
+\]
+This is possible since \(e_v<1/4\). Use \(1-G\) at \(v\), the \(s_W\)
+at the outside sites, and the corresponding sums of
+\(s_W\lambda_x\) at the other vertices. The cone identities give
+target \(v\) and total mass one. The weight at \(v\) is strictly
+below its bound and positive, and the other vertex weights total
+less than \(1/2\). The target is itself used, so there is no
+affine-lattice index issue. This is a strict witness, a contradiction.
+Consequently, putting \(\theta=\alpha(X^c)\), we obtain
+\[
+ \tfrac32\theta\le\sum_{v\in X}e_v=9-\|\alpha\|+\theta ,
+\]
+as required.
+\end{proof}
+
+\section{Interior charts in the finite group}
+
+We prove Theorem~\ref{thm:chart}. In this section write \(r\) for
+the chart rank and \(s=3-r\) for the kernel dimension. All sequence
+selections and moves use distinct indices whenever disjointness is
+specified.
+
+\subsection{Slack, rounding and elementary moves}
+
+There are only finitely many fibers in the initial box, so discarding
+those of zero limiting mass costs \(o(p)\). The positive support
+\(Q\) has rank \(r\). Otherwise an integral affine hyperplane
+containing it would reduce for large \(p\) to a proper hyperplane
+whose preimage contains more than \(4p\) terms, contrary to the
+planar bound. Identify \(\affZ Q\) with \(\Z^r\) using an affine
+lattice basis. This is a rational affine coordinate change invertible
+modulo all sufficiently large primes. The surviving base values
+still have fixed integer representatives. For \(r=0\) there is just
+the empty coordinate tuple.
+
+Let \(u\in\Z^r\cap\intr P_f\). There are numbers \(0<t_b<f_b\) on
+all \(b\in Q\) with \(\sum t_b=1,\ \sum t_b b=u\). There are integers
+\(c_b=pt_b+O(1)\) such that
+\begin{equation}\label{eq:integercounts}
+                   \sum_b c_b=p,\qquad \sum_b c_b b=pu .
+\end{equation}
+Indeed round \(pt_b\), and correct the bounded integral discrepancy
+in the lattice generated by the columns \((1,b)\). The discrepancy
+belongs to this lattice since \(u\in\affZ Q\); there are only
+finitely many possible discrepancies, each with a fixed integral
+correction. Thus on both sides of each \(c_b\) there is slack of
+order \(p\) between zero and the actual fiber size.
+
+Complete the chart to affine coordinates, with kernel coordinates in
+\(G=\F_p^s\). A move has two disjoint sides of equal size and equal
+\emph{integer} base sum; its value \(w\in G\) is the difference of
+their kernel sums in a fixed orientation. Use swaps of two indices
+within each fiber, and the following finite collection of relation
+types. Choose affinely independent \(b_0,\ldots,b_r\) in \(Q\).
+With a common positive denominator \(d\), for every other \(b\)
+write
+\begin{equation}\label{eq:chartrelation}
+                  d(1,b)-\sum_{i=0}^r d_{bi}(1,b_i)=0 .
+\end{equation}
+Use the positive and negative parts as the two sides, taking distinct
+indices for all required multiplicities. With no relations take
+\(d=1\). At rank zero swaps suffice. Let \(L\) bound the total number
+of indices of a move.
+
+Choose \(h>0\) smaller than \(\tau/4\) and sufficiently small
+compared with all count slacks, the positive fiber masses, and
+\(M-4\). For any disjoint family of moves using fewer than \(hp\)
+indices, take one baseline side from each move. Complete the choice
+to the counts \(c_b\) avoiding all unused reserved indices: the
+baseline counts and the forbidden counts are each bounded by \(hp\)
+in every fiber. Switching arbitrary moves preserves cardinality and
+base sum, hence the subset sums of their values \emph{cannot} cover
+\(G\); otherwise a switch would cancel the baseline kernel sum and
+give a \(p\)-term zero-sum.
+
+\subsection{Bases of moves and dense seeds}
+
+Within this budget one can successively obtain disjoint groups of
+\(s\) moves with values a basis of \(G\). In fact, if during the
+construction of a basis all still available moves have values in a
+proper subspace, take \(l\ne0\) killing it. Swaps show that \(l\)
+of the kernel coordinate is constant, say \(b'_q\), on each remaining
+fiber \(q\). All relation types can still be realized, since the
+fibers have linearly many remaining indices. They give
+\(d b'_q=\sum_i d_{qi} b'_{b_i}\). Interpolating at the independent
+base points shows that \(l\) equals an affine base function throughout
+the remaining population. This places more than \(4p\) terms in an
+affine plane in \(\F_p^3\), a contradiction. In particular one can
+always choose a value outside the current partial span.
+
+Use \(m=\lfloor\lambda p\rfloor\) such bases for one seed and another
+\(m\) for a disjoint reserved seed, with fixed \(\lambda>0\) so small
+that these moves and \(m\) further moves fit the budget, and \(m<p\).
+The subset sums of each seed have density bounded below by a fixed
+\(a>0\). To prove this, write the group algebra of \(G\) over
+\(\F_p\) as
+\[
+ \F_p[G]=\F_p[Y_1,\ldots,Y_s]/(Y_1^p,\ldots,Y_s^p),\qquad
+ Y_i=X^{E_i}-1 ,
+\]
+where \(E_i\) are the coordinate vectors and \(X^g\) denotes the
+group basis. For a basis of move values \(b\), the linear parts of
+the \(X^b-1\) span all linear forms. Using a different move basis
+for each factor, products of \(k\) linear combinations of these
+differences realize each degree-\(k\) monomial as their lowest part,
+for \(0\le k\le m\). All products are supported in the seed subset
+sums, and the elements so obtained with distinct leading monomials
+are independent, by taking the smallest degree in a dependence.
+No truncation affects these degrees. The subset-sum set therefore
+has size at least
+\[
+                             \binom{m+s}{s}.
+\]
+This gives the asserted density, with \(a\) decreased if necessary
+so \(a<1/2\).
+
+\subsection{Small boundaries and a common narrow character}
+
+Start \(A\) at the first seed sumset. When adding options \(\{0,w\}\)
+from further disjoint moves its density stays in \([a,1-a]\):
+if it exceeded \(1-a\), adding the reserved seed sumset would fill
+\(G\). At some stage before \(m\) further moves have been used, every
+still available move satisfies
+\begin{equation}\label{eq:boundary}
+                         |(A+w)\setminus A|\le Cp^{s-1}
+\end{equation}
+for fixed \(C>2/\lambda\). Otherwise repeatedly choose a violating
+move; the growth exceeds \(p^s\). All previously used indices,
+including the reserved ones, are now set aside.
+
+Use a distribution on moves of the remaining population: choose a
+type uniformly, counting one swap type per fiber, and choose its
+ordered required indices uniformly without replacement within
+fibers. We claim that for each fixed \(\zeta>0\), a fixed \(B<\infty\)
+and a nonzero linear coordinate \(l:G\to\F_p\) can be found with
+\begin{equation}\label{eq:fourierbound}
+           \Pr\bigl(|l(w)|_p>B\mid\text{type}\bigr)<\zeta
+                    \quad\text{for every type}.
+\end{equation}
+Here \(l\) can depend on \(p\), and \(|\cdot|_p\) denotes least
+absolute residue.
+
+Indeed by \eqref{eq:boundary} and telescoping,
+\(p^{-s}|(A+kw)\mathbin{\triangle}A|\le2kC/p\).
+With Fourier transform normalized by \(p^{-s}\), Parseval gives
+\[
+ \sum_l|\widehat{1_A}(l)|^2
+       |1-\exp(2\pi i k l(w)/p)|^2\le 2kC/p .
+\]
+Average over \(1\le k\le N=\lfloor\beta p\rfloor\). For
+\(t=|l(w)|_p>B\), the mean exponential has modulus at most
+\[
+      \frac{1}{N|\sin(\pi t/p)|}\le\frac{p}{2Nt}.
+\]
+Choose \(B>4/\beta\); the averaged squared difference on this bad set
+is at least one for large \(p\). Thus its Fourier weight is at most
+\(2C\beta\) for each available \(w\). For \(\rho=|A|/p^s\) the total
+nonzero Fourier weight is \(\rho(1-\rho)\ge a(1-a)\). Averaging over
+moves gives some nonzero \(l\) with unconditional bad probability at
+most \(2C\beta/[a(1-a)]\). Multiply this bound by the fixed number
+of types and take \(\beta\) small enough to obtain
+\eqref{eq:fourierbound} simultaneously.
+
+In a fiber \(q\), averaging the swap test over the first index gives
+a center \(b_q'\) for which all but a fraction at most \(2\zeta\)
+of the remaining indices have their \(l\)-coordinate in
+\(b_q'+[-B,B]\). Choose \(\zeta\) so small that
+\(2L\zeta+\zeta<1\) and deleting these exceptional fractions costs
+less than \(\tau p/2\) for large \(p\). Each required position of a
+random relation move is marginally uniform in its fiber. Hence
+there is a realization using only central indices with small move
+value, by the union bound. It gives
+\begin{equation}\label{eq:centerrelation}
+                \left|d b_q'-\sum_i d_{qi}b_{b_i}'\right|_p
+                                      \le (L+1)B .
+\end{equation}
+Subtract from \(d\,l\) the affine base function interpolating
+\(d b_{b_i}'\) at \(b_i\). At \(q\) this function has value
+\(\sum_i d_{qi}b_{b_i}'\) by \eqref{eq:chartrelation}. The residual
+on all retained indices is bounded in least absolute residue by
+\((d+L+1)B\), by \eqref{eq:centerrelation} and centrality, also at
+the interpolating fibers. The residual is independent of the old
+coordinates since \(d\,l\) is nonzero on the kernel for large \(p\).
+This gives a chart of rank \(r+1\). Used indices cost less than
+\(hp\), and the ignored zero-limit fibers cost \(o(p)\). This proves
+the first assertion of Theorem~\ref{thm:chart}. In particular the
+new box is fixed before extracting the next limiting table.
+
+\subsection{Iteration and the full-rank lift}
+
+Decrease \(\delta_*\) in Theorem~\ref{thm:lattice} if necessary so
+that \(2\delta_*<1/2000\). Fix, before choosing any box,
+\[
+                 0<\tau<\min(\delta_*/8,1/20000).
+\]
+Start with length \(9p-8\) at rank zero. At each rank take the finite
+limiting table in the bounded chart, discard zero-limit fibers, and
+normalize the positive support in its generated affine lattice as
+above. Whenever there is an interior integer and the kernel has
+positive dimension, increase rank. The mass remaining in the limit
+is at least \(9-3\tau\), since there are at most three increases.
+No choice of slack, denominator or box width needs a positive
+margin uniform over later charts.
+
+Rank zero has an interior point in its zero-dimensional space. Rank
+one cannot stop: each level has limiting mass at most \(4\) by the
+affine-plane bound, and the unit-interval closed-cap argument would
+give mass at most \(8\). At rank two, a point lifts to a line, and
+a base line through two distinct chart points lifts to a plane modulo
+large \(p\). Thus the limiting point and line bounds are \(2,4\) by
+the cyclic and planar finite-group theorems. If there is no interior
+integer, Theorem~\ref{thm:planar} puts the whole positive table in a
+unimodular copy of \(D\). This projection pulls back to an affine
+surjection modulo large \(p\).
+
+At rank three explicitly renormalize the \emph{positive limiting
+support \(Q\)} so that \(\affZ Q=\Z^3\); the chart remains an affine
+isomorphism modulo all sufficiently large primes. Atom bounds are at
+most one by the finite-group pile cap. Now any strict witness on a
+used set \(U\subset Q\) lifts. Indeed, repeat the correction in
+\eqref{eq:integercounts} with the columns \((1,b)\) for \(b\in U\)
+\emph{only}. The homogeneous target \((1,u)\) belongs to the lattice
+of these columns, not just its saturation, and each used count has
+linear slack. We obtain an actual selection of \(p\) indices with
+integer chart sum \(pu\). There is no kernel left, so this is a
+\(p\)-term zero-sum in the original group. Thus the limiting table
+is strict-witness-free. In the renormalized ambient lattice its
+capped interior is hollow, since an interior integer would have a
+full-support strict representation. Both hypotheses of
+Theorem~\ref{thm:lattice} are now verified.
+
+In this last case \(\delta\le3\tau\), and the ambient prism from that
+theorem misses less than \(1/2000\) mass. Its surjection also reduces
+to a surjection modulo large \(p\). In either stopping case convergence
+on the fixed positive chart points gives
+\[
+ \liminf_{p\to\infty}p^{-1}|S\cap\pi_p^{-1}(D)|
+        \ge 9-3\tau-1/2000>9-1/1000 .
+\]
+This proves Theorem~\ref{thm:chart}. Only interior points in positive
+kernel dimension were lifted by rank stepping; we did not infer a
+zero-sum from a strict witness on a proper projected face.
+
+\section{The exact constants}
+
+If \(s(C_p^3)>9p-8\) for unbounded primes, start the compactness
+lift on those primes with counterexamples of length \(9p-8\).
+Theorem~\ref{thm:chart} contradicts Theorem~\ref{thm:local}. Hence
+\(s(C_p^3)\le9p-8\) for all sufficiently large primes. The sequential
+choices in the lattice and chart arguments give no effective prime
+threshold.
+
+For the opposite inequalities let \(n\ge3\) be odd. Take the three
+corners of \(D\) at height zero and the two lifts at heights
+\(\pm1\) over each midpoint. Reduce modulo \(n\) with \(n-1\)
+copies at each site. An \(n\)-term zero-sum would have an ordinary
+integer barycenter in these representatives. Its base is in \(D\).
+At a corner it would require \(n\) identical terms. At a midpoint
+all terms lie on the corresponding side, with equal counts at its
+two corners. Mean height \(1\) or \(-1\) requires \(n\) identical
+lifts; mean height zero requires equal counts of the two lifts, in
+which case the total count is even. These alternatives exhaust the
+integer heights. It follows that
+\[
+                              s(C_n^3)\ge9(n-1)+1 .
+\]
+Delete the \(n-1\) zeros at the origin. The remaining \(8(n-1)\)
+terms have no nonempty zero-sum of length at most \(n\), for it
+could be padded back to length \(n\). Thus \(\eta(C_n^3)\ge8n-7\).
+
+Conversely, padding a longest short-zero-sum-free sequence by \(p-1\)
+zeros cannot produce a \(p\)-term zero-sum, since at least one
+original index would have to be used. Hence
+\(s(C_p^3)\ge\eta(C_p^3)+p-1\). Together with the upper bound this
+gives
+\[
+                  s(C_p^3)=9p-8,\qquad \eta(C_p^3)=8p-7
+\]
+for all primes above a single threshold \(p_0>5\), proving
+Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:product}]
+Use \(s(C_3^3)=19\) \cite{Harborth} and \(s(C_5^3)=37\)
+\cite{Edel}. For \(n=ab\) project \(C_{ab}^3\) onto \(C_b^3\)
+with kernel isomorphic to \(C_a^3\). Starting with
+\(b(s(C_a^3)-1)+s(C_b^3)\) terms, extract \(s(C_a^3)\) disjoint
+\(b\)-term quotient-zero blocks: before the last extraction there
+are still \(s(C_b^3)\) terms. Among their sums in the kernel, \(a\)
+sum to zero, giving an \(ab\)-term zero-sum. Therefore
+\[
+                s(C_{ab}^3)\le b(s(C_a^3)-1)+s(C_b^3).
+\]
+With the proposed upper values this is \(9ab-8\). Induct on prime
+factors with multiplicity, without a coprimality assumption. The
+odd-exponent lower construction gives equality; for \(n=1\) the
+formula holds directly.
+\end{proof}
+
+\section*{Author Contributions and Use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt plus 1pt}
+
+\bibitem{AlonDubiner}
+N. Alon and M. Dubiner, \emph{A lattice point problem and additive
+number theory}, Combinatorica \textbf{15} (1995), 301--309.
+\href{https://doi.org/10.1007/bf01299737}{doi:10.1007/bf01299737}.
+
+\bibitem{AKW}
+G. Averkov, J. Kr\"umpelmann, and S. Weltge, \emph{Notions of
+maximality for integral lattice-free polyhedra: the case of dimension
+three}, Math. Oper. Res. \textbf{42} (2017), 1035--1062.
+\href{https://doi.org/10.1287/moor.2016.0836}{doi:10.1287/moor.2016.0836}.
+
+\bibitem{AWW}
+G. Averkov, C. Wagner, and R. Weismantel, \emph{Maximal lattice-free
+polyhedra: finiteness and an explicit description in dimension
+three}, Math. Oper. Res. \textbf{36} (2011), 721--742.
+\href{https://doi.org/10.1287/moor.1110.0510}{doi:10.1287/moor.1110.0510}.
+
+\bibitem{Flatness}
+W. Banaszczyk, A. E. Litvak, A. Pajor, and S. J. Szarek,
+\emph{The flatness theorem for nonsymmetric convex bodies via the local
+theory of Banach spaces}, Math. Oper. Res. \textbf{24} (1999), 728--750.
+\href{https://doi.org/10.1287/moor.24.3.728}{doi:10.1287/moor.24.3.728}.
+
+\bibitem{Basu}
+A. Basu, M. Conforti, G. Cornu\'ejols, and G. Zambelli,
+\emph{Maximal lattice-free convex sets in linear subspaces},
+Math. Oper. Res. \textbf{35} (2010), 704--720.
+\href{https://doi.org/10.1287/moor.1100.0461}{doi:10.1287/moor.1100.0461}.
+
+\bibitem{Edel}
+Y. Edel, C. Elsholtz, A. Geroldinger, S. Kubertin, and L. Rackham,
+\emph{Zero-sum problems in finite abelian groups and affine caps},
+Q. J. Math. \textbf{58} (2007), 159--186.
+\href{https://doi.org/10.1093/qmath/ham003}{doi:10.1093/qmath/ham003}.
+
+\bibitem{Elsholtz}
+C. Elsholtz, \emph{Lower bounds for multidimensional zero sums},
+Combinatorica \textbf{24} (2004), 351--358.
+\href{https://doi.org/10.1007/s00493-004-0022-y}{doi:10.1007/s00493-004-0022-y}.
+
+\bibitem{EGZ}
+P. Erd\H{o}s, A. Ginzburg, and A. Ziv, \emph{Theorem in the additive
+number theory}, Bull. Res. Council Israel \textbf{10F} (1961), 41--43.
+
+\bibitem{HanZhang}
+D. Han and H. Zhang, \emph{On the Erd\H{o}s--Ginzburg--Ziv problem
+for \(\Z_n^3\)}, \href{https://arxiv.org/abs/2611.25050}{arXiv:2611.25050} (2026).
+
+\bibitem{Harborth}
+H. Harborth, \emph{Ein Extremalproblem f\"ur Gitterpunkte},
+J. Reine Angew. Math. \textbf{262/263} (1973), 356--360.
+
+\bibitem{Kemnitz}
+A. Kemnitz, \emph{On a lattice point problem}, Ars Combin.
+\textbf{16B} (1983), 151--160.
+
+\bibitem{Lovasz}
+L. Lov\'asz, \emph{Geometry of numbers and integer programming}, in
+\emph{Mathematical Programming: Recent Developments and Applications},
+Kluwer Academic Publishers (1989), 177--201.
+
+\bibitem{Reiher}
+C. Reiher, \emph{On Kemnitz' conjecture concerning lattice-points in
+the plane}, Ramanujan J. \textbf{13} (2007), 333--337.
+\href{https://doi.org/10.1007/s11139-006-0256-y}{doi:10.1007/s11139-006-0256-y}.
+
+\bibitem{Zakharov}
+D. Zakharov, \emph{Convex geometry and the Erd\H{o}s--Ginzburg--Ziv
+problem}, Discrete Analysis 2026:3, 55 pp.
+\href{https://doi.org/10.19086/da.165216}{doi:10.19086/da.165216}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

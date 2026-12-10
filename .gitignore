@@ -1,0 +1,6 @@
+*.tar.gz
+*.log
+*.aux
+*.out
+__pycache__/
+.DS_Store
