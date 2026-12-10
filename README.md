@@ -2,7 +2,7 @@
 
 Qian Peng (corresponding author, qianpeng@student.unimelb.edu.au) and Peiwei Wu. [Qian Peng’s ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu’s ORCID](https://orcid.org/0009-0008-3096-1669)
 
-[Manuscript PDF](egz_zp3_exact.pdf) · [LaTeX source](egz_zp3_exact.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25055993)
+[Manuscript PDF](egz_zp3_exact.pdf) · [LaTeX source](egz_zp3_exact.tex) · [Zenodo DOI (v3.0.0)](https://doi.org/10.5281/zenodo.25074358) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25055993)
 
 ## Results
 
