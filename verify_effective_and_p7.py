@@ -1,324 +1,507 @@
 #!/usr/bin/env python3
-"""Exact arithmetic for the effective rank-three EGZ theorem and its results at seven.
+"""Standalone exact verifier for the effective threshold p >= 2^962 and p = 7 results.
 
-Run with Python 3.8 or newer and the standard library. Parameter bounds use
-binary exponents. At seven the script counts indexed subsets, constructs all
-49 residue vectors, and tests all 53,649 normalized triangular-base tables.
+Checks:
+1. Exact rational parameters for the sharp common gap 1/8, open uniform lattice
+   stability window delta < 1/8 (gain >= 2, C = 1), simultaneous chart +
+   correction coset, justified rank-2 width reset, and prime threshold p >= 2^962.
+2. Exact p = 7 occupancy budget (at most 9 large sites of multiplicity >= 4;
+   all four planar bounds 19, 20, 22, 23 for 0, 1, 2, 3 large sites proved from
+   scratch), signed pencil-trace Fourier bound s(C_7^3) <= 92 and eta(C_7^3) <= 86,
+   and exhaustive 48/55 triangular-base closure (r = 7 outside terms).
+3. Exhaustive r = 1..6 (49..54 inside terms) triangular-base table counts (53,649
+   tables, all 216 sixfold sumsets), plus all 49 Chevalley-Warning count residue
+   vectors at length 55, degree obstruction, and 49-point transvection example.
+
+Uses only the Python standard library and explicit RuntimeError checks (zero
+assert statements), so execution is identical under `python3 -I -B` and `python3 -O`.
 """
 
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement, permutations, product
-from math import comb, factorial, prod
+from math import comb, factorial, isqrt, prod
 from random import Random
 
 
-# Quantitative lattice and finite-group bounds
-
-LATTICE_DEFICIT_EXP = 4_000_000
-CHART_LOSS_EXP = LATTICE_DEFICIT_EXP + 32
-PRIME_EXP = 10**13
+def guard(cond, msg):
+    if not cond:
+        raise RuntimeError(msg)
 
 
-def model_sizes():
-    # Vertex lists returned by the maximum-determinant-36 search in verify.py,
-    # in its published order. Only fixed-window bounds are needed here.
-    models = [
-        [(0,0,0),(0,1,3),(3,1,0),(3,2,3),(0,-1,0),(0,0,3)],
-        [(0,0,0),(0,1,2),(4,1,0),(4,2,2),(0,-1,0),(0,0,2)],
-        [(0,0,0),(0,0,1),(0,2,1),(0,2,2),(2,0,1),(2,0,2),(2,2,2),(2,2,3)],
-        [(0,0,0),(2,0,0),(4,4,0),(2,4,0),(1,0,2)],
-        [(0,0,0),(2,0,0),(1,2,0),(3,2,4)],
-        [(0,0,0),(2,0,0),(3,3,0),(2,3,0),(1,0,3)],
-        [(0,0,0),(1,0,0),(2,5,0),(3,0,5)],
-        [(0,0,0),(3,0,0),(0,3,0),(0,0,3)],
-        [(0,0,0),(3,0,0),(1,3,0),(2,0,3)],
-        [(0,0,0),(4,0,0),(0,4,0),(0,0,2)],
-        [(0,0,0),(4,0,0),(2,4,0),(1,0,2)],
-        [(0,0,0),(6,0,0),(0,3,0),(0,0,2)],
-    ]
-    assert max(abs(x) for m in models for pt in m for x in pt) == 6
-    sizes = []
-    for verts in models:
-        facets = []
-        for a,b,c in combinations(verts,3):
-            u = [y-x for x,y in zip(a,b)]
-            v = [y-x for x,y in zip(a,c)]
-            normal = [u[(i+1)%3]*v[(i+2)%3]-u[(i+2)%3]*v[(i+1)%3] for i in range(3)]
-            if not any(normal):
-                continue
-            bound = sum(i*j for i,j in zip(normal,a))
-            gaps = [sum(i*j for i,j in zip(normal,pt))-bound for pt in verts]
-            if max(gaps) <= 0:
-                facets.append((normal,bound))
-            elif min(gaps) >= 0:
-                facets.append(([-i for i in normal],-bound))
-        count = 0
-        for pt in product(*(range(min(axis),max(axis)+1) for axis in zip(*verts))):
-            gaps = [bound-sum(i*j for i,j in zip(normal,pt)) for normal,bound in facets]
-            assert min(gaps) <= 0, "interior lattice point"
-            count += min(gaps) == 0
-        sizes.append(count)
-    assert sizes == [14,14,14,18,10,14,12,20,14,22,18,23]
-    return sizes
+# ---------------------------------------------------------------------------
+# Part 1: Sharp gap 1/8, uniform lattice stability (delta < 1/8), and p >= 2^962
+# ---------------------------------------------------------------------------
 
 
-def lattice_parameters():
-    # An integer w denotes a box of radius 2**w. Tail and flooring errors
-    # below are each less than 2**(-7001), even for three coordinates.
-    w = 4
-    rows = []
-    for rank in range(1, 4):
-        r = w + 7010
-        n = 3 * (r + 2)
-        k = n + 7010
-        h = 4 * r + 6
-        assert 108 < 2**8
-        assert r - w - 1 - 8 >= 7001
-        assert k - n >= 7001
-        assert 24 < 2**6
-        w_next = w + k + h + 10
-        # 9(1+4W/rho) + (3W+1)/2, with rho=1/(4KH).
-        assert 9 + 9 * 16 + 2 < 2**10
-        rows.append((rank, w, r, k, h))
-        if rank == 3:
-            # Finite restrictions of countable tables get twice the deficit.
-            assert LATTICE_DEFICIT_EXP - 1 > k + 3 * r + 6
-        w = w_next
-    assert rows[-1][2:4] == (512184, 1543568)
-    return rows
+def check(c, why):
+    if not c:
+        raise RuntimeError(why)
 
 
-def model_and_side_bounds():
-    # Each coordinate in the twelve representatives is at most 6 in
-    # absolute value. We allow 64 throughout the minor estimates.
-    minor_bound = factorial(4) * 64**4
-    assert minor_bound < 2**30
-    assert 4 * (23 * minor_bound)**23 < 2**1024
-    # The side chart has |level|,|height| <= 32, and both projected
-    # half-neighbourhood endpoints at 1 are attainable.
-    assert 1 / F(1, 2) + 1 == 3
-    assert 1 * (1 + 2 / F(1, 2)) + F(3, 2) <= 32
-    # R=2^1050, light threshold 2^-3200, dimension two.
-    assert 1050 - 5 - 1 - 8 >= 1031
-    assert 3200 - 2 * (1050 + 2) >= 1031
-    assert 6500 > 3200 + 3 * 1050 + 6
-    assert 1030 - 1 > 1024
-    assert 7000 - 2 > 6500
-    # With row deficit e <= 1/16, row masses each >= 1-e.
-    e = F(1, 16)
-    assert 1 - 3 * e > F(3, 4)
-    assert 1 / (1 - e / (1 - e)) < 2
-    return minor_bound
+def invpow(k):
+    return F(1, 1 << k)
 
 
-def finite_parameters():
-    t = CHART_LOSS_EXP
-    b = 0
-    rows = []
-    for rank in range(4):
-        n = 3 * (b + 2)       # N=2^n sites, overestimating the actual number
-        h = 4 * b + 6         # H=2^h bounds all minors
-        k = t + n + 4         # K=2^k, N/K=tau/16
-        v = k + n + h + 2     # sigma=2^-v
-        e = n + 2 * h + 4     # integer correction <= 2^e
-        move = h + 3          # L=2^move indices per move
-        lam = v + move + 8    # lambda=2^-lam
-        density = 3 * lam + 6
-        boundary = lam + 2
-        bad = t + move + 8
-        g = density + boundary + bad + n + 5
-        b_next = move + g + 5
-        assert k - n == t + 4
-        assert v - k >= 2 and v > t  # p/K - sigma*p/8 >= 31*p/(32*K)
-        assert PRIME_EXP >= v + e + 4   # p*sigma >= 16 times error
-        assert PRIME_EXP >= k + move + 2
-        assert PRIME_EXP > h and PRIME_EXP > b + 1
-        if rank < 3:
-            assert PRIME_EXP >= max(lam, g) + 2
-            assert PRIME_EXP >= b_next + 2
-            assert move + v + 3 + 3 < lam  # 7Lm < sigma*p/8
-            assert 2**6 >= 2**3 * factorial(3)
-            assert 2**(boundary - lam) >= 4
-            assert bad >= t + 7 and bad >= move + 3
-            assert g >= density + boundary + bad + n + 4
-            assert b_next > b and b_next >= move + g + 4
-        rows.append((rank, b, n, h, k, v, e, lam, g, b_next))
-        b = b_next
-    assert (rows[-1][5] + rows[-1][6] + 4) == 1913979790760
-    # The entire accumulated deficit is <4*tau, and <delta_*.
-    assert PRIME_EXP >= t + 5
-    assert F(8, 32) + 3 + F(1, 16) < 4
-    assert t - 2 > LATTICE_DEFICIT_EXP
-    assert 3 * 4 * 1000 < 2**14 and t >= 14
-    return rows
+def box(radii):
+    return (prod(2*x + 1 for x in radii),
+            6 * prod(2*x for x in radii))
 
 
-def det(square):
-    if not square:
-        return 1
-    return sum((-1)**i * a * det([row[:i] + row[i+1:] for row in square[1:]])
-               for i, a in enumerate(square[0]))
+def buffered(H, b, mu, P):
+    check(H >= 2 and 0 < b < 1, "buffer domain")
+    check(mu <= b/(4*H), "mandatory/forbidden budget")
+    check(P >= 512*H*H/b, "integer correction threshold")
+    J = 16*H
+    E = mu + F(4*J, P)
+    check(H*E < 1 and H*E + mu + F(J, P) <= b, "cover + shave")
+    check(2*H + 5 < J, "word, floor and frame")
 
 
-def geometry_examples():
-    # The primitive facet-normal bound and the interior ball used in the
-    # cap estimate, tested on every triangle in [-2,2]^2.
-    sites = list(product(range(-2, 3), repeat=2))
-    checked = 0
-    for a, b, c in combinations(sites, 3):
-        def oriented(x, y, z):
-            return (y[0]-x[0])*(z[1]-x[1]) - (y[1]-x[1])*(z[0]-x[0])
-        area = oriented(a, b, c)
-        if not area:
+def four_gap():
+    # For the sorted D formulas compare the deficit linear form
+    # to every desired individual loss. Variables are nonnegative.
+    # First case: 1-x, y, z, three midpoint slacks.
+    de = (1, 1, 3, 1, 1, 1)
+    for loss in [(1, 0, 0, 0, 0, 0),
+                 (0, 2, 0, 1, 0, 0),
+                 (0, 0, 2, 0, 1, 0),
+                 (0, 0, 2, 0, 0, 1)]:
+        check(all(a <= 2*b for a, b in zip(loss, de)), "one corner")
+    # Second case: 1-x, 1-y, z, the two midpoint slacks.
+    de = (1, 1, 3, 1, 1)
+    for loss in [(1, 0, 0, 0, 0), (0, 1, 0, 0, 0),
+                 (0, 0, 2, 1, 0), (0, 0, 2, 0, 1)]:
+        check(all(a <= b for a, b in zip(loss, de)), "two corners")
+    x, y, z = F(1), F(1, 8), F(0)
+    weights = [x, y, z] + [max(0, 1-2*v) for v in (y, z, z)]
+    check(4-sum(weights) == F(1, 8), "sharp example mass")
+    check(sum(w > F(3, 4) for w in weights) == 3, "sharp example heavy")
+    gap = F(1, 8)
+    check(1-gap > F(2, 3), "hollow terminal hull")
+    check(2*F(1, 3) == F(2, 3), "barycentric dilation")
+    check(1-2*gap == F(3, 4) > F(1, 2), "clopen gain threshold")
+    check(F(1, 4) + F(1, 6) < F(1, 2), "subdivision gain")
+    # Nonpositive integral side coordinates with sum -1
+    sites = [(a, b) for a, b in product(range(-1, 1), repeat=2)
+             if a+b == -1]
+    check(set(sites) == {(-1, 0), (0, -1)}, "corner cone")
+
+
+def check_effective_2_962():
+    four_gap()
+    P = 1 << 962             # lower bound for p; do not need to find a prime
+    la0, C0 = invpow(13), 1 << 14
+    eta0, be0, a0 = invpow(16), invpow(75), invpow(42)
+    G = 8/be0
+    check(G == 1 << 78, "simultaneous radius")
+    G = int(G)
+    Ng, Hg = box([G]*3)
+    check(P > max(2*G, Hg) and P >= 2/be0, "global residue bounds")
+    check(P >= 2/la0 and C0*la0/2 >= 1, "global greedy steps")
+    check(la0**3/6 >= a0 and la0 < 1, "move basis density")
+    check(2*C0*be0/eta0 <= a0/4, "coset concentration")
+    check(2*F(3, 4) > 1, "fiber sum coverage")
+
+    loss0 = F(8, P) + 16*la0 + 27*eta0
+    check(9-loss0 > 4, "bases available")
+    Jg = 16*Hg
+    dmin = 1-8*la0-F(Jg*Ng, P)
+    loss1 = loss0 + F(2*Jg*Ng, P)
+    mass1 = 9-loss1
+    check(dmin > F(99, 100) and mass1 > F(89, 10), "shifted slice")
+    check(mass1 - 2 > 4, "inner quantile levels")
+    w = F(9, 5)
+    check(min(2*dmin, dmin+mass1-8) >= w > 1, "width lower bound")
+    # 1+2/sqrt(3)<3
+    check(2**2 < (3-1)**2*3, "planar flatness upper bound")
+    depth = F(1, 2) - 1/(2*w)
+    check(depth >= F(2, 9) and 1/depth + F(3, 2) <= 6, "slope reset")
+    check(3/dmin < 4 and 6/dmin < 8, "widths of normalized body")
+
+    R, Rc = 1 << 15, 16
+    N = (2*R + 1)**2
+    H = 1 << 33
+    b = invpow(44)
+    check(2*(2*R)**2 <= H and 2*R+1 < P, "square minors/injection")
+    check(N*b < invpow(11), "planar shave cost")
+    tail = lambda rad: F(2*(4+8), rad-9)
+    check(mass1-tail(Rc)-N*b > 4, "central frame exists")
+    loss2 = loss1 + tail(R) + N*b
+    check(9-loss2 > 8, "planar stability or extension")
+
+    d0 = 2*(2*Rc)**2
+    minor = 2*(2*Rc)*(R+Rc)
+    L = 1 << 23
+    check(d0 + 3*minor < L and d0+1 <= L, "relation lengths")
+    la, C, ze, be = invpow(104), 1 << 105, invpow(25), invpow(252)
+    mu = 3*L*la
+    buffered(H, b, mu, P)
+    check((b-mu)*P > L and 9-loss2-mu > 4, "nonzero move available")
+    check(P >= 2/la and C*la/2 >= 1 and la <= F(1, 2), "kernel growth")
+    check(P >= 2/be and 4*C*be/la <= invpow(16)*ze, "kernel Fourier")
+    check(invpow(16) < F(1, 6), "frame swaps good")
+    check((L+1)*ze < 1, "central relation realization")
+    B3 = 2*L*(8/be)
+    check(B3 == 1 << 279, "third coordinate radius")
+    B3 = int(B3)
+    Nf, Hf = box([R, R, B3])
+    loss3 = loss2 + mu + 36*invpow(16) + 9*ze + invpow(11)
+
+    for n, h, rad in [(Ng, Hg, G), (Nf, Hf, B3)]:
+        check(P > max(h, 2*rad), "final injection and basis change")
+        buffered(h, F(1, 2048*n), F(0), P)
+    check((P >> 1) < 512*2048*Nf*Hf**2 <= P, "leading threshold")
+    check(loss0+invpow(11) <= loss3 and loss2 <= loss3, "all stops")
+    check(loss3 < F(1, 198) < F(1, 8), "uniform stability window")
+    check(66*2*loss3 < 1 and P >= 11, "local absorption")
+    print("common gap 1/8; lattice window delta < 1/8; p >= 2^962")
+
+
+# ---------------------------------------------------------------------------
+# Part 2: p = 7 occupancy budget, signed trace (s <= 92, eta <= 86), 48/55 prism
+# ---------------------------------------------------------------------------
+
+def bits(x):
+    while x:
+        b = x & -x
+        yield b.bit_length()-1
+        x -= b
+
+def take(q, shift):
+    return (1,) + tuple(q[i] | shift(q[i-1]) for i in range(1,7))
+
+# Translation permutations, acting on bit sets on (Z/7)^d.
+def translations(d):
+    N = 7**d
+    ret = []
+    for v in range(N):
+        ops = []
+        for i in range(d):
+            p = 7**i
+            u = (v//p) % 7
+            if u:
+                lo = sum(1 << j for j in range(N) if j//p % 7 < 7-u)
+                ops.append((p*u, p*(7-u), lo, ((1<<N)-1)^lo))
+        def sh(a, ops=tuple(ops)):
+            for k,l,lo,hi in ops:
+                a = ((a & lo)<<k) | ((a & hi)>>l)
+            return a
+        ret.append(sh)
+    return ret
+
+def mul(d, x, k):
+    return sum(((x//7**i*k) % 7)*7**i for i in range(d))
+
+tr2 = translations(2)
+tr3 = translations(3)
+minus2 = [tr2[mul(2,i,-1)] for i in range(49)]
+minus3 = [tr3[mul(3,i,-1)] for i in range(343)]
+empty = (1,0,0,0,0,0,0)
+
+def regular():
+    # Reframe a coplanar quartet using any ordered triangle of it.
+    def canonical(P):
+        vals = []
+        for a,b,c,d in permutations(P):
+            u,v = (b%7-a%7, b//7-a//7)
+            w,z = (c%7-a%7, c//7-a//7)
+            det = (u*z-v*w)%7
+            if det == 0:
+                return -1
+            x,y = (d%7-a%7, d//7-a//7)
+            inv = pow(det,5,7)
+            vals.append(((z*x-w*y)*inv)%7 + 7*(((-v*x+u*y)*inv)%7))
+        return min(vals)
+
+    multiples = [tuple(1<<mul(3,y,k) for k in range(1,7))
+                 for y in range(343)]
+    def ok(q,y):
+        return not any(a & b for a,b in zip(multiples[y],q[6:0:-1]))
+    def add(q,y):
+        s = minus3[y]
+        a = [1]
+        for j in range(1,7):
+            a.append(q[j] | s(a[-1]))
+        return tuple(a)
+    def more(q,left,need):
+        cand = [y for y in left if ok(q,y)]
+        if len(cand)<need:
+            return False
+        if need==1:
+            return True
+        for i in range(len(cand)-need+1):
+            if more(add(q,cand[i]),cand[i+1:],need-1):
+                return True
+        return False
+    for p in range(49):
+        if p in (0,1,7) or canonical((0,1,7,p)) != p:
             continue
-        sign = 1 if area > 0 else -1
-        for z in sites:
-            gaps = [sign * oriented(x, y, z) for x, y in ((a,b), (b,c), (c,a))]
-            if min(gaps) <= 0:
-                continue
-            for (x, y), gap in zip(((a,b), (b,c), (c,a)), gaps):
-                norm2 = (y[0]-x[0])**2 + (y[1]-x[1])**2
-                assert gap**2 * (16 * 2**2)**2 >= norm2
-            checked += 1
-    # A real closed-cap estimate with fractional cap mass.
-    epsilon = F(1, 100)
-    for depth in range(1, 13):
-        for violation in range(1, 13):
-            atom = epsilon * depth / violation
-            cap = 1 - epsilon
-            assert atom * violation - (1 - cap) * depth == 0
-    return checked
-
-
-def rounding_examples():
-    # A non-saturated affine lattice. Check correction by a positive word
-    # in the quotient and Cramer's rule, with no saturation assumption.
-    vals = (-6, 0, 4, 10)
-    counts = [F(1, 4)] * len(vals)
-    assert sum(counts) == 1 and sum(x*t for x,t in zip(vals, counts)) == 2
-    for p in (7, 53, 1009, 8191):
-        base = [int(p*t) for t in counts]
-        length = p - sum(base)
-        weight = 2*p - sum(x*c for x,c in zip(vals,base))
-        for steps in range(6):
-            if (weight - steps*4) % 6 == 0:
+        q = empty
+        for y in (0,1,7,p,49):
+            if not ok(q,y):
                 break
+            q = add(q,y)
         else:
-            raise AssertionError("class in the generated lattice was missed")
-        y0 = -(weight - steps*4)//6
-        corr = [y0, length-steps-y0, steps, 0]
-        fixed = [c+d for c,d in zip(base, corr)]
-        assert sum(fixed) == p and sum(x*c for x,c in zip(vals,fixed)) == 2*p
-        assert max(map(abs,corr)) <= (4+16+2)*(16+1)
-    # Cofactor facet evaluations in an example of each dimension.
-    for d in (1, 2, 3):
-        cols = [(1,)+v for v in product((0,2), repeat=d)]
-        for group in combinations(cols, d+1):
-            assert abs(det([list(col) for col in group])) <= factorial(d+1)*2**(d+1)
-    return True
+            guard(not more(q,list(range(50,343)),5), "ten large sites")
 
+# Row catalog. Row identifiers are global, bit-list indices local to size.
+rot = [[((a<<j)|(a>>(7-j))) & 127 for a in range(128)] for j in range(7)]
+neg = [sum(1<<((-i)%7) for i in bits(a)) for a in range(128)]
+plus = []
+for a in range(128):
+    s = [0]*128
+    for b in range(1,128):
+        bit = b & -b
+        s[b] = s[b-bit] | rot[bit.bit_length()-1][a]
+    plus.append(s)
 
-def local_bounds():
-    # Each bound is affine in e=r-1. Testing the intercept and a unit
-    # increase proves it at every e>=1, since larger p only improves it.
-    def slacks(e, p):
-        k, q = 2*e+1, p-1
-        return (q-32*e, q-7*e-4*k, p-8*k-1, q-4*e-(p-2*k),
-                p+1-2*(33*(e+1)-29), p-4*k)
-    at_one = slacks(1,73)
-    at_two = slacks(2,139)
-    assert min(at_one) >= 0 and all(b>=a for a,b in zip(at_one,at_two))
-    assert min(slacks(0,11)) >= 0
+row = []
+sums = []
+large = []
+mx = []
+level = [[] for _ in range(13)]
+norm = [[] for _ in range(13)]
+unit = [[] for _ in range(13)]
+idof = {}
 
+def tx(v,k,h):
+    return tuple(sorted((k*x+h)%7 for x in v))
 
-def seed_and_boundary_examples():
-    # GL(2,5) lets us fix the first basis in a pair. Test every ordered
-    # second basis. The count here is an independent subset-sum calculation.
-    pts = list(product(range(5), repeat=2))
-    basis_count = 0
-    for u,w in permutations(pts, 2):
-        if (u[0]*w[1] - u[1]*w[0]) % 5 == 0:
+for a in range(13):
+    for v in combinations_with_replacement(range(7),a):
+        counts = [v.count(i) for i in range(7)]
+        if max(counts)>6:
             continue
-        sums = {(0,0)}
-        for x,y in ((1,0), (0,1), u,w):
-            sums |= {((i+x)%5,(j+y)%5) for i,j in sums}
-        assert len(sums) >= comb(2+2,2)
-        basis_count += 1
-    assert basis_count == 480
-    # All cyclic sets and all translates at p=7, evaluated exactly using
-    # character orthogonality (the sum over characters is 7 or 0).
-    for code in range(128):
-        a = {i for i in range(7) if code >> i & 1}
-        for w in range(7):
-            boundary = len({(i+w)%7 for i in a} - a)
-            for k in range(1,7):
-                translated = {(i+k*w)%7 for i in a}
-                diff = len(a ^ translated)
-                coeff = sum(2*(i==j) - ((i-j+k*w)%7==0) - ((i-j-k*w)%7==0)
-                            for i in a for j in a)
-                assert coeff == diff <= 2*k*boundary
-    return basis_count
+        s = [1]+[0]*7
+        for i,x in enumerate(v):
+            for j in range(min(i+1,7),0,-1):
+                s[j] |= rot[x][s[j-1]]
+        if s[7]&1:
+            continue
+        u = len(row)
+        idof[v] = u
+        row.append(v)
+        sums.append(s)
+        mx.append(max(counts))
+        large.append(sum(c>=4 for c in counts))
+        level[a].append(u)
+        if not v or v==min(tx(v,1,-x) for x in set(v)):
+            norm[a].append(u)
+            if not v or v==min(tx(v,k,-k*x) for k in range(1,7)
+                               for x in set(v)):
+                unit[a].append(u)
+
+# okbits[a][j][b]: rows with j-sums disjoint from height mask b
+okbits = []
+for L in level:
+    byj = [None]
+    for j in range(1,7):
+        singles = [sum(1<<i for i,u in enumerate(L)
+                       if not (sums[u][j]>>x)&1) for x in range(7)]
+        t = [(1<<len(L))-1]*128
+        for b in range(1,128):
+            k = b & -b
+            t[b] = t[b-k] & singles[k.bit_length()-1]
+        byj.append(t)
+    okbits.append(byj)
+
+@lru_cache(None)
+def limrows(a,h,g):
+    return sum(1<<i for i,u in enumerate(level[a])
+               if mx[u]<=h and large[u]<=g)
+
+def plane(n,g):
+    # A plane of target size n, at most g large sites.
+    def capacity(holes,h,g):
+        z = holes.bit_count()
+        return z*min(3,h)+min(g,z)*max(0,h-3)
+    def fill(q,js,need,b,h,g):
+        if not need:
+            return True
+        caps = [(min(b,capacity(127 ^ ((q[6]>>(7*j))&127),h,g)),j)
+                for j in js]
+        total = sum(c for c,j in caps)
+        if total<need:
+            return False
+        c,j = min(caps)
+        rest = tuple(i for i in js if i!=j)
+        for size in range(max(0,need-total+c),min(c,need)+1):
+            mask = limrows(size,h,g)
+            for k in range(1,min(6,size)+1):
+                f = (q[7-k]>>(7*((k*j)%7))) & 127
+                mask &= okbits[size][k][f]
+                if not mask:
+                    break
+            if size==need and mask:
+                return True
+            for i in bits(mask):
+                u = level[size][i]
+                z = q
+                for x in row[u]:
+                    z = take(z,minus2[x+7*j])
+                if fill(z,rest,need-size,b,h,g-large[u]):
+                    return True
+        return False
+
+    for a in range(1,13):
+        h = min(6,(8*a-n)//7)
+        if h<1:
+            continue
+        for u in unit[a]:
+            if mx[u]>h or large[u]>g:
+                continue
+            for b in range((n-a+5)//6,min(a,n-a)+1):
+                for v in norm[b]:
+                    r = g-large[u]-large[v]
+                    if r<0 or mx[v]>h:
+                        continue
+                    su,sv = sums[u],sums[v]
+                    cap = sum(min(b,capacity(127 ^ neg[plus[su[j-1]][sv[7-j]]],
+                                             h,r)) for j in range(2,7))
+                    if cap<n-a-b:
+                        continue
+                    q = tuple(sum(neg[plus[su[k-i]][sv[i]]] << (7*((-i)%7))
+                                  for i in range(k+1)) for k in range(7))
+                    if fill(q,tuple(range(2,7)),n-a-b,b,h,r):
+                        return True
+    return False
+
+def signed():
+    n = 92
+    B = comb(n,7)
+    E = 343*(3*n+18*9)-n*n
+    guard(B<2**40 and E==141770,"profile constants")
+    cost = [sum(t>=a for a in (20,21,23,24)) for t in range(25)]
+    # Base-2^40 digits. Each Z-degree uses 14 digits to accommodate
+    # the unwrapped product of two residue coefficients (X-degree <=12).
+    w = 40
+    M = ((1<<(7*w))-1)*sum(1<<(14*w*k) for k in range(8))
+    def fold(a,b):
+        z = a*b
+        return (z & M) + ((z>>(7*w)) & M)
+    one = [[sum(comb(t,k)<<(w*(14*k+(k*j)%7))
+                for k in range(min(7,t)+1)) for t in range(25)] for j in range(7)]
+    @lru_cache(None)
+    def two(i,a,b):
+        return fold(one[i][a],one[i+1][b])
+    @lru_cache(None)
+    def three(a,b,c):
+        return fold(two(0,a,b),one[2][c])
+    @lru_cache(16384)
+    def four(d,e,f,g):
+        return fold(two(3,d,e),two(5,f,g))
+    c = [0,1]
+    for p in range(2,8):
+        c = [(p-1)*(c[i] if i<len(c) else 0)+(c[i-1] if i else 0)
+             for i in range(p+1)]
+    guard(c[1:]==[720,1764,1624,735,175,21,1],"cycles")
+    digit = (1<<w)-1
+    for t in combinations_with_replacement(range(25),7):
+        if sum(t)!=n or sum(cost[k] for k in t)>9:
+            continue
+        D = 7*sum(k*k for k in t)-n*n
+        R = isqrt((D-1)//2)+1
+        if E*sum(c[j]*R**(j-2) for j in range(2,8)) < B*factorial(7):
+            continue
+        # Affine 2-transitivity: put two largest entries at 0,1.
+        for z,d,e,f,g in set(permutations(t[:5])):
+            v = (three(t[6],t[5],z)*four(d,e,f,g))>>(98*w)
+            K = (v & digit) + ((v>>(7*w)) & digit)
+            guard(E*(7*K-B)+B*D>0, "signed trace")
+
+def prism():
+    # Projected bases numbered as x+7y. Corners, then midpoints 01,02,12.
+    base = (0,2,14,1,7,8)
+    outside = ((1<<343)-1) ^ sum(127<<(7*b) for b in base)
+    clipped = []
+    for v in row:
+        clipped.append(idof[tuple(x for x in range(7)
+                                  for _ in range(min(3,v.count(x))))])
+    @lru_cache(16384)
+    def dp(tab):
+        if not tab:
+            return empty
+        q = dp(tab[:-1])
+        off = 7*base[len(tab)-1]
+        for x in row[tab[-1]]:
+            q = take(q,minus3[off+x])
+        return q
+    def extend(q,allowed,r):
+        possible = allowed & ~q[6]
+        if r==1:
+            return bool(possible)
+        if r==7 and possible.bit_count()<2:
+            return False
+        while possible:
+            bit = possible & -possible
+            y = bit.bit_length()-1
+            if extend(take(q,minus3[y]),possible,r-1):
+                return True
+            possible -= bit
+        return False
+    @lru_cache(65536)
+    def coretest(tab):
+        return extend(dp(tab),outside,7)
+    @lru_cache(131072)
+    def side(u,v,m):
+        s,t = sums[u],sums[v]
+        return (okbits[m][5][neg[plus[s[1]][t[1]]]]
+                & okbits[m][3][neg[plus[s[2]][t[2]]]]
+                & okbits[m][1][neg[plus[s[3]][t[3]]]])
+    @lru_cache(65536)
+    def links(u,b,m):
+        return tuple((v,mask) for v in norm[b] if (mask:=side(u,v,m)))
+    # If a nontrivial corner is present, we can normalize the first
+    # such corner modulo heights' units as well as translations.
+    firstok = set(u for L in unit for u in L)
+    nontriv = [len(set(v))>1 for v in row]
+    scalar = [sum(1<<i for i,u in enumerate(L)
+                  if row[u]==min(tx(row[u],k,0) for k in range(1,7)))
+              for L in level]
+    @lru_cache(8192)
+    def ids(m,mask):
+        return tuple(level[m][i] for i in bits(mask))
+    for a,b,c in combinations_with_replacement(range(13),3):
+        for d in range(min(12,24-a-b)+1):
+            for e in range(min(12,24-a-c)+1):
+                f = 48-a-b-c-d-e
+                if not 0<=f<=min(12,24-b-c):
+                    continue
+                for u in unit[a]:
+                    for v,A in links(u,b,d):
+                        if not nontriv[u] and v not in firstok:
+                            continue
+                        for w,B in links(u,c,e):
+                            h = nontriv[u] or nontriv[v]
+                            if not h and w not in firstok:
+                                continue
+                            C = side(v,w,f)
+                            if not C:
+                                continue
+                            I = A if h or nontriv[w] else A & scalar[d]
+                            for x in ids(d,I):
+                                for y in ids(e,B):
+                                    for z in ids(f,C):
+                                        t = (u,v,w,x,y,z)
+                                        ct = tuple(clipped[i] for i in t)
+                                        if coretest(ct):
+                                            guard(not extend(dp(t),outside,7),
+                                                  "48 inside, 7 outside")
+
+def check_p7_budget_signed_and_48():
+    regular()
+    for n,g in ((20,0),(21,1),(23,2),(24,3)):
+        guard(not plane(n,g),"planar occupancy")
+    signed()
+    prism()
+    guard(2*4+5*10==58 and 2*2+5*3>3*6,"degree split")
+    print("s <= 92; eta <= 86; triangular threshold <= 48")
 
 
-def check_quantitative_bounds():
-    print("Fixed integral model sizes:",model_sizes())
-    print("Lattice (rank, log W, log R, log K, log H):", lattice_parameters())
-    print("Finite-model minor bound:", model_and_side_bounds())
-    print("Chart bounds (rank, log B, kernel dimension, lambda exponent, beta exponent, count exponent):")
-    for rank, b, n, h, k, v, e, lam, g, b_next in finite_parameters():
-        print(rank, b, 3-rank, lam if rank < 3 else "-", g if rank < 3 else "-", v+e+4)
-    print("Interior triangle / lattice-point pairs:", geometry_examples())
-    assert rounding_examples()
-    local_bounds()
-    print("Second bases checked:",seed_and_boundary_examples())
-    print("All exact parameter and geometry checks passed.")
-
-
-# Fourier bound at seven
-
-def polynomial(x):
-    return 8*x**3 + 4*x**2 - 4*x - 1
-
-
-def stirling_row(n):
-    row = [1]
-    for k in range(n):
-        out = [0]*(len(row)+1)
-        for j,value in enumerate(row):
-            out[j] += k*value
-            out[j+1] += value
-        row = out
-    return row
-
-
-def check_fourier_bound():
-    # The cosines at angles 2pi/7, 4pi/7, 6pi/7 are the three roots,
-    # in decreasing order. Disjoint sign-changing intervals isolate them.
-    intervals = ((F(3,5),F(5,8)), (F(-1,4),F(-2,9)), (F(-1),F(-9,10)))
-    assert all(polynomial(lo)*polynomial(hi) < 0 for lo,hi in intervals)
-    assert all(intervals[i][0] > intervals[i+1][1] for i in range(2))
-    cos_up = [hi for lo,hi in intervals]
-    n = 103
-    profiles = set(permutations([24]*4+[7,0,0]))
-    assert len(profiles) == 105
-    upper = max(sum(t*t for t in a) +
-                2*sum(c*sum(a[i]*a[(i+k)%7] for i in range(7))
-                      for k,c in enumerate(cos_up,1)) for a in profiles)
-    assert upper == F(37421,15) < 50**2
-    full, tail = divmod(n,6)
-    s2 = 343*(36*full+tail*tail)-n*n
-    coeff = stirling_row(7)
-    assert coeff == [0,720,1764,1624,735,175,21,1]
-    error = s2*sum(coeff[j]*50**(j-2) for j in range(2,8))
-    falling = prod(range(n-6,n+1))
-    margin = falling+342*factorial(6)*n-error
-    assert (s2,margin) == (199650,6514622471520)
-    assert margin > 0
-    print(f"105 pencil vertices, squared Fourier bound {upper} < 2500.")
-    print(f"Nontrivial Fourier energy <= {s2}, positive numerator {margin}.")
-    print("s(C_7^3) <= 103, eta(C_7^3) <= 97")
-
+# ---------------------------------------------------------------------------
+# Part 3: p = 7 Chevalley-Warning count residues and r = 1..6 prism tables
+# ---------------------------------------------------------------------------
 
 # Chevalley–Warning residues at seven
 
@@ -369,7 +552,7 @@ class CountTable:
             self.masks.append(row)
 
     def zero_counts(self, seq, limit=None):
-        assert len(seq) <= self.n
+        guard(len(seq) <= self.n, "verification check failed")
         limit = len(seq) if limit is None else min(limit,len(seq))
         a = [1] + [0]*limit
         for number, x in enumerate(seq, 1):
@@ -391,18 +574,18 @@ def degree_witness(p):
     n = 9*p-8
     # Values of (1-e1^(p-1))*(1-e_p) on the Boolean cube by layer.
     vals = [(1-pow(i,p-1,p))*(1-choose(i,p)) % p for i in range(n+1)]
-    assert vals[0] == 1 and vals[p] == 0
-    assert all(v == ((1-i//p) % p if i%p == 0 else 0) for i,v in enumerate(vals))
+    guard(vals[0] == 1 and vals[p] == 0, "verification check failed")
+    guard(all(v == ((1-i//p) % p if i%p == 0 else 0) for i,v in enumerate(vals)), "verification check failed")
     # Differences on every subcube, with forced occupied indices and
     # sufficient remaining free indices; multiplying by a monomial simply
     # fixes those indices as well.
     for size in range(2*p, n+1):
         for pinned in range(n-size+1):
-            assert sum((-1)**j*choose(size,j)*vals[pinned+j]
-                       for j in range(size+1)) % p == 0
+            guard(sum((-1)**j*choose(size,j)*vals[pinned+j]
+                       for j in range(size+1)) % p == 0, "verification check failed")
     totals = [choose(n,j*p)*vals[j*p] % p for j in range(n//p+1)]
-    assert all(sum(a*b for a,b in zip(row,totals)) % p == 0
-               for row in warning_rows(n,p))
+    guard(all(sum(a*b for a,b in zip(row,totals)) % p == 0
+               for row in warning_rows(n,p)), "verification check failed")
     return totals
 
 
@@ -410,16 +593,16 @@ def incidence():
     p = 7
     directions = [v for v in product(range(p),repeat=3)
                   if any(v) and next(t for t in v if t) == 1]
-    assert len(directions) == 57
+    guard(len(directions) == 57, "verification check failed")
     pts = list(product(range(p),repeat=3))
     planes = [{x for x in pts if sum(a*b for a,b in zip(v,x))%7 == c}
               for v in directions for c in range(p)]
-    assert len(planes) == 399 and all(len(h) == 49 for h in planes)
-    assert all(sum(x in h for h in planes) == 57 for x in pts)
+    guard(len(planes) == 399 and all(len(h) == 49 for h in planes), "verification check failed")
+    guard(all(sum(x in h for h in planes) == 57 for x in pts), "verification check failed")
     # By translation and GL(3,7) transitivity this is the common pair number.
     o = (0,0,0)
-    assert all(sum(o in h and x in h for h in planes) == 8 for x in pts if x!=o)
-    assert (7**3-7)//(7**2-7)*(3*7-7)+4 == 116
+    guard(all(sum(o in h and x in h for h in planes) == 8 for x in pts if x!=o), "verification check failed")
+    guard((7**3-7)//(7**2-7)*(3*7-7)+4 == 116, "verification check failed")
     return planes
 
 
@@ -429,35 +612,35 @@ def check_count_residues():
     small = [(1,2,3),(2,3,1),(4,2,3),(6,5,1),(0,2,2),(0,0,0),(1,2,3)]
     brute = [sum(all(sum(x[t] for x in subset)%p == 0 for t in range(3))
                  for subset in combinations(small,j)) for j in range(len(small)+1)]
-    assert dp.zero_counts(small) == brute
+    guard(dp.zero_counts(small) == brute, "verification check failed")
     X = [(0,0,0),(2,0,0),(0,2,0)]
     for x,y in ((1,0),(0,1),(1,1)):
         X += [(x,y,1),(x,y,6)]
     lower = X * 6
-    assert dp.zero_counts(lower,7)[7] == 0
-    assert dp.zero_counts([x for x in lower if x!=(0,0,0)],7)[1:] == [0]*7
+    guard(dp.zero_counts(lower,7)[7] == 0, "verification check failed")
+    guard(dp.zero_counts([x for x in lower if x!=(0,0,0)],7)[1:] == [0]*7, "verification check failed")
     plane_seq = list(product((0,1),(0,1),(1,)))*6
-    assert dp.zero_counts(plane_seq,7)[1:] == [0]*7
-    assert dp.zero_counts([(0,0,1),(1,0,1)]*6,7)[1:] == [0]*7
+    guard(dp.zero_counts(plane_seq,7)[1:] == [0]*7, "verification check failed")
+    guard(dp.zero_counts([(0,0,1),(1,0,1)]*6,7)[1:] == [0]*7, "verification check failed")
     planes = incidence()
     # Seven free orbits of the linear transvection (x,y,z)->(x+y,y,z).
     # Only a whole orbit can be an invariant nonempty subset of size <=7.
     bases = [(t,t*t%7) for t in range(1,7)] + [(1,2)]
     short_example = {(x,y,z) for y,z in bases for x in range(7)}
-    assert len(short_example) == 49
-    assert {((x+y)%7,y,z) for x,y,z in short_example} == short_example
-    assert max(len(short_example & h) for h in planes if (0,0,0) in h) <= 18
+    guard(len(short_example) == 49, "verification check failed")
+    guard({((x+y)%7,y,z) for x,y,z in short_example} == short_example, "verification check failed")
+    guard(max(len(short_example & h) for h in planes if (0,0,0) in h) <= 18, "verification check failed")
     short_counts = dp.zero_counts(sorted(short_example),7)[1:]
-    assert all(v % 7 == 0 for v in short_counts) and short_counts[-1] >= 7
+    guard(all(v % 7 == 0 for v in short_counts) and short_counts[-1] >= 7, "verification check failed")
     rows = warning_rows(n,p)
-    assert len(rows) == 31 and rank_mod(rows,p) == 5
-    assert rank_mod([row[3:] for row in rows], p) == 5
+    guard(len(rows) == 31 and rank_mod(rows,p) == 5, "verification check failed")
+    guard(rank_mod([row[3:] for row in rows], p) == 5, "verification check failed")
     minor_rows = (25, 28, 35, 42, 49)
-    assert rank_mod([rows[m - 25][3:] for m in minor_rows], p) == 5
+    guard(rank_mod([rows[m - 25][3:] for m in minor_rows], p) == 5, "verification check failed")
     for prime in (3,5,7,11,13):
         totals = degree_witness(prime)
         if prime == 7:
-            assert totals == [1,0,0,0,0,0,0,1]
+            guard(totals == [1,0,0,0,0,0,0,1], "verification check failed")
     # Find actual length-55 sets representing every point in the affine
     # CW solution space. Each representative is checked by counting all
     # lengths. A fixed bounded loop makes verification fail closed.
@@ -471,18 +654,18 @@ def check_count_residues():
         if key in seen:
             continue
         counts = dp.zero_counts(seq)[::7]
-        assert counts[1] == first[7] and counts[1] > 0
-        assert all(sum(a*b for a,b in zip(row,counts)) % p == 0 for row in rows)
+        guard(counts[1] == first[7] and counts[1] > 0, "verification check failed")
+        guard(all(sum(a*b for a,b in zip(row,counts)) % p == 0 for row in rows), "verification check failed")
         ss = set(seq)
-        assert max(len(ss & h) for h in planes) <= 24
+        guard(max(len(ss & h) for h in planes) <= 24, "verification check failed")
         a, b = key
         residues = [v % 7 for v in counts]
         formula = [1, a, b, 6*a + 5*b, 2*a + 3*b, 4*a + 3*b, 4*a + 5*b, 1 + 2*a + b]
-        assert residues == [v % 7 for v in formula]
+        guard(residues == [v % 7 for v in formula], "verification check failed")
         seen[key] = (trial, counts[1], residues)
         if len(seen) == 49:
             break
-    assert set(seen) == set(product(range(p), repeat=2))
+    guard(set(seen) == set(product(range(p), repeat=2)), "verification check failed")
     # Persistent witness for the exact N_7 cited in the text. A point is
     # encoded as x + 7*y + 49*z, independent of sample ordering.
     witness_codes = (
@@ -492,11 +675,11 @@ def check_count_residues():
         283, 287, 288, 290, 295, 298, 299, 307, 310, 323, 327, 337, 341,
     )
     witness = [(u % p, (u // p) % p, u // p**2) for u in witness_codes]
-    assert len(set(witness)) == n
+    guard(len(set(witness)) == n, "verification check failed")
     witness_counts = dp.zero_counts(witness)[::p]
-    assert witness_counts[1] == 591115
-    assert [v % p for v in witness_counts] == [1, 0, 0, 0, 0, 0, 0, 1]
-    assert rank_mod([s[2] for s in seen.values()],p) == 3
+    guard(witness_counts[1] == 591115, "verification check failed")
+    guard([v % p for v in witness_counts] == [1, 0, 0, 0, 0, 0, 0, 1], "verification check failed")
+    guard(rank_mod([s[2] for s in seen.values()],p) == 3, "verification check failed")
     print("31 symmetric CW rows of rank 5. All 49/49 possible modular vectors realized.")
     print(f"Deterministic samples used: {trial}. Fixed zero-residue witness: N_7 = {witness_counts[1]}.")
     print("49-point transvection example, exact nonempty short counts:",short_counts)
@@ -663,23 +846,23 @@ def prism_sums(rows):
 
 def outside_extensions(sums, r):
     """Search outside multisets in order of the code of their negative."""
-    assert not (sums[7] & 1)
+    guard(not (sums[7] & 1), "verification check failed")
     levels = [0] * r
 
     def visit(current, available, remaining):
         candidates = available & ~current[6]
         if remaining == 1 and candidates:
-            raise AssertionError("a zero-free extension of length 55 exists")
+            raise RuntimeError("a zero-free extension of length 55 exists")
         for i in bit_indices(candidates):
             levels[r - remaining] += 1
             extended = list(current)
             adjoin_index(extended, NEGATIVE_POINTS[i])
-            assert not (extended[7] & 1)
+            guard(not (extended[7] & 1), "verification check failed")
             # Every later index was already eligible; allow this value again.
             visit(extended, candidates & ~((1 << i) - 1), remaining - 1)
 
     visit(sums, OUTSIDE_NEGATIVES, r)
-    assert all(count == 0 for count in levels[1:])
+    guard(all(count == 0 for count in levels[1:]), "verification check failed")
     return levels[0]
 
 
@@ -694,7 +877,7 @@ def check_sixfold_sumsets():
             for x in sites:
                 expanded |= translate(sums, TRANSLATIONS[x])
             sums = expanded
-        assert sums == FULL_GROUP
+        guard(sums == FULL_GROUP, "verification check failed")
 
 
 def check_prism():
@@ -716,16 +899,17 @@ def check_prism():
                 singles += outside_extensions(prism_sums(table), r)
         result = (profiles, tables, by_absorption, singles)
         print(f"r={r}: {result}", flush=True)
-        assert result == row
+        guard(result == row, "verification check failed")
     print("1,122 profiles; 53,649 direct extension tests; zero complete extensions.")
 
 
-if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run without -O: these certificates use assertions.")
-    check_quantitative_bounds()
-    check_fourier_bound()
+def main():
+    check_effective_2_962()
+    check_p7_budget_signed_and_48()
     check_count_residues()
     check_prism()
-    print("ALL EFFECTIVE AND SEVEN-TERM CHECKS PASSED.")
+    print("ALL EFFECTIVE (p >= 2^962) AND SEVEN-TERM CHECKS PASSED.")
 
+
+if __name__ == "__main__":
+    main()

@@ -2,8 +2,9 @@
   "title": "Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of Z_p^3 for Large Primes",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-10",
-  "version": "2.0.0",
+  "publication_date": "2026-12-11",
+  "version": "3.0.0",
+  "publisher": "Zenodo",
   "access_right": "open",
   "license": "cc-by-4.0",
   "creators": [
@@ -18,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "For every prime p ≥ 2^(10^13), the Erdős–Ginzburg–Ziv and short zero-sum constants in rank three are s(C_p^3) = 9p − 8 and η(C_p^3) = 8p − 7. Subgroup induction gives s(C_n^3) = 9n − 8 when every prime factor of n is 3, 5, or at least 2^(10^13). For primes p ≥ 11, a sequence of length 9p − 8 contains a p-term zero-sum if the number r of terms outside a triangular prism satisfies 66r ≤ p + 59. For a rank-three lattice table with atom cap one, no strict witness, and ambient hollow capped interior, a mass deficit δ ≤ 2^(−4,000,000) forces a prismatic nine with outside mass at most 2δ. Explicit flatness windows and a finite-group chart construction give the prime threshold. At exponent seven, 55 ≤ s(C_7^3) ≤ 103 and 49 ≤ η(C_7^3) ≤ 97. Every 55-term sequence with at least 49 terms over a triangular base contains a seven-term zero-sum. All 49 normalized modular count vectors allowed by the symmetric Chevalley–Warning congruences at length 55 occur.",
+  "description": "For every prime p ≥ 2^962, the Erdős–Ginzburg–Ziv and short zero-sum constants in rank three are s(C_p^3) = 9p − 8 and η(C_p^3) = 8p − 7. Subgroup induction gives s(C_n^3) = 9n − 8 when every prime factor of n is 3, 5, or at least 2^962. For primes p ≥ 11, a sequence of length 9p − 8 contains a p-term zero-sum if the number r of terms outside a triangular prism satisfies 66r ≤ p + 59. For a rank-three lattice table with atom cap one, no strict witness, and ambient hollow capped interior, a packet-deformation and barycentric-dilation proof establishes quantitative uniform stability across the full open window 0 ≤ δ < 1/8 (matching the sharp common fixed-model gap γ = 1/8), recovering a prismatic nine with gain at least 2, outside mass at most δ, and every site weight at least 1 − 2δ. A simultaneous finite-field chart with correction cosets and a planar width reset via Hurkens's flatness bound transfers this stability to sequences at p ≥ 2^962. At exponent seven, a large-site occupancy budget (at most 9 sites of multiplicity at least 4 and planar occupancy bounds 19, 20, 22, 23 for 0, 1, 2, 3 large sites) and a signed pencil-trace Fourier bound give 55 ≤ s(C_7^3) ≤ 92 and 49 ≤ η(C_7^3) ≤ 86; every 55-term sequence with at least 48 terms over a triangular base contains a seven-term zero-sum; and all 49 normalized modular count vectors allowed by the symmetric Chevalley–Warning congruences at length 55 occur.",
   "keywords": [
     "Erdős-Ginzburg-Ziv constant",
     "zero-sum problems",
