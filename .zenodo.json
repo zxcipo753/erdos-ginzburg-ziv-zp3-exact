@@ -1,9 +1,9 @@
 {
-  "title": "Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of Z_p^3 for Large Primes",
+  "title": "Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of Z_p^3 at Seven and for Large Primes",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-11",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "publisher": "Zenodo",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "For every prime p ≥ 2^962, the Erdős–Ginzburg–Ziv and short zero-sum constants in rank three are s(C_p^3) = 9p − 8 and η(C_p^3) = 8p − 7. Subgroup induction gives s(C_n^3) = 9n − 8 when every prime factor of n is 3, 5, or at least 2^962. For primes p ≥ 11, a sequence of length 9p − 8 contains a p-term zero-sum if the number r of terms outside a triangular prism satisfies 66r ≤ p + 59. For a rank-three lattice table with atom cap one, no strict witness, and ambient hollow capped interior, a packet-deformation and barycentric-dilation proof establishes quantitative uniform stability across the full open window 0 ≤ δ < 1/8 (matching the sharp common fixed-model gap γ = 1/8), recovering a prismatic nine with gain at least 2, outside mass at most δ, and every site weight at least 1 − 2δ. A simultaneous finite-field chart with correction cosets and a planar width reset via Hurkens's flatness bound transfers this stability to sequences at p ≥ 2^962. At exponent seven, a large-site occupancy budget (at most 9 sites of multiplicity at least 4 and planar occupancy bounds 19, 20, 22, 23 for 0, 1, 2, 3 large sites) and a signed pencil-trace Fourier bound give 55 ≤ s(C_7^3) ≤ 92 and 49 ≤ η(C_7^3) ≤ 86; every 55-term sequence with at least 48 terms over a triangular base contains a seven-term zero-sum; and all 49 normalized modular count vectors allowed by the symmetric Chevalley–Warning congruences at length 55 occur.",
+  "description": "For p = 7 and for every prime p ≥ 2^131, the Erdős–Ginzburg–Ziv and short zero-sum constants in rank three are s(C_p^3) = 9p − 8 and η(C_p^3) = 8p − 7; in particular, at the smallest previously open prime p = 7, s(C_7^3) = 55 and η(C_7^3) = 49. Subgroup induction gives s(C_n^3) = 9n − 8 whenever every prime divisor of n belongs to {3, 5, 7} ∪ {p ≥ 2^131}. For large primes, multiplicative-growth Fourier reservoirs with zero exception fraction, a four-dimensional Steinitz rearrangement lift decoupling determinant feasibility from per-site shaving, a Hurkens planar width reset, and three concentric planar rectangles lower the explicit threshold to p ≥ 2^131, feeding the sharp uniform lattice stability theorem across 0 ≤ δ < 1/8 and modular deficit absorption over a prismatic nine. At exponent seven, unrestricted multiplicity compression reduces extremal sequences to multiplicities in {1, 2, 6} with 3-AP-free support and no centered triple outside any site of multiplicity at least two; exhaustive planar capacities [10, 14, 18, 21, 24], saturation and C_5 cross bounds across all 15 four-sixfold planar templates, an exact rational Fourier certificate for L ≤ 2, exact nine-identity integer Fourier certificates combining seven forbidden simplex-sumset equalities with the anchor 3-AP equality and exact 3-AP-free cubic identity A_3(V) − 3D(V) for L = 3 and the noncoplanar L = 4 tetrahedron, and exhaustive clique/sumset exclusions across all 790 affine core orbits for L ∈ {5, 6, 7, 8, 9} exclude length 55 completely.",
   "keywords": [
     "Erdős-Ginzburg-Ziv constant",
     "zero-sum problems",

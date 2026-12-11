@@ -7,7 +7,8 @@
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \hypersetup{
-  pdftitle={Exact Erdos-Ginzburg-Ziv and Short Zero-Sum Constants of Zp3 for Large Primes},
+  pdftitle={Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants
+            of (Z/pZ) cubed at Seven and for Large Primes},
   pdfauthor={Qian Peng and Peiwei Wu}
 }
 \allowdisplaybreaks
@@ -29,9 +30,10 @@
 \DeclareMathOperator{\relint}{relint}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\width}{width}
-\newcommand{\effcert}{\texttt{verify\_effective\_and\_p7.py}}
+\newcommand{\threshcert}{\texttt{verify\_threshold\_2\_131.py}}
+\newcommand{\sevencert}{\texttt{verify\_exact\_p7.py}}
 
-\title{Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants of \(\mathbb{Z}_p^3\) for Large Primes}
+\title{Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants of \(\mathbb{Z}_p^3\) at Seven and for Large Primes}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 11, 2026}
 
@@ -39,67 +41,68 @@
 \maketitle
 
 \begin{abstract}
-For every prime \(p\ge 2^{962}\), we prove that
+For \(p=7\) and for every prime \(p\ge 2^{131}\), we prove that
 \(s(C_p^3)=9p-8\) and \(\eta(C_p^3)=8p-7\).
-The stability estimate underlying the proof is uniform in the lattice
-sites. For a witness-free table of mass \(9-\delta\) with ambient
-hollow capped body, every deficit \(0\le\delta<1/8\) forces all but
-\(\delta\) units of mass onto a prismatic nine, with weight at least
-\(1-2\delta\) at each of its sites. A simultaneous choice of finite-field
-coordinates and a planar width estimate transfer this conclusion to
-sequences. At seven we obtain \(55\le s(C_7^3)\le92\) and
-\(49\le\eta(C_7^3)\le86\). Every sequence of length \(55\) with at
-least \(48\) terms over a triangular base has a seven-term zero-sum.
+For large primes, the proof transfers a uniform stability theorem
+for capacitated lattice sets to finite-field sequences. A table of
+mass \(9-\delta\), with \(0\le\delta<1/8\), concentrates on nine
+sites whose individual deficits can be absorbed by the terms outside
+them. At seven, multiplicity compression reduces the problem to
+sequences with multiplicities one, two, and six. Identities for
+projected subset sums and arithmetic progressions, together with
+a finite classification of the sixfold sites, exclude length \(55\).
 \end{abstract}
 
 \section{Introduction and statements}
 
 Write \(C_n=\Z/n\Z\), also denoted by \(\Z_n\). For a finite abelian
-group \(G\) of exponent \(n\), let \(s(G)\) be the least length forcing a
-zero-sum subsequence of length \(n\), and let \(\eta(G)\) be the least
-length forcing a nonempty zero-sum subsequence of length at most \(n\).
-Subsequences are selections of indices. All counts, including counts
-in a set, are with multiplicity.
+group \(G\) of exponent \(n\), let \(s(G)\) be the least length forcing
+a zero-sum subsequence of length \(n\), and let \(\eta(G)\) be the
+least length forcing a nonempty zero-sum subsequence of length at
+most \(n\). Subsequences are selections of indices. The mass of a
+set of sites counts all occurrences at those sites.
 
 \begin{theorem}[Main theorem]\label{thm:main}
-For every prime \(p\ge 2^{962}\),
+For \(p=7\) and for every prime \(p\ge 2^{131}\),
 \[
- s(C_p^3)=9p-8,\qquad \eta(C_p^3)=8p-7 .
+                 s(C_p^3)=9p-8,\qquad \eta(C_p^3)=8p-7.
 \]
 \end{theorem}
 
 \begin{corollary}[Odd composite exponents]\label{cor:product}
 Every positive integer \(n\) whose prime divisors belong to
-\(\{3,5\}\cup\{p:p\text{ is prime and }p\ge 2^{962}\}\)
+\[
+       \{3,5,7\}\cup\{p:p\text{ is prime and }p\ge 2^{131}\}
+\]
 satisfies \(s(C_n^3)=9n-8\).
 \end{corollary}
 
 Alon and Dubiner proved a linear upper bound in every fixed rank
-\cite{AlonDubiner}. Constructions for the lower bound and their
-relation to affine caps are studied in \cite{Elsholtz,Edel}.
-Zakharov related the leading coefficient for prime moduli to a
-problem in convex geometry \cite{Zakharov}. Han and Zhang proved
-\(s(C_n^3)=9n+o(n)\) for odd \(n\) \cite{HanZhang}. The error
-term permits an unbounded number of exceptional terms. Even after
-most of a sequence has been concentrated on the six fibers of a
-triangular base, missing terms on its sides can prevent a single
-exception from completing a zero-sum. We count these deficits and
-combine exceptions when their representations draw on the same
-depleted pile.
+\cite{AlonDubiner}. Lower constructions and their relation to affine
+caps are studied in \cite{Elsholtz,Edel}. Zakharov related the leading
+coefficient for prime moduli to a problem in convex geometry
+\cite{Zakharov}. Han and Zhang proved \(s(C_n^3)=9n+o(n)\) for odd
+\(n\) \cite{HanZhang}. The error term in this asymptotic formula
+permits an unbounded number of exceptional terms. Even when almost
+all terms lie over a triangular base, a deficit at one of its sites
+can obstruct the completion of an individual exception to a zero-sum.
+The local argument counts these deficits and combines exceptions
+whose representations require copies of the same site.
 
-The geometric step is to recover nine sites from a table whose
-capacities are real and whose support can have arbitrarily large
-diameter. We deform the table while preserving its mass and shrinking
-its capped body. At a minimum of the second moment the support has
-nine sites. A bound on how much outside mass each site can absorb
-then recovers the same nine in the original table. In the finite
-group, disjoint exchanges produce several bounded coordinates at
-once. The unused freedom in their sums supplies a prescribed residue
-class. Avoidance of that class gives a planar body to which a
-quantitative width theorem applies.
+The corresponding geometric problem is to recover nine sites from a
+table with real capacities and no bound on its diameter. Deforming
+the table at fixed mass while shrinking its capped body leads to a
+minimum of the second moment supported on nine sites. A bound on the
+outside mass that each site can absorb recovers the same nine in the
+original table. To use this statement over a finite field, we reserve
+disjoint pairs of terms before choosing coordinates. Taking one term
+from each pair allows the sum to vary on a whole coset while its length
+stays fixed. This makes it possible both to detect a missing lattice
+translate in a planar projection and to lift a lattice selection back
+to the sequence.
 
 \paragraph{The triangular base.}
-Put \(e_1=(0,0), e_2=(1,0), e_3=(0,1)\) and
+Put \(e_1=(0,0)\), \(e_2=(1,0)\), \(e_3=(0,1)\), and
 \(\Delta_2=\conv\{e_1,e_2,e_3\}\). Our base is
 \[
  \begin{split}
@@ -114,6 +117,8 @@ We use the same letter for its reduction modulo an odd prime. For
  X(\mathbf d)=\{(2e_i,0):1\le i\le3\}
  \ \cup\ \{(e_i+e_j,\pm d_{ij}):1\le i<j\le3\}.
 \]
+A \emph{modular prismatic nine} is an affine image of
+\(X(\mathbf d)\) under an automorphism of \(\F_p^3\).
 Over the integers, a \emph{prismatic nine} consists of nine points
 over an affine lattice surjection onto \(\Z^2\), with one point \(A_i\)
 above each \(2e_i\), two distinct points \(B_{ij}^+,B_{ij}^-\) above
@@ -184,34 +189,44 @@ At mass nine the outside mass is zero.
 
 At mass greater than one, absence of a strict witness implies
 hollowness in the affine lattice generated by the support.
-The ambient-lattice hypothesis matters when this lattice has
+The ambient lattice matters when the generated lattice has
 nontrivial index. For example, take the integral nine with corner
 heights zero and midpoint heights \(\pm1\). Each side is a fundamental
-parallelogram of its vertex lattice. An integral base target lies
-on a side, so this nine is unit witness-free. Dilation to \(kX\)
-preserves this property. For \(k\ge3\) its projected differences
-under every ambient integral map are divisible by \(k\), precluding
-a rank-two image in \(D\). The point \((1,1,0)\) is interior to the
-dilated hull.
+parallelogram of its vertex lattice. An integral base target lies on
+a side, so this nine is unit witness-free. Dilation to \(kX\) preserves
+this property. For \(k\ge3\) its projected differences under every
+ambient integral map are divisible by \(k\), precluding a rank-two
+image in \(D\). The point \((1,1,0)\) is interior to the dilated hull.
 
 \paragraph{Charts.}
 A chart of rank \(r\) is an affine surjection \(\F_p^3\to\F_p^r\).
-Its retained values are represented by integer points in a box,
-whose coordinate radii may differ.
+Its retained values are represented by integer points in a box whose
+coordinate radii may differ.
 
 \begin{theorem}[Simultaneous charts and width reset]\label{thm:chart}
-Let \(p\ge2^{962}\) be prime. If a sequence \(S\) of length \(9p-8\)
-in \(\F_p^3\) has no \(p\)-term zero-sum, it admits an affine
-surjection \(\pi:\F_p^3\to\F_p^2\) for which
+Let \(p\ge2^{131}\) be prime. Suppose that a sequence \(S\) of length
+\(9p-8\) in \(\F_p^3\) has no \(p\)-term zero-sum. Then at least one
+of the following holds.
+\begin{enumerate}
+\item There is an affine surjection \(\pi:\F_p^3\to\F_p^2\) such that
+\(66r_{\rm out}\le p+59\), where \(r_{\rm out}\) is the number of
+terms with image outside \(D\).
+\item There is a modular prismatic nine \(X\subset\F_p^3\) such that,
+writing \(m_x\) for the multiplicity in \(S\) and \(R\) for the number
+of terms outside \(X\), one has
 \[
- r_{\rm out}=|S|-\#\{i:\pi(S_i)\in D\}<\frac{2p}{198}.
+             1\le R<(p+1)/2,\qquad
+             \sum_{x\in X}(p-1-m_x)=R-1 .
 \]
-In particular \(66r_{\rm out}\le p+59\).
+\end{enumerate}
 \end{theorem}
 
-Thus Theorems~\ref{thm:local} and~\ref{thm:chart} exclude a
-counterexample of length \(9p-8\). Section~\ref{sec:seven} treats the
-different concentration and counting questions that arise at seven.
+The two conclusions give different ways to complete a zero-sum.
+The first controls terms outside six entire fibers. The second
+controls the deficits at nine individual sites.
+Section~\ref{sec:exact} uses both to obtain the exact constants.
+Section~\ref{sec:seven} treats the concentration and counting
+questions at seven.
 
 \paragraph{External inputs.}
 We use the cyclic Erd\H{o}s--Ginzburg--Ziv theorem \cite{EGZ} and
@@ -231,10 +246,11 @@ by a lattice surjection onto a hollow lattice polygon or lies, up
 to affine lattice equivalence, in one of the twelve bounded maximal
 integral examples. Here \emph{hollow} means that the interior
 contains no lattice point. Section~\ref{sec:unit} specifies the finite
-calculation needed on these twelve classes. The two small-prime
-evaluations used for Corollary~\ref{cor:product} are due to Harborth
-\cite{Harborth} and Gao, Hou, Schmid, and Thangadurai
-\cite[Proposition~5.6]{GHST}, respectively.
+calculation needed on these twelve classes. For
+Corollary~\ref{cor:product}, the evaluation at \(p=3\) is due to
+Harborth, the evaluation at \(p=5\) to Gao, Hou, Schmid, and
+Thangadurai \cite[Proposition~5.6]{GHST}, and the evaluation at
+\(p=7\) is proved in Section~\ref{sec:seven}.
 
 \section{The effective local theorem}\label{sec:local}
 
@@ -1023,961 +1039,1237 @@ witness-free. If \(z\ge1/2\), the mass is at most three. At
 \(3/4,1,1\) there. This witness-free table has deficit \(1/8\) and
 only three weights strictly greater than \(3/4\).
 
-\section{Simultaneous charts, width reset, and the prime threshold}\label{sec:chart}
 
-Fix a prime \(p\ge p_0=2^{962}\) and a hypothetical sequence \(S\)
-as in Theorem~\ref{thm:chart}. A pile has at most \(p-1\) terms, a
-line at most \(2p-2\), and a plane at most \(4p-4\).
-We measure masses and losses in units of \(p\) indices. The parameter
-choices are collected in Table~\ref{tab:chart}.
+\section{Simultaneous charts, Steinitz lifting, and the threshold
+\texorpdfstring{\(2^{131}\)}{2 to the power 131}}\label{sec:chart}
 
-\begin{table}[htbp]
-\centering
-\caption{Parameters for the simultaneous chart and its extension.
-In the last row \(N\) is the number of sites in the final box.}
-\label{tab:chart}
-\begin{tabular}{@{}llll@{}}
+An additive boundary estimate measured in units of the ambient group
+can cost the reciprocal of the initial density, exponential in its
+binary logarithm. Measuring growth relative to the current sumset
+gives a coordinate bound linear in the reciprocal pair budget. A
+four-dimensional Steinitz rearrangement separates the determinant
+cost of integer feasibility from the loss at each site, while three
+concentric rectangles allow the planar selection and its rounding
+frame to use different coordinate bounds.
+
+Put \(P=2^{131}\), let \(p\ge P\) be prime, and suppose that \(S\)
+has length \(9p-8\) and has no \(p\)-term zero-sum in \(E=\F_p^3\).
+The multiplicity caps on a point, an affine line, and an affine
+plane are respectively \(p-1\), \(2(p-1)\), and \(4(p-1)\).
+Indeed, a translation does not change the sum of \(p\) terms, so
+the last two bounds follow from cyclic EGZ and Reiher's theorem.
+Unless a length is specified in terms, mass in this section means
+the number of occurrences divided by \(p\).
+
+\subsection{A reservoir of independently chosen pairs}
+
+From each of \(h\) disjoint pairs we select exactly one term. The
+result always has length \(h\). Fix \(0<u<1\), \(v>0\), and a
+positive integer \(b\). Write
+\[
+ k=b+3,\quad m_0=\lfloor up\rfloor,\quad m=\lfloor vp\rfloor,\quad
+ s=\lfloor m/b\rfloor,\quad \lambda=k(3u+v).
+\]
+Suppose \(s\ge10\), \(u^3/6>2^{-b}\), and the eligible pool has
+more than \(4p\) terms even after the loss of \(2\lambda p\) terms.
+We claim that one can choose \(h\le\lambda p\) pairs and a subspace
+\(V\le E^*\) with the following properties. The possible sums contain
+a coset of \(V^\perp\), and \(V\) has a spanning set of characters
+\(\xi\) for which
+\begin{equation}\label{eq:chart-pair-radius}
+       |\xi(x-x')|_p\le p/(2s)
+\end{equation}
+for every pair of remaining eligible terms. Here \(|\cdot|_p\)
+denotes least absolute residue.
+
+Construct \(k\) disjoint reservoirs in succession. Begin each with
+\(m_0\) triples of pairs, choosing the three differences in each triple
+to be linearly independent. If all available differences belonged to
+a given proper subspace, the entire remaining pool would lie in a
+single affine plane. Its size excludes this at every choice.
+
+Up to translation, the selections from one triple include zero and
+a linear basis. The sum of \(j<p\) such four-point sets has at least
+\(\binom{j+3}{3}\) elements. In fact restriction to that sumset is
+injective on polynomials of total degree at most \(j\). The assertion
+for \(j=0\) holds for constants. If a polynomial vanishes on the
+\(j\)-fold sumset, its differences along the three directions of the
+last basis vanish on the preceding sumset. They have degree at most
+\(j-1\), so induction makes them identically zero. Invariance under a
+basis makes the polynomial function constant, and polynomial functions
+of degree less than \(p\) in each variable have unique representatives
+of those degrees. The constant is zero. The dimension of the
+polynomial space gives the bound.
+
+The initial set \(A\) of choice sums therefore has density greater
+than \(u^3/6\), since \(m_0+1>up\). Put \(c=3/(4s)\). Add a
+remaining pair of difference \(d\) whenever
+\[
+                    |(A+d)\setminus A|>c|A|.
+\]
+Up to translation the new set is \(A\cup(A+d)\). Since
+\[
+ (1+c)^s\ge1+\frac34+\frac9{32}(1-1/s)>2,
+\]
+there cannot be \(bs\) successful additions. Thus fewer than \(m\)
+additions suffice to reach a set on which every remaining difference
+has boundary at most \(c|A|\).
+
+Let \(\mu\) be the uniform probability measure on this last set, and
+write \(e_p(t)=\exp(2\pi it/p)\). If
+\(|\widehat\mu(\xi)|>1/2\), translation gives
+\[
+           |1-e_p(\xi d)|\,|\widehat\mu(\xi)|\le 2c .
+\]
+Consequently \(\sin(\pi|\xi d|_p/p)\le2c<1/2\). On
+\([0,1/6]\) the chord bound is \(\sin(\pi t)\ge3t\), giving
+\eqref{eq:chart-pair-radius}. A pair remaining after the last
+reservoir was eligible at every preceding stopping time.
+
+Let \(V\) be spanned by the union of the \(k\) spectra just obtained.
+For a uniform measure on a set of density greater than \(2^{-b}\),
+Parseval gives \(\sum_\xi|\widehat\mu(\xi)|^2<2^b\). Thus
+\[
+ \sum_{\xi\notin V}\left|\prod_{j=1}^k\widehat\mu_j(\xi)\right|
+ \le 2^{-(k-2)}
+       \|\widehat\mu_1\|_2\|\widehat\mu_2\|_2
+ < 2^{b-k+2}<1 .
+\]
+In Fourier inversion multiplied by \(p^3\), the contribution from
+\(V\) is real, constant on cosets of \(V^\perp\), and has average
+one. On a coset where it is at least one the convolution is positive
+at every point. The number of pairs is at most \(k(3m_0+m)\).
+This proves the claim, including the bound for every surviving pair.
+
+We use the following parameters, with budgets denoted by
+\(\lambda_0,\lambda_1\) in the order displayed.
+\[
+\begin{array}{@{}ccccc@{}}
 \toprule
-Parameter & Value & Parameter & Value\\
+u&v&b&k&\text{coordinate radius}\\
 \midrule
-\(\lambda_0\) & \(2^{-13}\) & \(R\) & \(2^{15}\)\\
-\(\eta_0\) & \(2^{-16}\) & \(b\) & \(2^{-44}\)\\
-\(\beta_0\) & \(2^{-75}\) & \(L\) & \(2^{23}\)\\
-\(G=8/\beta_0\) & \(2^{78}\) & \(\lambda\) & \(2^{-104}\)\\
-\(a_0\) & \(2^{-42}\) & \(\zeta\) & \(2^{-25}\)\\
-\(C_0\) & \(2^{14}\) & \(\beta_1\) & \(2^{-252}\)\\
-\(C_1\) & \(2^{105}\) & \(B_3\) & \(2^{279}\)\\
-\(b_f\) & \(1/(2048N)\) & \(p_0\) & \(2^{962}\)\\
+2^{-19}&10/2^{17}&60&63&G_0=393217\\
+2^{-41}&1/(100\cdot2^{29})&126&129&G_1=6300\cdot2^{29}+1\\
 \bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Integer correction and Fourier mass}
-
-For a box of positive integral radii \(B_1,\ldots,B_r\), \(r\le3\),
-use
-\[
-            N=\prod_{i=1}^r(2B_i+1),\qquad
-            H=6\prod_{i=1}^r(2B_i).
+\end{array}
 \]
-On any used set take independent coordinate rows of \(a_q=(1,q)\)
-including the constant row. Projection to these rows is injective
-on the column span. In affine dimension \(k\), subtracting the first
-frame column reduces its determinant to a \(k\)-row difference
-determinant bounded by \(k!\prod(2B_i)\) over the selected spatial
-rows. Thus \(H\) bounds the frame determinants, also on sets of
-lower affine rank. In the square of radius \(2^{15}\) we use the
-sharper \(H=2(2^{16})^2=2^{33}\).
+Both floors in the radius estimate are accounted for by
+\[
+ s=\lfloor vp/b\rfloor,\qquad
+ \frac{p}{2s}\le\frac{b}{2(v-b/P)} .
+\]
+The displayed parameters satisfy the seed and growth inequalities.
 
-A retained support of mass \(>4\) has full chart rank. Otherwise
-vanishing of its full homogeneous minors would place its reduction
-in a proper affine subspace, whose preimage is contained in a plane.
-In full rank the index of the generated difference lattice divides
-every nonzero full frame determinant. Whenever \(H<p\), changing
-to a basis of the generated affine lattice is therefore invertible
-modulo \(p\).
+\subsection{Integer lifting and a four-dimensional rearrangement}
 
-\paragraph{Integer correction.}
-Choose a frame of maximal absolute determinant \(D_0\) on the
-independent rows of the used sites. Cramer's rule puts every column
-coordinate in this frame in \([-1,1]\). Suppose a real count equation
-has target in the used column lattice and the desired count intervals
-have integer endpoints. Set \(J=16H\). It suffices to have a real
-solution with an upper buffer \(J\) at every site and a lower buffer
-\(J\) just at the frame sites.
+For a box with positive integer radii \(B=(B_1,\ldots,B_d)\),
+\(1\le d\le3\), put
+\[
+ N(B)=\prod_i(2B_i+1),\qquad
+ H(B)=d!\prod_i(2B_i),\qquad J(B)=H(B)+5 .
+\]
+Let \(Y\) be a nonempty set of sites in the box, let \(a_y=(1,y)\),
+and put \(\Lambda=\sum_{y\in Y}\Z a_y\). If \(t=\dim\affZ Y\),
+where dimension denotes affine rank, project onto \(t\) coordinate
+axes injectively on the affine span. Choose a frame of maximum
+absolute augmented determinant in this projection. Its columns
+generate a sublattice \(\Gamma\) of \(\Lambda\) of index at most
+\(H(B)\). Indeed, subtracting the first frame point reduces the
+determinant to an affine minor bounded by \(H(B)\). For \(t=0\) the
+determinant is one. Every column has frame coordinates of absolute
+value at most one, by maximality and Cramer's rule.
 
-Indeed, take a vertex in the buffered intervals. At most four counts
-can be nonintegral, since columns of counts off their endpoints must
-be independent. Floor these counts. The discrepancy has frame
-coordinates of absolute value at most four. The quotient of the used
-column lattice by the frame lattice has order at most \(D_0\).
-Its column images generate it as a monoid because it is finite. A
-shortest word in the positive generators, possibly empty, for the
-discrepancy class has length \(<D_0\), since its partial sums do not
-repeat. Add that word. The remaining correction is integral on the
-frame and has coordinates of absolute value at most \(4+D_0\).
-Off the frame the changes after flooring are nonnegative. The word,
-floor, and frame changes fit within the stated buffers since
-\(2D_0+5<J\). Injectivity on the column span gives the original
-equation on all rows.
+Consider a target in \(\Lambda\) with a feasible real representation
+subject to nonnegative integer upper bounds. At a vertex at most
+\(t+1\) coefficients are fractional. Floor the coefficients and take
+the class of the error in \(\Lambda/\Gamma\). It can be represented
+by at most \([\Lambda:\Gamma]-1\) positive columns. The column
+images generate the finite group as a semigroup, and a shortest path
+from zero to the desired class has no repeated vertex. After adding
+these columns, the remaining error has integral frame coordinates
+of absolute value at most
+\begin{equation}\label{eq:chart-frame-round}
+             t+1+[\Lambda:\Gamma]-1<J(B).
+\end{equation}
+In particular, one may store \(4J(B)\) copies at each retained site,
+prescribe \(J(B)\) of those copies at each frame site, and solve the
+real problem for the target \emph{after} subtracting the prescribed
+length and sum. The prescribed copies cover downward frame
+corrections. The store covers them, the positive quotient
+representatives, and all upward corrections.
 
-\paragraph{Covering prescribed indices.}
-For fiber counts \(n_q\), shave to capacities
-\(f_q=(n_q/p-b)_+\). On a used set of positive \(f\), suppose \(u\)
-is feasible for \(f\) with mass one, belongs to the used affine
-lattice, and is in the relative interior of the ordinary used hull.
-Then one can realize total \(p\) and integer coordinate sum \(pu\),
-including all mandatory indices and avoiding all forbidden indices,
-whenever these disjoint prescriptions on the used sites have combined
-size at most \(\mu p\) and
-\begin{equation}\label{eq:cover}
-           0<b<1,\qquad \mu\le \frac{b}{4H},\qquad
-                           p\ge\frac{512H^2}{b}.
+For the final lift take \(d=3\) and define
+\begin{equation}\label{eq:chart-shaving}
+       V_B=9\prod_{i=1}^3(8B_i+1),\qquad T_B=2V_B+2 .
+\end{equation}
+Suppose \(4J(B)H(B)\le p\), and let \(n_y\) be the multiplicities.
+If \(w\in\affZ Y\) has a positive barycentric representation on \(Y\)
+within capacities \((n_y-T_B)_+/p\), then \(p\) actual terms have
+ordinary sum \(pw\).
+
+First obtain a nonnegative integer solution without upper bounds.
+For each frame site maximize its coefficient over the barycentric
+representations of \(w\) on \(Y\). The maximum is positive and is
+attained on an affinely independent support. Since \(w\) is integral,
+clearing a nonzero affine minor gives an integer block of average
+\(w\), of length at most \(H(B)\), containing the designated site.
+Take \(J(B)\) such blocks for each frame site. There are at most four
+frame sites, so the total length is at most \(p\). Represent the
+remaining length at mean \(w\) on an affinely independent support
+and floor. The remaining augmented target belongs to \(\Lambda\),
+since \((1,w)\in\Lambda\). Apply the quotient and frame corrections
+of \eqref{eq:chart-frame-round}. The reserved frame multiplicities
+cover every negative correction.
+
+We use the following form of Steinitz rearrangement. A zero-sum list
+in the unit ball of a norm on \(\R^r\) has an ordering all of whose
+partial sums have norm at most \(r\). To prove it, consider
+\[
+          0\le t_i\le1,\qquad \sum_i t_i v_i=0 .
+\]
+Start at the zero vertex. Fix at one the coordinates whose vectors
+have already been appended. On the resulting face the all-ones
+vertex is the unique maximizer of \(\sum_i t_i\). From any other
+vertex a strictly increasing edge is available, since the incident
+edge directions generate its feasible tangent cone. Follow increasing
+edges until a new coordinate reaches one. On the relative interior
+of the last edge at most \(r+1\) coordinates are free: fixing the
+others leaves a one-dimensional face subject to at most \(r\)
+independent equations. The free coordinates include all those newly
+equal to one and all those still fractional at the endpoint. Append
+the newly full vectors in any order. After appending the first, the
+partial sum is the negative of the sum of the remaining newly full
+vectors and the fractional combination at the endpoint. At most
+\(r\) terms remain, each of norm at most one. The same bound holds
+after each subsequent append. Fix the new coordinates at one and
+repeat. Each stage appends at least one vector.
+
+Now take a vertex \(x\) of the real solution polytope of length \(p\),
+sum \(pw\), and upper bounds \(n_y-T_B\) on \(Y\). At most four
+entries of \(x\) are fractional. Among unrestricted nonnegative
+integer solutions choose \(z\) minimizing \(\|z-x\|_1\). Split the
+column relation given by \(z-x\) into signed unit columns and at most
+four signed fractional columns. Apply the rearrangement in the
+maximum norm with coordinate scales \(1,B_1,B_2,B_3\). Its partial
+sums lie in the box with four times these radii.
+
+Between consecutive fractional columns in cyclic order, all partial
+sums belong to a single translate of \(\Z^4\). The box contains at
+most \(V_B\) points of that translate. This holds also for a run
+crossing the end of the list, since the total sum is zero. A repeated
+partial sum gives a nonempty integral relation of signs conforming
+to \(z-x\). Subtracting it from \(z\) preserves nonnegativity and
+strictly decreases the distance to \(x\). Each run therefore has at
+most \(V_B-1\) integral columns. If \(x\) is integral we may take
+\(z=x\). Otherwise the at most four runs give
+\(\|z-x\|_1\le4(V_B-1)+4\). Equal total lengths imply that each
+upward deviation is at most \(2V_B\). The allowance \(T_B\) in
+\eqref{eq:chart-shaving} suffices.
+
+This lift applies to a strict witness on its own participating
+support. It also applies to an interior lattice point of a capped
+body of mass greater than one in the affine lattice generated by
+its support. Indeed, normalized capacities give a positive feasible
+distribution. At an interior point one can mix in a sufficiently
+small amount of this distribution, since the compensating point
+remains in the body. Thus the required barycentric representation
+can be chosen positive on the entire support.
+
+\subsection{The first chart and the planar width bound}
+
+Apply the first reservoir to \(S\), and choose a basis from the
+spanning characters satisfying \eqref{eq:chart-pair-radius}.
+Subtract their values at one remaining term. All remaining terms
+have chart coordinates in \([-G_0,G_0]^r\), \(r=\dim V\). If \(r=0\),
+the reservoir completes any \(p-h\) remaining terms to a zero-sum.
+If \(r=3\), retain this box for the final lift.
+
+Suppose \(r=1\) or \(2\), put \(B=(G_0,\ldots,G_0)\) in dimension
+\(r\), and retain \(m_y=(n_y-4J(B))_+\) terms at a projected site
+of multiplicity \(n_y\). Write \(M=\sum_y m_y/p\). For use below put
+\[
+ B_0=(G_0,G_0),\quad J_0=J(B_0),\qquad
+ d_0=\frac8P+2\lambda_0+\frac{4J_0N(B_0)}P .
+\]
+Then \(M\ge9-d_0>8\). The retained sites have full affine rank.
+Otherwise a primitive integral equation for their affine span would
+place their preimages in one affine hyperplane modulo \(p\), exceeding
+the plane cap. The index of their difference lattice is at most
+\(H(B)<p\). Write their physical coordinates as \(q_0+Aq_y\) in a
+basis of that lattice. The matrix \(A\) is invertible modulo \(p\).
+
+Prescribe \(J(B)\) copies at each frame site, of total length
+\(F=(r+1)J(B)\) and physical sum \(f\). Put
+\[
+ \rho=(p-h-F)/p,\qquad
+ K=\left\{\sum_y x_yq_y:0\le x_y\le m_y/p,\ \sum_yx_y=\rho\right\}.
+\]
+Let \(z\) be the projected sum of a reservoir selection in the
+covered coset, including the affine offset for its \(h\) terms.
+Define an integral representative \(t'\) by
+\begin{equation}\label{eq:chart-residue}
+      t'\equiv A^{-1}\bigl(-z-f-(p-h-F)q_0\bigr)\pmod p .
+\end{equation}
+Then \(K\) misses \(t'/p+\Z^r\). An intersection, multiplied by
+\(p\), would give an integral target of length \(p-h-F\) in the
+required residue class. It belongs to the augmented lattice because
+the intrinsic difference lattice is \(\Z^r\). Round in the original
+physical box by \eqref{eq:chart-frame-round}, restoring the prescribed
+copies. The covered coset supplies the missing sum in \(E\). All
+affine offsets cancel in the final sum of \(p\) terms.
+
+For any primitive integral functional on the intrinsic coordinates,
+each level has mass at most four. Its reduction is nonconstant,
+and its preimage is contained in an affine plane in \(E\). Order
+the retained mass by the functional and denote its quantile by
+\(q(s)\). The width of \(K\) is the integral of \(q(M-s)-q(s)\)
+over \(0<s<\rho\). Apart from quantile endpoints the integrand is
+at least one when \(M-2s>4\), and at least two when \(M-2s>8\).
+Here \(\rho\ge1-\lambda_0-3J_0/P\), \(M-2\rho>4\), and consequently
+every primitive width is at least
+\begin{equation}\label{eq:chart-width-lower}
+          \rho+\min\{\rho,(M-8)/2\}>37/25 .
+\end{equation}
+An interval this long meets every translate of \(\Z\), excluding
+\(r=1\).
+
+For \(r=2\), translate \(K\) and apply Hurkens's theorem
+\cite{Hurkens}. A primitive first coordinate has width
+\(w\le1+2/\sqrt3<13/6\). Complete it to unimodular coordinates.
+The translated lattice level nearest the midpoint of the first
+coordinate interval is at distance at least \((w-1)/2\) from each
+end. Its vertical section has length at most one. Join points at
+the extreme levels by a chord. Above and below the chord the two
+vertical deviations are nonnegative concave functions. Interpolating
+from a maximizer to the opposite endpoint bounds each maximum by
+\(2w/(w-1)\) times its value at the chosen level. Those two values
+sum to at most one. Subtract the nearest integral slope to the chord.
+By \eqref{eq:chart-width-lower} the two resulting width bounds are
+\[
+       w_x=\frac{13}{6},\qquad
+       \width_y K\le\frac{2w}{w-1}+\frac w2
+                 <\frac{37}{6}+\frac{13}{12}
+                 =\frac{29}{4}=:w_y .
+\]
+
+Center both coordinates at integer medians of the retained mass.
+Each side of either median, including the median, has mass at least
+\(\rho\). If \(\rho a>w_x\), each strict first-coordinate tail beyond
+distance \(a\) has mass less than \(\rho\). The two extreme selections
+of mass \(\rho\) therefore contain these tails, and the sum of their
+absolute deviations from the median is the first-coordinate width
+of \(K\). The same argument applies to the second coordinate. For
+the rectangles used below the mass outside radii \(a,b\) is thus
+at most
+\begin{equation}\label{eq:chart-tail}
+                    \tau(a,b)=\frac{13}{6a}+\frac{29}{4b}.
+\end{equation}
+All rectangles use these same medians.
+
+\subsection{Concentric rectangles and the planar alternative}
+
+Write \(Q_c,Q_m,Q_b\) for the rectangles of radii
+\[
+                       (16,40),\qquad (48,160),\qquad (2048,4096)
+\]
+in the reset coordinates. We use \(N(Q)\), \(H(Q)\), and \(J(Q)\)
+for the functions of their radii. In \(Q_b\) discard sites of
+multiplicity less than \(2^{-35}p\), denote the retained sites by
+\(Y_b\), and store \(4J_b\) copies at each, where \(J_b=J(Q_b)\).
+Apply the second reservoir only to available terms in \(Q_m\).
+For bookkeeping put
+\[
+ d_b=N(Q_b)(2^{-35}+4J_b/P),\qquad
+ d_*=d_0+d_b+2\lambda_1 .
+\]
+The eligible mass, even after the second pair budget, is at least
+\(9-d_*-\tau(48,160)>4\). Write \(h\) for the number of pairs in
+this second reservoir and \(n_y\) for the available multiplicities
+after removing its \(2h\) occurrences. The stores are disjoint from
+these occurrences.
+
+Let \(W\le E^*\) be the span of the two planar coordinates. If a
+character in the second large spectra lies outside \(W\), center it
+at a remaining eligible term and adjoin it as the third coordinate.
+The remaining eligible terms then lie in the full-rank box
+\begin{equation}\label{eq:chart-second-box}
+                              (48,160,G_1).
 \end{equation}
 
-To prove this, prescribe normalized lower uses consisting of the
-mandatory counts and \(J\) extra counts at each frame site. Their
-sum \(E\) is at most \(\mu+4J/p\). If \(E>0\), let \(y\) be their
-mean. A distribution of mass \(HE\) and mean \(u\) covers these
-uses. Indeed, for every facet of the ordinary used hull take a
-determinant on independent rows, oriented to be nonnegative on the
-hull and formed with affinely independent sites spanning the facet.
-Its value is at least one at the integral relative-interior point
-\(u\), and at most \(H\) at \(y\). Testing each facet gives
-\((Hu-y)/(H-1)\) in the hull. Put the remaining \((H-1)E\) units
-there by a convex representation. The point case is immediate.
-
-Add \(1-HE\) times the original feasible selection, omitting the
-covering distribution if \(E=0\). From \eqref{eq:cover} we have
+Suppose instead that the second spectral span is contained in \(W\).
+Its covered coset contains \(y_*+W^\perp\) for an actual reservoir
+sum \(y_*\). Let \(z\) be the integer projected sum of that selection.
+Prescribe \(J_b\) copies at each of the three sites of a
+maximum-determinant frame of \(Y_b\). Write \(F=3J_b\) for their
+length and \(f\) for their sum, and set
 \[
- HE\le b/4+b/8,\qquad
-                 \mu+J/p\le b/(4H)+b/(32H).
+                        g=h+F,\qquad w_*=z+f,\qquad \ell=g/p .
 \]
-Thus \(HE<1\) and \(HE+\mu+J/p\le b\). The shaved margin pays for
-the added mass, every forbidden count, and all upper buffers. The
-target \(p(1,u)\) belongs to the used column lattice. Integer
-correction gives counts within the desired intervals, which can be
-filled by actual indices respecting both prescriptions.
+It suffices to find \(a\in\affZ Y_b\) and a real selection from the
+\(n_y\) of length \(p-g\) and sum \(pa-w_*\). Indeed,
+\((p,pa)\) is in the augmented lattice of \(Y_b\), as are
+\((h,z)\) and \((F,f)\). Rounding their difference by
+\eqref{eq:chart-frame-round} and restoring the prescribed copies
+gives the required projection. The reservoir then completes the
+sum in \(E\).
 
-\paragraph{Slow growth.}
-In \(\F_p^s\) let \(A\) be a set of attainable differences. Suppose
-adding any available move \(\{0,w\}\) grows \(A\) by at most
-\(Cp^{s-1}\). Write \(|u|_p\) for least absolute residue, and use the
-Fourier transform normalized by \(p^{-s}\), indexing characters by
-linear forms \(l\). For every distribution on available moves,
-\begin{equation}\label{eq:slow}
- \sum_l|\widehat{1_A}(l)|^2
-       \Pr_w\bigl\{|l(w)|_p>8/\beta\bigr\}\le2C\beta,
- \qquad 0<\beta<1,\quad p\ge2/\beta .
+\paragraph{The central table.}
+Put \(t_0=2^{-15}\), and let \(Y_c\) consist of the sites in \(Q_c\)
+with \(n_y/p\ge2^{-14}\). On these sites use the capacities
+\[
+                     \alpha_y=n_y/p-t_0 .
+\]
+The allowance \(t_0\) will pay for a perturbation of the mean. At
+each site of \(Q_c\) the loss in forming this table is at most
+\(2^{-14}\): a discarded site loses less than this, and a retained
+site loses just \(t_0\). In particular the mass of this very table
+satisfies
+\begin{equation}\label{eq:chart-central-mass}
+ M_c:=\|\alpha\|
+ \ge9-d_*-\tau(16,40)-2^{-14}N(Q_c)
+ >8+\frac12+\frac1{128}.
 \end{equation}
-The normalized symmetric difference under translation by \(kw\) is
-at most \(2kC/p\), by telescoping. Apply Parseval and average over
-\(1\le k\le M=\lfloor\beta p\rfloor\). At a bad residue \(u\) the
-mean of \(\exp(2\pi\mathrm{i}ku/p)\) has modulus at most
-\(p/(2M|u|_p)\le1/8\). The averaged squared translation multiplier
-is therefore at least one on such characters. Averaging also over
-the moves gives \eqref{eq:slow}. A greedy choice of a move exceeding
-the growth bound must stop before \(m\) choices if \(mC\ge p\).
-Shrinking the available pool after a stop preserves the bound.
+A point in the planar chart has an affine-line fiber, so cyclic EGZ
+bounds its mass by \(2(p-1)/p<2\). The sites on a line have mass
+at most \(4\) by Reiher's theorem: a line containing two integer
+sites has a primitive integral normal, whose reduction gives a
+nonconstant functional in the reset chart. In particular \(Y_c\)
+has rank two.
 
-\subsection{A simultaneous chart and a coset for correction}
-
-A swap uses two distinct indices and selects one of them. Its value
-is the difference between the two choices. Put
-\(m=\lfloor\lambda_0p\rfloor\). Construct two disjoint families of
-swaps in succession. For each, first choose \(m\) disjoint bases of
-three swap values. A partial basis can always be extended: otherwise
-all remaining differences belong to its span, placing more than
-\(4p\) remaining indices in a proper affine subspace. Grow the
-subset sums of this family by further disjoint swaps until slow
-growth holds with \(C=C_0\). This takes at most \(m\) further swaps,
-since \(mC_0\ge p\). The two families together use at most \(16m\)
-indices, in \(h\le8m\) pairs.
-
-The subset-sum set \(A\) of each family has density at least \(a_0\).
-To see this, work in the group algebra
+We show that \(P_\alpha\) has lattice-free interior in the ambient
+coordinates of \(\affZ Y_c\). If it had an interior lattice point
+\(a\), take a feasible distribution \(\theta\) of mean \(a\).
+In physical coordinates \(a\) is an integral interior point of
+\(\conv Y_c\). A primitive facet normal of this polygon has component
+magnitudes at most \(80,32\), by taking a perpendicular to an edge
+difference. Its integral slack at \(a\) is at least one. For every
+such normal \(l\),
 \[
- \F_p[\F_p^3]\simeq
- \F_p[Y_1,Y_2,Y_3]/(Y_1^p,Y_2^p,Y_3^p),\qquad
- Y_i=X^{E_i}-1
+             |l(ga-w_*)|\le11520h+297472F<t_0p .
 \]
-for a coordinate basis \(E_1,E_2,E_3\). On each swap basis the three
-elements \(X^w-1\) have independent linear parts. For every monomial
-of degree \(k\le m\), use \(k\) distinct bases, taking on each a
-linear combination with the required variable as linear part.
-Their product has the specified monomial as its entire lowest
-homogeneous part, and its support lies in the family subset sums.
-The monomial survives truncation since \(m<p\). Looking at the
-lowest degree in a dependence proves independence of all these
-products. Thus
+Here the two costs are obtained from \(Q_m-Q_c\) and \(Q_b-Q_c\),
+respectively. Hence \(a+(ga-w_*)/(t_0p)\in\conv Y_c\).
+Take \((p-g-t_0p)\theta\) and add mass \(t_0p\) at this compensating
+mean. The first coefficient is nonnegative. At each site the first
+selection uses at most \(p\alpha_y=n_y-t_0p\), leaving room for the
+entire added mass there. The resulting length is \(p-g\) and the
+sum is \(pa-w_*\). Since \(a\in\affZ Y_c\subseteq\affZ Y_b\),
+this gives the forbidden lift.
+
+Identify \(\affZ Y_c\) with \(\Z^2\). The table \(\alpha\) now
+satisfies all four hypotheses of Theorem~\ref{thm:planar}: its point
+masses are at most \(2\), its line masses are at most \(4\), its
+mass exceeds \(8\) by \eqref{eq:chart-central-mass}, and
+\(\intr P_\alpha\cap\Z^2=\varnothing\) by the preceding argument.
+The theorem puts \(Y_c\) in an affine unimodular copy of \(D\)
+in this lattice. Write the copy as \(O+UD\) in physical coordinates.
+
+Each corner has mass \(c\ge M_c-8\), because the other five sites
+lie on two parallel lines. For a midpoint of mass \(m\), the two
+edge lines through the opposite corner give \(M_c+c-m\le8\).
+Thus all six sites are present, every corner has mass greater than
+\(1/2\), and every midpoint has mass greater than \(1+1/64\).
+These bounds also hold for the available capacities \(n_y/p\).
+
+Any two central sites of mass greater than \(1/2\) can exchange
+half a unit in the selections defining \(K\). After setting aside
+half a unit at each, there is enough remaining mass for a common
+selection of size \(\rho-1/2\). The two width bounds give coordinate
+separations less than \(6,16\). With any corner as \(O\), the columns
+of \(U\) are half corner differences, with coordinate magnitudes
+bounded by \(3,8\). It follows that
 \[
-             |A|\ge\binom{m+3}{3}\ge(\lambda_0p)^3/6
-                         \ge a_0p^3.
+                 1\le I:=|\det U|\le48<p .
 \]
-
-Sample an ordered swap uniformly without replacement from the same
-final remaining pool for both families. Call a character good if its
-bad probability in \eqref{eq:slow} with \(\beta=\beta_0\) is at most
-\(\eta_0\). Let \(V\) be the span of all good characters and put
-\(H_0=V^\perp\). For either set \(A\), its Fourier square mass outside
-\(V\) is at most \(2C_0\beta_0/\eta_0=2^{-44}=a_0/4\). If \(\rho_y\)
-is the density of \(A\) on the coset \(y+H_0\), averaging on cosets
-retains exactly the characters in \(V\). Parseval consequently gives
-\[
- \mathbb E_y\rho_y(1-\rho_y)
-       =\sum_{l\notin V}|\widehat{1_A}(l)|^2
-       \le \tfrac14\mathbb E_y\rho_y .
-\]
-Some coset has density at least \(3/4\). Choose one such coset for
-each family. Their occupied subsets add to the entire sum coset,
-since their relative sizes sum to more than one. Restoring one
-reference choice per pair translates these subset sums into sums of
-exactly \(h\) distinct terms. The available \(h\)-term sums therefore
-contain a fixed coset of \(H_0\).
-
-Choose a basis of \(V\) consisting of good characters. For each,
-averaging the bad-swap frequency over the first index yields a
-center with at most an \(\eta_0\) fraction of the other indices
-outside radius \(G=8/\beta_0\). The center index itself is inside,
-so the bound holds on the whole remaining pool under sampling without
-replacement. Subtract these centers to obtain a rank-\(r\) chart,
-\(r=\dim V\), in \([-G,G]^r\). The loss from the sequence, beyond the
-initial \(8/p\) deficit from nine, is at most
-\(16\lambda_0+27\eta_0\).
-
-The kernel of the chart is \(H_0\). A single prescribed chart sum
-\(t\) on \(p-h\) remaining indices would suffice to complete a
-zero-sum using the fixed coset. In rank zero any \(p-h\) remaining
-indices suffice, a contradiction. Rank three goes directly to the
-final test. We now use the prescription at ranks one and two.
-
-\subsection{Width reset in the generated lattice}
-
-Use the determinant bound \(H\) of the current box and put \(J=16H\).
-For each retained fiber set \(\alpha'_q=(n_q-2J)_+/p\) and let \(Q\)
-be its positive support. Write
-\[
-                    d=1-h/p-|Q|J/p,\qquad M'=\|\alpha'\|.
-\]
-With \(N_g=(2G+1)^3,\ H_g=6(2G)^3\), the loss from the two buffers
-is at most \(32H_gN_g/p\), including fibers with \(n_q\le2J\).
-The parameters give \(d>99/100\) and \(M'>89/10\).
-In particular \(Q\) has full chart rank.
-
-Write \(q=q_0+Aq'\) in coordinates of \(\affZ Q\), with \(q_0\) an
-origin and the columns of \(A\) a lattice basis. Since \(A\) is
-invertible modulo \(p\), the transformed prescription is
-\[
-                   t'=A^{-1}\bigl(t-(p-h)q_0\bigr)\pmod p .
-\]
-Use the primed coordinates for the following body, with \(\alpha'\)
-transported to them:
-\[
-                  K=\frac Jp\sum_{q\in Q}q'+d P_{\alpha'/d}.
-\]
-It has full dimension by spanning and the strictly feasible
-proportional selection of mass \(d\). It avoids the entire translate
-\(t'/p+\Z^r\), with any integral representative of \(t'\).
-Indeed an intersection gives a vector \(z\equiv t'\pmod p\) of
-integer coordinate sums, realized by real counts of total \(p-h\)
-in \([J,n_q-J]\). In the generated coordinates the columns generate
-all pairs of integer total and integer coordinate sum: their
-differences generate \(\{0\}\times\Z^r\), and one column supplies
-total one. Thus \((p-h,z)\) pulls back to a target in the original
-column lattice. Integer correction in the original box, where the
-determinants were bounded, realizes the prescription. The \(h\)
-reserved terms then complete a zero-sum.
-
-In each primitive integral direction the width of \(K\) is at least
-\(9/5\). Each integer level carries at most four units of residual
-mass: the primitive direction is nonzero modulo \(p\) and the
-coordinate change is invertible there. Take the bottom and top \(d\)
-units of \(\alpha'\) in this direction, splitting ties if necessary,
-and let \(i,j\) be their respective inner levels. Since
-\(M'-2d>4\), the middle mass cannot all be on one level, so
-\(j\ge i+1\). For \(j-i\ge2\) the difference of the two sums is
-at least \(2d\). For \(j=i+1\) all mass outside those two levels
-is included in the extremes and contributes at least \(M'-8\) in
-extra displacement beyond \(d\). Both \(2d\) and \(d+M'-8\)
-exceed \(9/5\). This excludes rank one, since an interval of such
-width meets every translate of \(\Z\).
-
-In rank two, translated-lattice avoidance for \(K\) permits the use
-of Hurkens's bound \(1+2/\sqrt3<3\) \cite{Hurkens}. Take a primitive
-first coordinate of width \(9/5\le w<3\), and choose a translated
-lattice level nearest the midpoint of its range. Its relative
-distance from either endpoint is at least
-\(1/2-1/(2w)\ge2/9\). The slice at this level has width at most one
-in a complementary integral coordinate. Support its concave upper
-envelope by an affine function touching at the chosen level. The
-vertical gap below this function is at most one on the slice and
-nonnegative throughout \(K\). Interpolating any point of \(K\) with
-a lift at the opposite endpoint to reach the slice gives its
-coefficient at least \(2/9\). Its gap is therefore at most \(9/2\).
-Subtract the nearest integral slope times the first coordinate.
-The second width is now at most \(9/2+w/2\le6\). Dividing by \(d\)
-bounds the coordinate widths of \(P_{\alpha'/d}\) by \(4,8\).
-Translate by integers to center its intervals to within \(1/2\).
-
-In these coordinates the residual mass satisfies
-\begin{equation}\label{eq:tail}
-              \alpha'\bigl(\{q:\|q\|_\infty>R\}\bigr)
-                          \le \frac{24}{R-9},\qquad R>9 .
+Thus \(O+UD\) gives an affine copy of \(D\) modulo \(p\).
+Either component of \(U^{-1}d\) has magnitude at most
+\(8|d_x|+3|d_y|\). In \(D\)-coordinates, for every \(a\in2\Delta_2\),
+\begin{equation}\label{eq:chart-coordinate-error}
+ \left\|\frac{ga-w_*}{p}\right\|_\infty
+ \le A_*:=2^{11}\lambda_1+2^{15}F/P .
 \end{equation}
-Indeed let \([l,u]\) be the range of coordinate means of selections
-of mass \(d\), of width \(W=u-l\). Its endpoints are within radius
-nine after centering. The top \(d\) units lie at sites at least \(l\),
-by comparison with the disjoint bottom \(d\) units, and contain all
-mass strictly above \(u\). Their total displacement from \(l\) is
-\(dW\). The mass above \(R\) is therefore at most \(dW/(R-9)\),
-and the lower tail has the same bound. Sum over both coordinates,
-using \(2d(4+8)\le24\).
+In this formula sums are transformed with their lengths: the
+coordinates of \(z\), for example, are \(U^{-1}(z-hO)\).
+The respective bounds follow from
+\(2+8(a_x+16)+3(a_y+40)\) for the two radii \((a_x,a_y)\) of
+\(Q_m\) and \(Q_b\).
 
-\subsection{Extension over the reset base}
+\paragraph{A larger difference lattice.}
+Let \(L\) be the difference lattice of \(Y_b\). It contains
+\(U\Z^2\). If the containment is strict, \(O+L\) has a point \(a\)
+in the medial triangle
+\(\conv\{(1,0),(0,1),(1,1)\}\) interior to \(2\Delta_2\), in
+\(D\)-coordinates. Indeed, take the fractional parts \((i,j)\)
+of a nonzero coset. If both are positive, use \((i,j)\) for
+\(i+j\ge1\), and use \((1-i,1-j)\) from the negative coset
+otherwise. If one fractional part vanishes, use \((1,j)\) or
+\((i,1)\). All three facet slacks in \(2\Delta_2\) are at least
+\(1/I\).
 
-Take \(R=2^{15}\). On the positive residual support inside the square
-retain the actual fiber counts \(n_q\), which dominate \(p\alpha'_q\).
-Shave with \(b=2^{-44}\). There are at most \(N_2=(2R+1)^2<2^{33}\)
-sites, \(N_2b<2^{-11}\), and we take \(H=2^{33}\). By
-\eqref{eq:tail} the shaved table \(f\) has mass \(>8\). A projected
-site lifts to a line, and a line through two distinct support sites
-reduces into a finite-field line by collinearity of the reductions
-and box injectivity. The point and line mass bounds are therefore
-two and four, also in generated coordinates. If \(P_f\) has hollow
-interior in the generated lattice, Theorem~\ref{thm:planar} puts its
-entire support over \(D\). Otherwise fix an interior lattice point
-\(u\) there. It is feasible for \(f\) and interior to the ordinary
-hull of its positive support.
+Put \(t=1/128\). Since \(2A_*<t/48\), the point
+\(a+(ga-w_*)/(tp)\) lies in \(2\Delta_2\). Use mass \(p-g-tp\)
+at mean \(a\) on the three midpoints, then mass \(tp\) at the
+compensating mean on \(D\). We have \(\ell+t<1\), midpoint
+capacities greater than \(1+1/64\), and corner capacities greater
+than \(1/2\). These selections fit, and give the required target
+in \(\affZ Y_b\).
 
-There is a frame \(q_0,q_1,q_2\) of positive \(f\)-sites within
-radius \(16\) in the reset coordinates, since the residual mass
-there after shaving is greater than \(8.9-24/7-N_2b>4\).
-Use this central frame for moves. Its absolute homogeneous
-determinant satisfies \(0<d_0\le2\cdot32^2\). Besides a swap within
-each fiber use, at each nonframe \(q\), the signed frame relation
+\paragraph{The equal lattice and the exterior of a side.}
+Suppose \(L=U\Z^2\). Compose the reset chart with the inverse of
+\(O+U(\,\cdot\,)\) modulo \(p\), and let \(r\) count the original
+terms outside the six resulting fibers. If \(66r\le p+59\), this is
+the planar conclusion of Theorem~\ref{thm:chart}, and
+Theorem~\ref{thm:local} applies directly to \(S\) and this affine
+surjection.
+
+Otherwise the available mass in \(Y_b\) off \(D\) is greater than
 \[
-               d_0a_q=\sum_{i=0}^2d_{qi}a_{q_i}.
+             \frac1{66}-d_*-\tau(2048,4096)>3\cdot2^{-17}.
 \]
-Differencing at a remaining frame site bounds every replacement
-minor by \(2\cdot32(R+16)\). Thus the two sides together use at most
-\(d_0+3\cdot2\cdot32(R+16)<L=2^{23}\) indices. Their lengths and
-integer base sums agree. The move value is the difference of their
-ambient sums, an element of the one-dimensional kernel.
-
-Put \(m_1=\lfloor\lambda p\rfloor\) and \(\mu=3L\lambda\). A family
-of disjoint moves using at most \(\mu p\) indices cannot have subset
-sums covering the kernel. Fix one side of every move as mandatory
-and its other side as forbidden. We have
-\(\mu\le b/(4H)\) and \(512H^2/b=2^{119}\le p\), so
-\eqref{eq:cover} realizes \(p\) terms of integer base sum \(pu\).
-Switching moves would then allow cancellation of their kernel sum
-under full coverage. Here the zero base sum modulo \(p\) gives a
-sum in the kernel of the linear part of the chart, since a chart
-translation cancels on \(p\) terms.
-
-Every positive fiber retains more than \(L\) indices throughout this
-budget, since \((b-\mu)p>L\). There is always an available nonzero
-move. Otherwise vanishing of swaps makes a complementary height
-constant in every remaining fiber. Every frame relation can be
-realized by distinct indices, and its vanishing makes those constants
-agree with the affine function interpolating the three frame heights,
-since \(d_0\ne0\bmod p\). This would put more than \(4p\) remaining
-indices on one plane.
-
-Collect two disjoint families of \(m_1\) nonzero moves each. By
-Cauchy--Davenport each subset-sum set has size at least
-\(m_1+1\ge\lambda p\). Reserve the second family, and grow the first
-set greedily with \(C_1=2^{105}\) for at most \(m_1\) additional
-moves. Its density \(\rho\) stays in \([\lambda,1-\lambda]\), since
-adding the reserve would otherwise cover the kernel. The three
-phases together use at most \(\mu p\) indices and \(m_1C_1\ge p\),
-so a slow-growth set is reached.
-
-Apply \eqref{eq:slow} to that set with \(\beta_1=2^{-252}\).
-With probability \(1/2\) test a uniformly chosen frame swap type.
-Otherwise choose a positive fiber \(q\) proportionally to its
-pre-move count \(n_q\), and choose its swap or its relation with
-equal probabilities, using just its swap at a frame site.
-Realize each type by uniformly sampling distinct remaining indices
-in its fibers. Since \(\rho(1-\rho)\ge\lambda/2\), a nonzero kernel
-character \(l\) has bad probability at most
+Every such site is integral in \(D\)-coordinates and lies strictly
+beyond at least one side of \(2\Delta_2\). Permute the corners so
+that mass greater than \(t=2^{-17}\) lies beyond \(y=0\).
+Take normalized mass \(t\) there proportionally, of mean \((x,-v)\).
+The outer box gives \(1\le v\le2^{15}\) and
+\(|x-1|\le2^{15}\). Put \(a=(1,0)\) and \(d=(ga-w_*)/p\).
+Place mass
 \[
-                    4C_1\beta_1/\lambda\le2^{-16}\zeta,
-                         \qquad \zeta=2^{-25}.
+               s=d_y+tv\quad\hbox{at }(1,1).
 \]
-Each frame swap has sampling probability at least \(1/6\), so its
-conditional bad probability is at most \(\zeta\). Delete every
-fiber having a test with conditional bad probability \(>\zeta\).
-For each deleted fiber choose just one failing test. Its labeled
-sampling event has probability at least \(n_q/(4\sum n_q)\), and
-these events are disjoint across the deleted fibers. Their total
-cost is at most \(4\cdot9\cdot2^{-16}p=36\cdot2^{-16}p\).
+Put \(j=|d_x-t(x-1)|\) at \((2,0)\) if
+\(d_x-t(x-1)\ge0\), and at \((0,0)\) otherwise. Place the remaining
+\(1-\ell-t-s-j\) at \(a\). Relative to placing everything at \(a\),
+the vertical change is \(-tv+s=d_y\), and the horizontal change
+is \(t(x-1)\) plus the signed corner charge, hence \(d_x\).
+The total normalized sum is \((1-\ell)a+d\), as required.
+By \eqref{eq:chart-coordinate-error}, \(A_*<t\), so \(s\ge0\).
+Both \(s\) and \(j\) are at most \(A_*+1/4<1/2\), and
+\(\ell+t+2(A_*+1/4)<1\). The remaining mass is nonnegative and
+the corner and midpoint charges fit. This provides the forbidden
+lift also in the equal-lattice case.
 
-Extend \(l\) from the kernel to a linear form on the ambient
-\(\F_p^3\) before taking individual site values. Any two extensions
-agree on move differences. In each good fiber, averaging its swap
-test over the first index gives a center \(z_q\) for the extended
-form at radius \(B_F=8/\beta_1\), with at most a \(\zeta\) fraction
-of exceptions. In a good relation, every sampled position is
-marginally uniform in its remaining fiber. By the union bound the
-probability of a noncentral index or a bad move is at most
-\((L+1)\zeta<1\). A realization avoiding both gives
+\subsection{The two full-rank boxes}
+
+The first chart can have rank three immediately, or the second
+reservoir can supply the third coordinate in
+\eqref{eq:chart-second-box}. In each box give site \(y\) capacity
+\(\alpha_y=(n_y-T_B)_+/p\). With \(\delta=9-\|\alpha\|\), the
+relevant bounds are
 \[
-             \left|d_0z_q-\sum_i d_{qi}z_{q_i}\right|_p
-                            \le(L+1)B_F .
+\begin{array}{@{}lll@{}}
+\toprule
+ B&\text{upper bound on }\delta&\\
+\midrule
+ (G_0,G_0,G_0)&8/P+2\lambda_0+N(B)T_B/P&<0.1105\\
+ (48,160,G_1)&d_*+\tau(48,160)+N(B)T_B/P&<0.1204\\
+\bottomrule
+\end{array}
 \]
-Multiply the extended \(l\) by \(d_0\) and subtract the affine
-function interpolating \(d_0z_{q_i}\) on the frame. At \(q\) the
-interpolant equals \(\sum_i d_{qi}z_{q_i}\). On central indices the
-new coordinate has least absolute residue at most
-\((d_0+L+1)B_F\le2LB_F=2^{279}\). Its restriction to the kernel is
-nonzero. We have obtained a rank-three chart in the rectangle
-\[
-                  [-2^{15},2^{15}]^2\times[-2^{279},2^{279}].
-\]
-The additional losses beyond the base shave are at most
-\(\mu+36\cdot2^{-16}+9\zeta\).
+Both bounds are less than \(1/8\). In both boxes \(2\max_iB_i<P\),
+\(H(B)<P\), and \(4J(B)H(B)\le P\). The companion script
+\threshcert{} verifies these exact rational inequalities together with
+those of the preceding subsections. The floor bound for \(s\) was made
+at \(P\), and each adverse term proportional to \(1/p\) is bounded by
+its value at \(P\).
 
-\subsection{The final test and the constants}
+The shaved support has rank three by its mass and the plane cap.
+Identify its generated affine lattice with \(\Z^3\). Its index
+in physical coordinates is at most \(H(B)<p\), so this change of
+coordinates is invertible modulo \(p\). The lift of the second
+subsection excludes a strict witness on every participating support
+and an interior lattice point of \(P_\alpha\) in these ambient
+coordinates. Either lift would give \(p\) actual terms of integral
+average in an injective chart, hence a zero-sum in \(E\).
+Thus Theorem~\ref{thm:lattice} applies with atom bounds at most one
+and \(0\le\delta<1/8\). It gives a prismatic nine of mass at least
+\(9-2\delta\), each of whose sites has capacity greater than \(3/4\).
 
-At either rank-three stop, let \(N,H\) be the bounds for the actual
-box and shave by \(b_f=1/(2048N)\). Each atom has cap at most one
-by injectivity of the chart and the pile bound. A strict witness
-would be feasible and relatively interior in its ordinary used hull,
-with target in its own used lattice. Equation~\eqref{eq:cover}, with
-\(\mu=0\), lifts it even in lower affine rank. Its \(p\) indices have
-zero chart sum modulo \(p\), hence zero ambient sum. This is
-impossible. In full generated coordinates an interior lattice point
-of the capped body would have a strict full-support representation
-by Section~\ref{sec:planar}. Thus ambient hollowness holds in the
-lattice in which we apply Theorem~\ref{thm:lattice}.
+All nine are actual sites and remain distinct modulo \(p\), since
+each physical coordinate interval has length less than \(p\).
+The lattice surjection of the prism reduces to a surjection over
+\(\F_p\). Choose a height coordinate along its kernel and subtract
+the affine function of the base agreeing with the three corner
+heights. Identity~\eqref{eq:sideidentity} makes the two heights at
+each midpoint opposite. They are distinct, and \(p\) is odd.
+Consequently the reduced nine \(X\subset\F_p^3\) is affinely
+equivalent to \(X(\mathbf d)\) with
+\(\mathbf d\in(\F_p^\times)^3\).
 
-For the rectangular box the parameters in \eqref{eq:cover} are
-\[
- N_f=(2^{16}+1)^2(2^{280}+1),\qquad H_f=6\cdot2^{312}.
-\]
-The leading requirement is
+Let \(m_x\) be the original multiplicities on \(X\), and \(R\) the
+original number of terms outside \(X\). The point cap and the mass
+just recovered give
 \[
  \begin{aligned}
-  512\cdot2048\,N_fH_f^2
-    &=36\cdot2^{956}(1+2^{-16})^2(1+2^{-280}),\\
-  2^{961}&<512\cdot2048\,N_fH_f^2\le2^{962}.
+       1\le R
+       &\le 9p-8-p(9-2\delta)=2\delta p-8<(p+1)/2,\\
+       0\le\delta_x:=p-1-m_x&\le p-1,\qquad
+       \sum_{x\in X}\delta_x
+          =9(p-1)-(9p-8-R)=R-1 .
  \end{aligned}
 \]
-For the simultaneous cube, \(N_g=(2^{79}+1)^3\) and
-\(H_g=6\cdot2^{237}\) give \(512\cdot2048\,N_gH_g^2<2^{740}\).
-These bounds also give box injectivity and \(H<p\) at every change
-of generated coordinates. The Fourier bounds require only
-\(p\ge2/\beta_0,2/\beta_1\), and the greedy step counts follow from
-\(\lfloor\lambda_i p\rfloor\ge\lambda_i p/2\) for
-\(\lambda_i\in\{\lambda_0,\lambda\}\).
+These are the rank-three conclusions of Theorem~\ref{thm:chart}.
+For their absorption, Lemma~\ref{lem:sumset} gives
+\((p-1)X(\mathbf d)=\F_p^3\), hence \((p-1)X=\F_p^3\): translating
+\(X\) merely translates its iterated sumset. Lemma~\ref{lem:defabs}
+now applies to these \(R\) outside occurrences, the multiplicities
+\(m_x=p-1-\delta_x\), and this full sumset.
 
-An upper bound for the deficit at every stop is
-\[
- \begin{aligned}
- \mathrm{loss}_3={}&
- \frac8p+16\lambda_0+27\eta_0+\frac{32H_gN_g}{p}
-          +\frac{24}{R-9}+N_2b\\
- &\quad+\mu+36\cdot2^{-16}+9\zeta+\frac1{2048}
-       <\frac1{198}.
- \end{aligned}
-\]
-For instance the two terms \(24/(R-9)\) and \(N_2b\) are less than
-\(49/2^{16}\) and \(17/2^{16}\), respectively. The sum of
-\(8/p,32H_gN_g/p,\mu,9\zeta\) is less than \(1/2^{16}\). Substitution
-bounds the whole expression by \(290/2^{16}<1/198\). The terms for
-unused stages can be omitted.
-
-At the planar stop all positive shaved mass lies over \(D\). At
-rank three the deficit \(\delta\le\mathrm{loss}_3<1/8\) gives mass
-at least \(9-2\delta\) on the recovered nine. In both cases the
-lattice surjection reduces to a surjection over \(\F_p\), since each
-generated-lattice change has index prime to \(p\) and the final
-projection is onto in that lattice. Actual counts dominate the
-shaved masses multiplied by \(p\). Thus
-\[
-     r_{\rm out}\le2\,\mathrm{loss}_3p<\frac{2p}{198},
-     \qquad 66\cdot2\,\mathrm{loss}_3<1 .
-\]
-This proves Theorem~\ref{thm:chart} and puts \(S\) within the range
-of Theorem~\ref{thm:local}.
+In particular, the role of the half-length bound can be seen directly.
+Represent the negative of each outside term by \(p-1\) terms from
+\(X\). If a representation exceeds the supply at \(x\), deleting
+its copies of \(x\) leaves, together with the outside term, a block
+centered at \(x\) of length between \(1\) and \(\delta_x\).
+Assign the exception to such an \(x\). If no representation already
+fits, some \(x\) receives at least \(\delta_x+1\) exceptions, since
+the deficits sum to \(R-1\). Combine their blocks until their total
+length first exceeds \(\delta_x\). It is at most \(2\delta_x\).
+For \(y\ne x\) there are at least \(p-R+\delta_x\ge2\delta_x\)
+copies of \(y\), since \(\delta_x\le R-1\le p-R\). The combined
+block therefore fits away from \(x\), and it can be padded to length
+\(p\) at \(x\). This proves absorption in both full-rank boxes and
+completes the proof of Theorem~\ref{thm:chart}.
 
 \section{The exact constants}\label{sec:exact}
 
-For any prime \(p\ge2^{962}\), a counterexample of length \(9p-8\)
-would admit the projection of Theorem~\ref{thm:chart}, in
-contradiction to Theorem~\ref{thm:local}. Hence \(s(C_p^3)\le9p-8\).
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that \(p\ge2^{131}\) is prime. Apply
+Theorem~\ref{thm:chart} to a putative \(p\)-term-zero-sum-free
+sequence of length \(9p-8\). In the planar alternative the affine
+surjection has \(66r_{\rm out}\le p+59\), so Theorem~\ref{thm:local}
+gives a \(p\)-term zero-sum. In the other alternative,
+Lemma~\ref{lem:sumset} gives \((p-1)X=\F_p^3\) for the modular
+prismatic nine. Its multiplicities are \(p-1-\delta_x\), with
+\(0\le\delta_x\le p-1\), \(\sum_x\delta_x=R-1\), and
+\(1\le R<(p+1)/2\). Lemma~\ref{lem:defabs} again gives a
+\(p\)-term zero-sum. Hence \(s(C_p^3)\le9p-8\).
 
-For the opposite inequalities let \(n\ge3\) be odd. Take the three
-corners of \(D\) at height zero and the two lifts at heights
-\(\pm1\) over each midpoint. Reduce modulo \(n\) with \(n-1\)
-copies at each site. An \(n\)-term zero-sum would have an ordinary
-integer barycenter in these representatives. Its base is in \(D\).
-At a corner it would require \(n\) identical terms. At a midpoint
-all terms lie on the corresponding side, with equal counts at its
-two corners. Mean height \(1\) or \(-1\) requires \(n\) identical
-lifts. Mean height zero requires equal counts of the two lifts, in
-which case the total count is even. These alternatives exhaust the
-integer heights. It follows that
+For the lower bounds let \(n\ge3\) be odd. Take \(n-1\) copies of
+each of the three corners of \(D\) at height zero and of the two
+lifts at heights \(+1,-1\) over each midpoint. Reduce modulo \(n\).
+An \(n\)-term zero-sum would have an ordinary integral average in
+these representatives. Its base average belongs to
+\(2\Delta_2\cap\Z^2=D\). At a corner all terms would be the same,
+exceeding their multiplicity. At a midpoint all terms lie on the
+corresponding edge, and the counts at the two endpoints agree.
+Mean height \(+1\) or \(-1\) requires \(n\) copies of the same lift.
+Mean height zero requires equal counts of the two midpoint lifts,
+making the total length even. This exhausts the possible integral
+heights. The construction has length \(9(n-1)\). Deleting its
+\(n-1\) zeros gives \(8(n-1)\) terms with no nonempty zero-sum of
+length at most \(n\), since such a sum could be padded back to
+length \(n\). Thus
 \[
-                              s(C_n^3)\ge9(n-1)+1 .
+                       s(C_n^3)\ge9n-8,\qquad
+                       \eta(C_n^3)\ge8n-7 .
 \]
-Delete the \(n-1\) zeros at the origin. The remaining \(8(n-1)\)
-terms have no nonempty zero-sum of length at most \(n\), for it
-could be padded back to length \(n\). Thus \(\eta(C_n^3)\ge8n-7\).
 
-Conversely, padding a longest short-zero-sum-free sequence by \(p-1\)
-zeros cannot produce a \(p\)-term zero-sum, since at least one
-original index would have to be used. Hence
-\(s(C_p^3)\ge\eta(C_p^3)+p-1\). Together with the upper bound this
-gives
-\[
-                  s(C_p^3)=9p-8,\qquad \eta(C_p^3)=8p-7
-\]
-for every prime \(p\ge2^{962}\), proving Theorem~\ref{thm:main}.
-
-\begin{proof}[Proof of Corollary~\ref{cor:product}]
-Use \(s(C_3^3)=19\) \cite{Harborth} and \(s(C_5^3)=37\)
-\cite[Proposition~5.6]{GHST}. We use disjoint zero-sum blocks in a
-quotient, an inductive method that also appears in the rank-three
-Davenport problem of Bhowmik and Schlage-Puchta \cite{BSP07}.
-For \(n=ab\) project \(C_{ab}^3\) onto \(C_b^3\) with kernel
-isomorphic to \(C_a^3\). Starting with
-\(b(s(C_a^3)-1)+s(C_b^3)\) terms, extract \(s(C_a^3)\) disjoint
-\(b\)-term quotient-zero blocks. Before the last extraction there
-are still \(s(C_b^3)\) terms. Among their sums in the kernel, \(a\)
-sum to zero, giving an \(ab\)-term zero-sum. Therefore
-\[
-                s(C_{ab}^3)\le b(s(C_a^3)-1)+s(C_b^3).
-\]
-With the proposed upper values this is \(9ab-8\). Induct on prime
-factors with multiplicity, without a coprimality assumption. The
-odd-exponent lower construction gives equality. For \(n=1\) the
-formula holds directly.
+Conversely, adjoining \(n-1\) zeros to a longest sequence with no
+nonempty short zero-sum gives a sequence with no \(n\)-term
+zero-sum: an \(n\)-term selection must use an original occurrence.
+Hence \(s(C_n^3)\ge\eta(C_n^3)+n-1\). Together with the large-prime
+upper bound this proves both equalities for \(p\ge2^{131}\).
+For \(p=7\) the required upper bound, and hence both equalities,
+follow from Theorem~\ref{thm:seven}.
 \end{proof}
 
-\section{Seven-term zero-sums in rank three}\label{sec:seven}
+\begin{proof}[Proof of Corollary~\ref{cor:product}]
+The prime cases are Harborth's \(s(C_3^3)=19\),
+\(s(C_5^3)=37\) of Gao, Hou, Schmid, and Thangadurai
+\cite[Proposition~5.6]{GHST}, and Theorem~\ref{thm:main} for \(7\)
+and the primes at least \(2^{131}\).
 
-At seven the odd-modulus construction has 54 terms. We bound the
-unrestricted forcing length by charging highly occupied planes to
-sites of large multiplicity. At length 55 we instead test how much
-concentration on a triangular base suffices.
+Let \(n=ab\). Project \(C_{ab}^3\) onto \(C_b^3\) with kernel
+isomorphic to \(C_a^3\). Starting with
+\(b(s(C_a^3)-1)+s(C_b^3)\) terms, extract \(s(C_a^3)\) disjoint
+\(b\)-term blocks of sum zero in the quotient. Before the last
+extraction at least \(s(C_b^3)\) terms remain. Among the block sums
+in the kernel some \(a\) have sum zero, giving an \(ab\)-term
+zero-sum. This disjoint-block argument, also used in rank-three
+Davenport problems \cite{BSP07}, gives
+\[
+                    s(C_{ab}^3)\le b(s(C_a^3)-1)+s(C_b^3).
+\]
+Substituting \(9a-8\) and \(9b-8\) gives \(9ab-8\). Induction on
+the prime factors with multiplicity proves the upper bound for every
+product of the specified odd primes. The odd-exponent construction
+gives equality. For \(n=1\) the value is one.
+\end{proof}
+
+\section{Exact constants at seven}\label{sec:seven}
+
+At length \(55\) the seventh-degree Fourier trace alone leaves
+profiles with three or four sixfold sites unexcluded. Compression
+makes the remaining multiplicities at most two, turning their cubic
+progression count into an exact identity in the quadratic energy.
+Together with the subset sums forbidden by the sixfold sites, this
+identity handles the triangle and tetrahedron cases. Larger sets
+of sixfold sites admit a direct affine classification.
 
 \begin{theorem}\label{thm:seven}
-In \(C_7^3\) the following assertions hold.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item \(55\le s(C_7^3)\le92\) and \(49\le\eta(C_7^3)\le86\).
-\item Every sequence of length \(55\) having at least \(48\) terms
-in the inverse image of an affine copy of \(D\) under an affine
-surjection \(C_7^3\to C_7^2\) has a seven-term zero-sum.
-\item For a sequence of length \(55\), let \(N_k\) count its
-\(k\)-element index subsets of sum zero, including \(N_0=1\).
-The possible residues of \((N_0,N_7,\ldots,N_{49})\) are exactly
-the following \(49\) vectors over \(\F_7\), as \(A,B\) vary independently:
 \[
- \bigl(1,A,B,6A+5B,2A+3B,4A+3B,4A+5B,1+2A+B\bigr).
+                         s(C_7^3)=55,\qquad \eta(C_7^3)=49 .
 \]
-Each vector occurs even on a set of \(55\) distinct points with at
-most \(24\) on every affine plane.
-\end{enumerate}
 \end{theorem}
 
-The length in (ii) is necessary: the 54-term construction of
-Section~\ref{sec:exact} lies entirely over \(D\). A proof that a
-55-term counterexample must admit a projection with at least 48
-terms over \(D\) would give \(s(C_7^3)=55\), and then
-\(\eta(C_7^3)=49\) by padding. This global concentration question
-remains open here.
+\subsection{Two lower witnesses}
 
-\subsection{Occupancy budget and signed Fourier trace bound}
-
-In a sequence avoiding seven-term zero-sums write \(m_x\) for the
-multiplicity at \(x\). A site is \emph{large} if \(m_x\ge4\).
-We have \(m_x\le6\), and the cyclic and planar theorems bound the
-terms on a line and plane by \(12\) and \(24\), respectively.
-
-\paragraph{Large sites.}
-There are at most nine large sites. To reduce this assertion to a
-set calculation, take six copies of each large site. These still
-avoid seven-term zero-sums. A pattern \(6,1\) or \(5,2\) at two
-distinct sites cannot sum to zero. A newly available pattern
-\(5x+y+z=0\) gives \(3x+2y+2z=0\) by doubling, already available
-at the original multiplicities. All other possible nonconstant
-patterns use at most four copies of any site. Thus the set \(U\)
-of large sites has at most two on a line and four on a plane.
-
-If ten sites had no coplanar four, projecting from one of them would
-give a nine-point arc in \(PG(2,7)\). The eight lines through each
-arc point would all be secants. The pencil through an off-arc point
-would then count the nine arc points in groups of zero or two, a
-contradiction. We may therefore normalize a planar quartet by
-putting three of its points at \(0,E_1,E_2\), and a fifth, off its
-plane, at \(E_3\). Here \(E_i\) are the coordinate vectors.
-
-The remaining finite check is the bitset search \texttt{regular()}
-in \effcert. For each normalized position of the fourth planar
-point, it tries to extend these five sites by five more off-plane
-sites. The normalization tries every ordering of the quartet, taking
-the least fourth point after mapping its ordered triangle to the
-fixed triangle. For a current set \(V\) store \(Q_j=-jV\),
-\(0\le j\le6\), as ordinary sumsets with \(0V=\{0\}\). A new site
-\(y\) is admissible precisely if
+Write \(G=\F_7^3\). An explicit nine-site witness, with six copies
+at each site, is
 \[
-                 iy\notin Q_{7-i}\qquad(1\le i\le6).
+ \begin{split}
+ Y=\{&(0,0,0),(1,0,0),(0,1,0),(0,0,1),(1,1,0),\\
+     &(1,0,1),(2,1,1),(2,2,1),(2,1,2)\}.
+ \end{split}
 \]
-After adjoining it, set \(Q'_0=\{0\}\) and
-\(Q'_j=Q_j\cup(-y+Q'_{j-1})\) in increasing \(j\). This recurrence
-allows up to six copies at the new site. Branch over admissible
-points in increasing order, pruning when fewer candidates remain
-than are required. No seed extends to ten. Since a plane already
-contains its four chosen sites, and every choice of the first
-off-plane point admits the prescribed normalization, these seeds
-exhaust the ten-site case.
-
-\paragraph{Planar occupancy.}
-A seven-term-zero-sum-free planar sequence with at most \(i\) large
-sites has length at most \(19,20,22,23\) for \(i=0,1,2,3\),
-respectively. All four assertions have direct from-scratch checks
-by the row search \texttt{plane} in \effcert. The complete
-occupancy certificate, including the fourth charge at length \(24\),
-is the following four evaluations:
-\begin{verbatim}
-for n, i in ((20, 0), (21, 1), (23, 2), (24, 3)):
-    guard(not plane(n, i), "planar occupancy")
-\end{verbatim}
-Here \texttt{plane} tests existence. We describe its recurrence so
-the bounds, including the case \((24,3)\), require only the forward
-cyclic and planar thresholds.
-
-Choose a fullest line over all orientations, of size \(a\le12\).
-Choose a second-fullest line \emph{in its parallel pencil}, of size
-\(b\), and take these as rows at levels \(0,1\). Then
-\[
- \left\lceil(n-a)/6\right\rceil\le b\le\min(a,n-a),\qquad
-                   n\le m+8(a-m)
-\]
-for the multiplicity \(m\) at any site. The last inequality counts
-the other terms on the eight lines through that site. Hence all rows
-have point cap \(h=\min(6,\lfloor(8a-n)/7\rfloor)\). A common
-nonzero height scaling and independent translations of the first two
-rows are available through \(x\mapsto kx+h_0+h_1j\) at level \(j\).
-
-Catalog all height multisets of size at most \(12\), with point cap
-six and no internal seven-term zero-sum. For each row store its
-number of large sites and its restricted height sumsets
-\(\Sigma_k\), computed by updating in decreasing cardinality on
-each index. Enumerate the first row modulo translation and scaling,
-and the second modulo translation. Fill the other five rows with
-sizes at most \(b\). If the old rows have negative restricted
-sumsets \(Q_j=-\Sigma_j\) in the plane, a proposed new row at level
-\(v\) is allowed precisely when, for every \(1\le k\le6\), its
-\(k\)-term heights avoid the section of \(Q_{7-k}\) at level
-\(kv\bmod7\). The catalog already tests seven terms within the new
-row. This checks every split of a seven-term sum between old and
-new indices.
-
-In each row the complement of the appropriate section of \(Q_6\)
-gives its available sites. With \(z\) such sites and \(g\) large
-sites still allowed, the row capacity is at most
-\[
-           \min\{b,\ z\min(3,h)+\min(g,z)(h-3)_+\}.
-\]
-Choose a remaining row of least upper capacity. Try every size that
-can still attain the prescribed total using the other upper
-capacities, deduct the actual large-site count, and update the
-restricted sumsets once per new index. Using the same remaining
-budget in several row upper bounds only enlarges those bounds.
-The four target lengths admit no completion. Restriction cannot
-increase the number of large sites, giving the claimed upper bounds.
-
-Consequently a plane of size \(t\le24\) contains at least
-\[
- c(t)=\mathbf1_{t\ge20}+\mathbf1_{t\ge21}
-                    +\mathbf1_{t\ge23}+\mathbf1_{t\ge24}
-\]
-large sites. The seven parallel planes in any pencil partition the
-sequence, so their costs sum to at most nine. We also have
-\[
-                       \sum_x m_x^2\le3n+18\cdot9,
-\]
-since \(m(m-3)\le18\) at a large site and is nonpositive elsewhere.
-
-\paragraph{The signed trace on a pencil.}
-Take \(n=92\), put \(B=\binom n7\), and let
-\(\omega=\exp(2\pi\mathrm{i}/7)\). For a nonzero linear quotient
-\(\F_7^3\to\F_7\), let \(t_j\) count terms at level \(j\). Define
-\[
- \begin{aligned}
- K(t)&=[Z^7X^0]\prod_{j=0}^6(1+ZX^j)^{t_j}
-                              \quad\text{in }\Z[Z,X]/(X^7-1),\\
- H(t)&=7K(t)-B,\qquad D(t)=7\sum_{j=0}^6t_j^2-n^2 .
- \end{aligned}
-\]
-The selection counted by \(K(t)\) is an unordered subset of indices.
-Writing \(F_a=\sum_j t_j\omega^{aj}\), quotient orthogonality
-identifies \(H(t)\) with the sum of the six nontrivial character
-contributions and \(D(t)\) with \(\sum_{a=1}^6|F_a|^2\). The 57
-character lines partition the 342 nontrivial characters. Thus
-\[
- \begin{aligned}
-       343N_7&=B+\sum_{\rm pencils}H(t),\\
-       \sum_{\rm pencils}D(t)
-             &=343\sum_xm_x^2-n^2
-               \le E_*:=343(3n+162)-n^2=141770 .
- \end{aligned}
-\]
-Every \(D(t)>0\), since \(7\nmid92\). The exact finite inequality is
-\[
- \begin{gathered}
-    E_*H(t)>-B D(t)\\
-    \text{for }0\le t_j\le24,\qquad
-          \sum_j t_j=92,\qquad \sum_j c(t_j)\le9 .
- \end{gathered}
-\]
-
-Here is the integer verification of the inequality. Enumerate the
-nondecreasing seven-tuples satisfying the three profile conditions.
-An unsigned bound first disposes of some profiles for every ordering.
-In the permutation expansion of \(7!\) times the seventh elementary
-symmetric function, a permutation with \(j\) cycles has sign
-\((-1)^{7-j}\). A single seven-cycle contributes the positive
-power sum \(n\) at every frequency. For \(j\ge2\) all cycle lengths
-are units modulo seven. Conjugate pairing gives \(|F_a|\le\sqrt{D/2}\)
-for \(a\ne0\). Multiplication by a cycle length permutes the six
-frequencies. Cauchy--Schwarz on any two factors bounds their sum
-of absolute products by \(D\), while each remaining factor costs
-at most \(R_t=\lceil\sqrt{D/2}\rceil\). Thus the strict comparison
-\[
- E_*\sum_{j=2}^7 c(7,j)R_t^{\,j-2}<7!B
-\]
-suffices, where the unsigned Stirling numbers \(c(7,j)\) for
-\(j=1,\ldots,7\) are \(720\), \(1764\), \(1624\), \(735\), \(175\),
-\(21\), and \(1\).
-The permutation expansion follows by summing signs over the
-permutations on whose cycles an index tuple is constant. This
-sum vanishes on every tuple with a repeated index.
-
-For each remaining sorted profile, affine permutations of the
-levels preserve \(K(t)\) because the selection size is seven.
-Affine two-transitivity places two largest entries at \(0,1\).
-Try all distinct permutations of the other five entries and test
-\(E_*(7K-B)+BD>0\) exactly. For the coefficient calculation encode
-\(Z^kX^j\) at digit address \(14k+j\) in base \(2^{40}\).
-A raw product of two residue-reduced factors has \(X\)-degree at
-most \(12\), leaving separate bands for successive \(Z\)-degrees.
-Through retained \(Z\)-degree \(k\le7\), every coefficient, including
-after folding \(X^7=1\), is bounded by
-\(\binom{92}{k}\le B<2^{40}\). The packing is therefore carry-free
-through degree seven. Higher \(Z\)-degrees start above every digit
-read and cannot carry downwards. At degree seven of the final raw
-product, residues \(0\) and \(7\) are exactly the two digits to add.
-This gives the signed comparison on all remaining profiles.
-
-Summing the strict inequalities over pencils gives
-\(\sum H(t)>-B\sum D(t)/E_*\ge-B\). Hence \(N_7>0\) and
-\(s(C_7^3)\le92\). Padding an 86-term short-zero-sum-free sequence
-with six zeros would contradict this bound, so \(\eta(C_7^3)\le86\).
-Section~\ref{sec:exact} gives the lower bounds \(55\) and \(49\).
-For comparison, Bhowmik and Schlage-Puchta
-\cite[Theorem~1.2(3)]{BSP} bound \(\eta(C_p^d)\), for \(p\ge7\)
-and \(d\ge3\), by \((p^d-p)(3p-7)/(p^2-p)+4\), which gives \(116\)
-at \(p=7,d=3\).
-
-\paragraph{Two restrictions for short sums.}
-Adjoining six zeros to a short-zero-sum-free sequence reserves one
-large site at the origin. The original sequence therefore has at
-most eight large sites, and a linear plane containing \(u\) original
-terms must contain at least \(\max(0,c(u+6)-1)\) of them. Conversely,
-if a seven-term-zero-sum-free sequence has a site of multiplicity
-five or six, translate it to zero and remove all its copies. A short
-zero-sum among the remaining terms would use at least two indices
-and could be padded at that site.
-
-For another restriction let \(v_d(x)\) be the vector of evaluations
-at \(x\) of monomials of degree at most \(d\). A short-zero-sum-free
-sequence cannot supply seven disjoint blocks, two whose
-\(v_1\)-vectors span \(v_1(0)\) and five whose \(v_2\)-vectors span
-\(v_2(0)\). Each indicated span would give a signed measure over
-\(\F_7\) on the block together with \(0\), assigning one at \(0\)
-and annihilating polynomials of degree at most the indicated \(d\).
-Integrate the zero-sum indicator
-\[
-                 \prod_{i=1}^3
-                  \left(1-\left(\sum_{j=1}^7x_{ji}\right)^6\right)
-\]
-against their product. Its degree is at most \(18\), while a surviving
-monomial needs degree at least \(2\cdot2+5\cdot3=19\). The integral
-must vanish. Yet disjointness and short-zero-sum-freeness leave
-only the all-zero choice, of weight one. The spans, when available,
-need at most \(2\cdot4+5\cdot10=58\) indices. This does not prove
-\(\eta(C_7^3)\le58\): a quadratic vanishing on the remaining support
-and nonzero at the origin can prevent the next block from existing.
-
-\subsection{Exhausting the triangular-base tables through 48 inside terms}
-
-Fix a sequence of length \(55\) and normalize its projection so the
-base is \(D\). Let \(r\) count the terms outside. In a counterexample
-the six nonnegative deficits from \eqref{eq:defects} are \(12-m_{ij}\)
-and \(24-n_i-n_j-m_{ij}\), of total \(2(r-1)\). Thus \(r=0\) is
-impossible. For \(1\le r\le6\) enumerate
-\[
- 6-(r-1)\le n_i\le6+(r-1),\qquad
- 12-2(r-1)\le m_{ij}\le12,
-\]
-retaining the three side caps and total inside size \(55-r\).
-Permuting the base vertices allows \(n_1\le n_2\le n_3\).
-
-Any seven-term zero-sum over \(D\) has an ordinary integer base
-barycenter in \(2\Delta_2\), hence lies over one side. At a corner
-all its terms belong to a single fiber. At a midpoint the endpoint
-counts must agree. Apart from single-fiber selections the only
-possibilities have \(k,7-2k,k\) terms in the three successive
-fibers, for \(k=1,2,3\). For every required fiber size enumerate
-all multisets of heights in \(\F_7\), retaining those with no
-seven-index zero-sum. At each corner retain only the least translate
-in lexicographic order. The three independent corner translations
-extend to one affine height shear because the three corners form an
-affine frame over \(\F_7\). All midpoint rows are still enumerated.
-
-Write \(\Sigma_k(A)\) for the sums of \(k\) distinct indices from
-a fiber \(A\), taking the empty set of sums if \(|A|<k\).
-For endpoints \(A,B\) and middle fiber \(M\), impose
-\[
-       (\Sigma_k(A)+\Sigma_k(B))\cap(-\Sigma_{7-2k}(M))
-                   =\varnothing,\qquad k=1,2,3 .
-\]
-In particular a middle fiber of size less than five imposes no
-constraint at \(k=1\). Joining the three tested sides on their
-common corner rows yields the tables in Table~\ref{tab:prism}.
-The normalization orders corner sizes and fixes height translations.
-Equal-size corners can still have different ordered rows.
-
-\begin{table}[htbp]
-\centering
-\caption{Triangular-base calculation for \(49\) through \(54\)
-inside terms. The last two columns count extensions of the
-normalized tables.}\label{tab:prism}
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-Outside \(r\)& Size profiles & Tables & One outside term & All \(r\) terms\\
-\midrule
-1 & 1   & 27     & 0     & 0\\
-2 & 8   & 189    & 0     & 0\\
-3 & 36  & 945    & 0     & 0\\
-4 & 116 & 3,636  & 45    & 0\\
-5 & 299 & 12,249 & 378   & 0\\
-6 & 662 & 36,603 & 1,926 & 0\\
-\midrule
-Total & 1,122 & 53,649 & 2,349 & 0\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-For each table compute \(\Sigma_j(T)\subset C_7^3\), \(0\le j\le7\),
-for the entire prism restriction \(T\). Start with \(\Sigma_0=\{0\}\)
-and empty higher sets. On reading an index \(x\), replace \(\Sigma_j\)
-by \(\Sigma_j\cup(x+\Sigma_{j-1})\) in decreasing order of \(j\).
-Given any seven-free prefix, an outside point \(y\) can be appended
-exactly when \(-y\notin\Sigma_6\). Apply the same update and recurse,
-visiting outside values in nondecreasing order and allowing repeated
-values. This searches all outside multisets, including heights absent
-from \(T\). None of the \(53{,}649\) tables extends to length 55.
-For \(r=4,5,6\) some one-index extensions survive, but none accepts
-a second index. As a check, \(3{,}645\) tables have at least 51 terms
-on a choice of nine sites satisfying \eqref{eq:sideidentity}, and
-all \(6^3=216\) normalized height triples give
-\(6X(\mathbf d)=C_7^3\) by direct addition.
-
-\paragraph{Exactly 48 inside terms.}
-Here \(r=7\). Enumerate the three corner sizes in nondecreasing order
-in \([0,12]\), with no positive lower cutoff. Each midpoint size
-also lies in \([0,12]\), each side total is at most \(24\), and the
-six sizes sum to \(48\). Given two endpoint rows and a midpoint
-size, store a bit list for each of the three tests above, indexed
-by the catalog rows of that size. Intersect the lists to obtain
-all admissible midpoint rows for that side. Join the three masks
-on their common corner rows. The boundary-mean argument proves
-that the resulting tables satisfy all internal exclusions.
-
-There is one common nonzero height scaling in addition to the three
-corner translations. If any normalized corner has at least two
-distinct heights, normalize the first such corner also under this
-scaling, taking the other corners up to translation. Earlier empty
-or one-height corners impose no condition on the scale, since a
-normalized one-height corner is at zero. If all three corners are
-empty or supported at zero, scaling alone preserves them. Only in
-this case take one literal midpoint row up to scaling. The other
-two midpoint rows retain all the values in their masks.
-
-For each joined table \(T\), form a subtable \(T_3\) by clipping every
-site multiplicity at three, and test \(T_3\) first for extension by
-seven outside indices, caching the result by its clipped row tuple. Failure for \(T_3\) proves failure for \(T\), since every
-zero-sum using the subtable is available in the full table. Whenever
-the subtable test succeeds, repeat the exact extension test with
-the original, unclipped multiplicities.
-
-The recursion stores negative restricted sumsets through size six.
-Appending \(y\) excludes precisely the current negative six-sums and
-updates each set with one new index. Keep \(y\) available on the next
-step so repeated values remain admissible when permitted by the
-updated sums. At depth seven, fewer than two possible outside values
-cannot supply a completion, since seven equal terms sum to zero.
-There are zero complete seven-index extensions. This treats exactly
-48 inside terms, while Table~\ref{tab:prism} treats the larger
-inside counts. Together they prove Theorem~\ref{thm:seven}(ii).
-
-\subsection{Which count residues actually occur?}
-
-For an odd prime \(p\), put Boolean variables on the \(n\) indices.
-Over \(\F_p\) the indicator of vanishing of both the cardinality and
-the three coordinate sums is the product of four factors \(1-L^{p-1}\),
-one for each linear form \(L\). Its degree is at most \(4(p-1)\).
-The alternating sum on any Boolean cube of dimension greater than
-this degree is zero because each monomial misses some free variable.
-Restrict to indices in an \(m\)-set and sum over all such sets. Each
-zero-sum of size \(jp\) appears in \(\binom{n-jp}{m-jp}\) of them,
-giving the symmetric Chevalley--Warning congruences
-\begin{equation}\label{eq:cw}
- \sum_{j=0}^{\lfloor n/p\rfloor}(-1)^j
-       \binom{n-jp}{m-jp}N_{jp}=0\pmod p,\qquad m>4(p-1).
+Here and below \(j\) terms means \(j\) distinct occurrences. Write
+\(\Sigma_j(B)\) for the set of their sums in a multiset \(B\), and
+\(T_j(B)=-\Sigma_j(B)\), with \(T_0=\{0\}\). All subset-sum tests
+in this section use the elementary recurrence
+\begin{equation}\label{eq:seven-subset-recurrence}
+ T_j(B\cup x^{[m]})
+   =\bigcup_{i=0}^{\min(m,j)}\bigl(T_{j-i}(B)-ix\bigr).
 \end{equation}
-Binomial coefficients with out-of-range lower entry are zero.
-
-At \(p=7,n=55\), the \(31\) rows \(25\le m\le55\) have rank five
-in eight coordinates. The last five columns already have rank five
-on rows \(m=25,28,35,42,49\). Solving for them with
-\(N_0=1\), \(N_7=A\), and \(N_{14}=B\) yields the vector in (iii).
-To prove realizability the script constructs a 55-point set for
-each pair \((A,B)\). It counts subsets exactly by cardinality and
-group sum. On reading \(x\), it adds the old count at \((k-1,g-x)\)
-to that at \((k,g)\), in decreasing cardinality. Each new pair
-of residues is retained only after checking the full vector and
-the cap on every one of the 399 affine planes. All 49 pairs occur.
-These examples and the rank bound prove
-completeness. For example, the vector \((1,0,0,0,0,0,0,1)\)
-occurs with \(N_7=591{,}115\). Thus a vanishing residue can correspond
-to many seven-term zero-sums.
-
-There is also a degree obstruction on individual indexed restrictions.
-Let \(e_j\) be the elementary symmetric polynomial of degree \(j\)
-in the Boolean variables. The function
+It follows by conditioning on the number of new copies used.
+Starting with \(T_j=\varnothing\) for \(j>0\), the nine displayed
+sites with \(m=6\) give \(0\notin T_7\). This is also a direct
+finite test of the witness in \sevencert. Deleting the six copies
+of \((0,0,0)\) gives an eight-site witness of length \(48\): any
+nonempty zero-sum of length at most seven could be completed using
+the deleted zeros. The edge construction of Section~\ref{sec:exact}
+gives the same lower bounds geometrically. Padding any sequence
+without a short zero-sum by six zeros gives
 \[
-                      (1-e_1^{\,p-1})(1-e_p)
+                          55\le\eta(C_7^3)+6\le s(C_7^3).
 \]
-has degree at most \(2p-1\le4(p-1)\). Off the multiples of \(p\)
-it vanishes. On layer \(jp\) it equals \(1-j\bmod p\), since
-\(e_p=\binom{jp}{p}\equiv j\bmod p\) by Lucas' theorem. Its value
-is one on the empty set and zero on every \(p\)-subset. All alternating
-identities forced by the degree bound hold on restricted subcubes
-as well, including after multiplication by a polynomial whose degree
-keeps the total below the free dimension. Consequently degree and
-the values on the empty and nonmultiple layers alone cannot force a
-nonzero value on the \(p\)-layer. Additional structure comes from requiring
-an actual indicator of three vanishing coordinate sums.
+It remains to exclude length \(55\).
 
-For a related example involving short sums, take all \(x\in\F_7\)
-above each of the six pairs \((y,z)=(t,t^2)\), \(1\le t\le6\), and
-above \((1,2)\). These 49 points form seven free orbits of the
-transvection \((x,y,z)\mapsto(x+y,y,z)\). A fixed nonempty subset
-of size at most seven is a whole orbit, and each whole orbit has sum
-zero. Hence the zero-sum counts in each positive size at most seven
-are multiples of seven, even though zero-sums do occur.
+\subsection{Compression and lines}
+
+Call a block centered at \(a\) if its sum is its length times \(a\).
+
+\begin{lemma}[Compression]\label{lem:seven-compression}
+Among all seven-sum-free sequences in \(G\) of maximum length choose
+\(S_{\max}\) with the largest number of sites of multiplicity six.
+Its positive multiplicities belong to \(\{1,2,6\}\), and its support
+contains no three distinct points \(x,a,z\) with \(x+z=2a\).
+If \(m_a\ge2\), no three occurrences outside \(a\) sum to \(3a\).
+\end{lemma}
+
+\begin{proof}
+The maximum exists since a site can occur at most six times.
+Fix a site \(a\) of multiplicity \(m<6\). Start with the \(m\)
+singleton blocks at \(a\). Their subcollections realize every
+centered length in \([0,m]\). Suppose the blocks selected so far
+have total length \(r\) and realize every length in \([0,r]\).
+In searching for another centered block, exclude \(a\) and all
+previously selected occurrences at sites of multiplicity less than
+six. At every sixfold site keep all six copies available for the
+search.
+
+Any centered block found, of length \(k\le7\), must satisfy
+\(k\le6-r\). Otherwise combine it with a subcollection of length
+\(7-k\). Occurrences at a sixfold site may be relabeled to realize
+the combined selection unless its demand there is seven. That would
+require every term of the combination to have one value \(v\ne a\).
+A centered block of length \(1\le j\le6\) with this property would
+give \(j(v-a)=0\). A block of length seven taken directly from the
+available occurrences already respects their multiplicities. Thus a
+combined selection of length seven would be a genuine zero-sum.
+
+If \(k\le r+1\), append the block: the intervals \([0,r]\) and
+\([k,k+r]\) cover \([0,r+k]\). Once \(r\ge3\), every available
+centered block of length at most seven can be appended, because
+\(k\le6-r\le r+1\). The process ends with \(r\le6\) and no such
+block available.
+
+Delete the selected occurrences at sites of multiplicity less than
+six, including the original copies of \(a\), and insert six copies
+of \(a\). At most \(r\le6\) occurrences were deleted, and every
+previous sixfold site survives. A seven-term zero-sum using the new
+copies of \(a\) would leave a nonempty centered block outside \(a\)
+in the terminal pool. A seven-term zero-sum avoiding \(a\) would
+already have existed. This contradicts maximal length followed by
+maximal sixfold count.
+
+The construction starts immediately for \(m=3,4,5\). For \(m=2\)
+a centered pair or triple outside \(a\) starts it, and for \(m=1\)
+a centered pair starts it. At a sixfold center an outside centered
+pair or triple can already be padded to seven at \(a\). These
+observations prove all the assertions.
+\end{proof}
+
+Clip each sixfold multiplicity to two. Every affine line then has
+mass at most four. Indeed, normalize two sites to \(0,1\). A third
+site avoiding progressions is \(3\) or \(5\), interchanged by
+\(x\mapsto1-x\). The triple \(\{0,1,3\}\) admits no fourth site:
+the remaining candidate \(5\) makes \(1,3,5\) a progression.
+On this triple,
+\[
+          3\cdot0=1+2\cdot3,\quad
+          3\cdot1=3+2\cdot0,\quad
+          3\cdot3=0+2\cdot1\qquad\text{in }\F_7 .
+\]
+Any two sites of multiplicity at least two would violate the
+centered-triple assertion. Thus a three-site line has clipped mass
+at most \(2+1+1\), and a shorter support also gives at most four.
+In particular a line has at most two sixfold sites and has original
+mass at most \(4+4\ell\) if their number is \(\ell\).
+
+Suppose for contradiction that \(M=|S_{\max}|\ge55\). Write \(A\)
+for its set of sixfold sites and \(L=|A|\). The core enumeration
+below, using only seven-sum-freeness of the sixfold occurrences,
+proves that no ten such sites exist. Hence \(6L\le54\) independently
+of the length-\(55\) argument. Delete \(M-55\) occurrences at sites
+outside \(A\). This gives a sequence \(S\) of length exactly \(55\)
+with the same sixfold set \(A\). The progression, centered-triple,
+and line restrictions all pass to this subsequence.
+
+\subsection{Planar capacities and opposite slices}
+
+The exact compressed planar capacities, indexed by the number \(\ell\)
+of sixfold sites, are
+\begin{equation}\label{eq:seven-plane-caps}
+               (b_0,b_1,b_2,b_3,b_4)=(10,14,18,21,24).
+\end{equation}
+We give the finite calculation and its use for opposite planes.
+Two sixfold sites fill their entire affine line in \(T_6\), by using
+\(j\) copies at one and \(6-j\) at the other, \(0\le j\le6\).
+Three sixfold sites therefore form a triangle, which we normalize
+to \(0,e_1,e_2\) in \(\F_7^2\), with \(e_1,e_2\) now the standard
+basis. A fourth site \(u=(u_1,u_2)\) is legal exactly when
+\[
+          [-ju_1]_7+[-ju_2]_7>7-j\qquad(1\le j\le6),
+\]
+where \([\,\cdot\,]_7\) takes values in \(\{0,\ldots,6\}\).
+Indeed the two residues are the least numbers of copies of the
+basis vectors required to cancel \(ju\), and any remaining places
+can be filled at zero. There are \(15\) legal fourth sites. For each
+resulting four-site set \(P_4\), recurrence
+\eqref{eq:seven-subset-recurrence} gives
+\(T_6(6P_4)=\F_7^2\), where \(6P_4\) here denotes six copies at each
+site. Thus a four-sixfold plane has exactly \(24\) terms.
+
+For clarity, the planar maximization for the other columns of
+\eqref{eq:seven-plane-caps} can be specified as follows. On an
+allowed set of sites consider weights \(0,1,2,6\). On adding \(m\)
+copies at \(x\) to a partial multiset \(B\), use the tests
+\[
+ \begin{aligned}
+   ix&\notin T_{7-i}(B) &&(1\le i\le m),\\
+   u+w&\ne2a &&(u,a,w\text{ distinct in the new support}),\\
+   3a&\notin\Sigma_3(B'|_{a^c}) &&(m_a(B')\ge2),
+ \end{aligned}
+\]
+where \(B'=B\cup x^{[m]}\) and \(B'|_{a^c}\) deletes all copies
+at \(a\). Recurse on the remaining sites and take the largest final
+mass for the prescribed sixfold count. The skip branch has \(m=0\).
+The first test is exactly the seven-sum test by
+\eqref{eq:seven-subset-recurrence}, and all three tests are
+hereditary. For a spanning support a frame of the three heaviest
+available weights can be used: three sites of weight at least two
+are noncollinear by the clipped line bound. With fewer than three,
+extend the heavy sites to a frame by single sites. Normalize the
+frame, order its weights \(w_1\ge w_2\ge w_3\), and take every
+remaining positive weight at most \(\min(2,w_3)\) when \(\ell\le3\).
+This accounts for all spanning configurations, and the line bound
+accounts for the others. Evaluating the recursion gives the first
+four entries of \eqref{eq:seven-plane-caps}.
+
+For each of the \(15\) templates form
+\[
+                        C_5=\F_7^2\setminus T_5(6P_4).
+\]
+The same maximization on the indicated allowed sites gives the four
+individual bounds computed in \sevencert:
+\[
+\begin{array}{@{}lrr@{}}
+\toprule
+ \text{allowed sites}&\ell=0&\ell=1\\
+\midrule
+ C_5&8&12\\
+ C_5\cap(C_5+d),\quad d\ne0&4&8\\
+\bottomrule
+\end{array}
+\]
+These finite tests can be made in the displayed coordinates by
+running the recursion over the elements of each allowed set and,
+in the second row, all \(48\) nonzero translations.
+
+Take the four-sixfold plane at height zero. For opposite slices at
+heights \(z,-z\), any projected pair \(u,v\), one from each slice,
+satisfies \(u+v\in C_5\). Fixing one site on one side confines the
+other side to a translate of \(C_5\). Fixing two distinct sites
+confines it to an intersection of distinct translates. The complete
+mass bounds below include the case of an empty slice. In the last
+column the first slice contains the sixfold site.
+\[
+\begin{array}{@{}lcc@{}}
+\toprule
+ \text{support sizes of the slices}&(0,0)\text{ sixfolds}
+                                      &(1,0)\text{ sixfolds}\\
+\midrule
+ \text{one empty}&10&14\\
+ (1,1)&2+2&6+2\\
+ (1,\ \ge2)&2+8&6+8\\
+ (\ge2,\ 1)&8+2&12+2\\
+ (\ge2,\ \ge2)&4+4&8+4\\
+\bottomrule
+\end{array}
+\]
+The two opposite-pair caps are therefore \(10\) and \(14\).
+If \(L=4\) and the four sites are coplanar, all \(55\) terms would
+have to fit in \(24+3\cdot10=54\) places.
+
+\subsection{The seventh-degree trace for at most two sixfold sites}
+
+Let \(\mathcal P\) be the \(57\) projective directions in \(G^*\),
+with one nonzero representative \(\xi_P\) per direction. The seven
+parallel planes perpendicular to \(\xi_P\) form its pencil. A
+nonzero vector is annihilated by eight directions, so for every
+\(z\in G\),
+\begin{equation}\label{eq:seven-incidence}
+ \sum_{P\in\mathcal P}\bigl(7\mathbf1_{\xi_P z=0}-1\bigr)
+                      =343\mathbf1_{z=0}-1 .
+\end{equation}
+For a pencil profile \(t=(t_0,\ldots,t_6)\) of total mass \(n\),
+let \(c_k(t,r)\) count \(k\)-subsets of occurrences of projected
+sum \(r\). Equivalently these are the coefficients of \(u^kz^r\) in
+\[
+                 \prod_{i=0}^6(1+uz^i)^{t_i}
+                   \pmod {z^7-1}.
+\]
+Put
+\[
+ H_7(t)=7c_7(t,0)-\binom n7,\qquad
+ D(t)=7\sum_i t_i^2-n^2 .
+\]
+Take \(n=55\), \(B=\binom{55}{7}=202927725\). For a seven-sum-free
+sequence, \eqref{eq:seven-incidence} applied to subset sums and to
+ordered differences gives
+\[
+        \sum_P H_7(t_P)=-B,\qquad
+        \sum_P D(t_P)=343M_2(S)-55^2 ,
+\]
+where \(M_j(S)=\sum_x m_x^j\). At a light site \(m_x^2\le2m_x\);
+a sixfold site contributes an excess of \(24\). Thus for \(L\le2\)
+the second sum is at most
+\[
+                       E=343(110+48)-55^2=51169 .
+\]
+
+The one-parameter certificate is
+\[
+ \lambda=\frac{1420494075}{409352},\qquad
+ c_0=\frac{2595902190131}{5833266}.
+\]
+For every admissible pencil of total \(55\) with at most two
+sixfold sites, its local inequality and the global slack are
+\begin{equation}\label{eq:seven-one-certificate}
+       H_7(t)+\lambda D(t)+c_0\ge0,\qquad
+       B-57c_0-\lambda E=\frac1{409352}.
+\end{equation}
+
+Here is a finite test of the first inequality, including the bound
+used to shorten it. Enumerate \(0\le t_i\le18\) of sum \(55\), with
+\(\sum_i\min\{j\le2:t_i\le b_j\}\le2\). Two-transitivity permits
+putting the largest two entries at residues zero and one, since
+translation preserves zero as a seven-term sum. For each such
+profile the integer test is
+\[
+      409352\bigl(B+57H_7(t)+(57D(t)-E)\lambda\bigr)\ge1.
+\]
+It gives \eqref{eq:seven-one-certificate} by the displayed value
+of \(c_0\). For direct evaluation, initialize \(c_0(0)=1\) at
+degree zero with all other coefficients zero. For each residue \(i\)
+replace the coefficient of degree \(k\), residue \(r\), by
+\[
+              \sum_{j=0}^{\min(t_i,k)}
+                    \binom{t_i}{j}\,c_{k-j}(r-ij)
+\]
+using the old coefficients and keeping degrees through seven. This
+specifies the integer test without a Fourier approximation.
+
+To bound profiles before coefficient evaluation, put \(D=D(t)\)
+and \(q=\lceil\sqrt{D/2}\rceil\). For \(q>0\),
+\begin{equation}\label{eq:seven-q-prune}
+ H_7(t)\ge\frac{6n}{7}
+       -\frac{D}{q^2}\left(\binom{q+6}{7}-\frac q7\right).
+\end{equation}
+Indeed, \(H_7\) is the sum, over the six nontrivial characters, of
+the seventh elementary symmetric function on the character values
+of the occurrences. In its permutation-cycle expansion the single
+seven-cycle contributes \(n/7\) for each character. Every other
+partition has at least two cycles, all of lengths in \(1,\ldots,6\).
+Write \(s_j=\sum_i t_i\exp(2\pi iji/7)\), where in this expression
+\(ji\) denotes the product of the residue indices \(j\) and \(i\);
+equivalently \(s_j=\sum_{a=0}^6t_a e^{2\pi\mathrm{i}ja/7}\).
+Then \(\sum_{j=1}^6|s_j|^2=D\), and conjugacy gives
+\(|s_j|\le\sqrt{D/2}\). For any two chosen cycles, summing the
+absolute product of their factors over the six characters costs
+at most \(D\) by Cauchy--Schwarz, since multiplication by either
+cycle length permutes the nonzero residues. Bound the remaining
+factors by \(q\). The unsigned cycle expansion with every power
+sum replaced by \(q\) is \(\binom{q+6}{7}\); its seven-cycle term
+is \(q/7\). This proves \eqref{eq:seven-q-prune}. At \(D=0\) only
+the seven-cycle contributes and \(H_7=6n/7\).
+
+For fixed \(q\) the lower test from \eqref{eq:seven-q-prune} is
+affine in \(D\), so its minimum on a tested interval is at an
+endpoint. Intervals passing the integer test may be discarded,
+and the remaining profiles are evaluated by the coefficient
+recurrence. The exact comparison is recorded in \sevencert.
+Summing the local inequalities in \eqref{eq:seven-one-certificate}
+now gives \(0\le-B+\lambda E+57c_0<0\). This excludes \(L=0,1,2\).
+
+\subsection{Nine identities for a triangle and a tetrahedron}
+
+For \(L=3\) the sixfold sites form a triangle. For noncoplanar
+\(L=4\) they form a tetrahedron. Normalize \(A\) to the origin and
+the first \(L-1\) standard basis vectors of \(G\). Write
+\(S=6A\cup V\), where \(V\) is the light multiset, of size
+\(v=55-6L\). Thus \(v=37\) or \(31\). In pencil \(P\) let
+\(\ell_P(r)\) count anchor sites and \(q_{P,r}\) count light
+occurrences in plane \(r\). The planar bounds give
+\begin{equation}\label{eq:seven-light-profiles}
+ \sum_r q_{P,r}=v,\qquad
+ 0\le q_{P,r}\le b_{\ell_P(r)}-6\ell_P(r).
+\end{equation}
+
+For \(1\le k\le7\) put
+\[
+ \begin{split}
+ F_k&=-\Sigma_{7-k}(6A)
+ =\left\{-\sum_{a\in A}j_a a:
+          j_a\in\Z_{\ge0},\ \sum_{a\in A}j_a=7-k\right\},\\
+ w_k(P,r)&=\#\{y\in F_k:\xi_Py=r\},\qquad
+ f_k=|F_k|\binom vk .
+ \end{split}
+\]
+Every weak composition here respects the cap six because \(7-k\le6\).
+Affine independence makes its vector distinct from those of the
+other compositions of the same degree. In particular \(F_7=\{0\}\).
+A \(k\)-subset of \(V\) summing into \(F_k\) could be completed
+with \(7-k\) anchor occurrences. Apply \eqref{eq:seven-incidence}
+to its sum minus each forbidden point. For the local quantities
+\[
+ U_k(P,q)=7\sum_{r=0}^6 w_k(P,r)c_k(q,r)-f_k
+\]
+we obtain seven equalities
+\begin{equation}\label{eq:seven-simplex-equalities}
+                        \sum_P U_k(P,q_P)=-f_k
+                        \qquad(1\le k\le7).
+\end{equation}
+
+For the eighth equality take ordered light pairs with replacement.
+If \(2x-y=a\in A\), then \(x=y\) would give \(x=a\), whereas
+\(x\ne y\) would give a progression of three distinct support sites.
+Both are excluded. Applying \eqref{eq:seven-incidence} to
+\(2x-y-a\) gives the anchor progression identity
+\[
+ \begin{split}
+ U_8(P,q)&=7\sum_{i,j=0}^6 q_iq_j\ell_P(2i-j)-Lv^2,\\
+ \sum_P U_8(P,q_P)&=-Lv^2 .
+ \end{split}
+\]
+All residue subscripts in these formulas are taken modulo seven.
+
+For the ninth equality define
+\[
+       A_3(q)=7\sum_{i,j=0}^6q_iq_jq_{2j-i}-v^3,\qquad
+       U_9(P,q)=A_3(q)-3D(q).
+\]
+The true ordered progression count on \(V\), with replacement,
+is \(M_3(V)\), since every progression is diagonal. Also
+\(m(m-1)(m-2)=0\) at every light site, so
+\(M_3(V)-3M_2(V)=-2v\). Applying \eqref{eq:seven-incidence} to
+ordered triples and ordered differences gives
+\begin{align}
+ \sum_P U_9(P,q_P)
+   &=343\bigl(M_3(V)-3M_2(V)\bigr)-v^3+3v^2 \notag\\
+   &=-686v-v^3+3v^2,                                      \label{eq:seven-cubic}\\
+ \sum_P D(q_P)&=343M_2(V)-v^2\le686v-v^2=:E_v .            \label{eq:seven-light-energy}
+\end{align}
+
+It remains a finite separation of the profiles
+\eqref{eq:seven-light-profiles}. Under \(r\mapsto ar+b\),
+\(a\ne0\), the anchor profile and \(q\) transform by this map.
+The projection of \(F_k\) transforms by \(r\mapsto ar+kb\), since
+\(-(7-k)b=kb\). The \(k\)-subset profile transforms by the same
+map. Thus all nine local expressions and the energy are preserved
+under joint relabeling. For the triangle the four pencil groups
+have sizes \(1,21,21,14\): the projected anchors are all equal,
+have one repeated residue, form a three-point progression, or form
+a three-point set without a progression. For the tetrahedron the
+multiplicity patterns \(3+1\) and \(2+2\) give groups of sizes
+\(4,3\). For \(2+1+1\), translate the repeated residue to zero and
+take the ratio of the other two up to inversion. The three groups
+have sizes \(12,12,6\). For four distinct residues the complement
+is a three-set, giving two groups of sizes \(12,8\). In each case
+the group sizes sum to \(57\).
+
+Here are the exact comparisons. Let \(g\) range over these groups,
+\(m_g\) be their sizes, and \(\mathcal Q_g\) be the integer profiles
+in \eqref{eq:seven-light-profiles} for a representative. Write
+\(U_g(q)=(U_1,\ldots,U_9)\), and let \(b\) be the vector of the nine
+global right sides, in the order above. For weights \(a\in\R^9\),
+\(e\ge0\), put
+\[
+ \begin{split}
+ h_g(a,e)&=\min_{q\in\mathcal Q_g}
+                   \bigl(a\cdot U_g(q)+eD(q)\bigr),\\
+ \mathcal J(a,e)&=\sum_gm_gh_g(a,e)-a\cdot b-eE_v .
+ \end{split}
+\]
+The nine equalities and \eqref{eq:seven-light-energy} require
+\(\mathcal J(a,e)\le0\). The integer certificates in \sevencert{}
+give the following signed numerators in its row scaling. The last
+weight multiplies the upper energy bound.
+\[
+\begin{array}{@{}c l rr r@{}}
+\toprule
+ L&(\nu_1,\ldots,\nu_7)&\nu_8&\nu_9&\nu_E\\
+\midrule
+ 3&(-3,-3,7,20,20,20,20)&-2&-13&10\\
+ 4&(1,1,8,14,20,20,16)&-4&-20&43\\
+\bottomrule
+\end{array}
+\qquad
+\begin{array}{@{}c r r@{}}
+\toprule
+ L&\text{profiles}&\text{integer margin}\\
+\midrule
+ 3&1\,588\,944&+17\,040\,434\,341\\
+ 4&2\,883\,939&+9\,703\,229\,284\\
+\bottomrule
+\end{array}
+\]
+
+The sign test has the following equivalent specification in the
+unscaled coordinates, so it can also be reproduced without a
+choice of integer units for the margin. Enumerate the first six
+entries of \(q\) through their bounds, set the last to the remaining
+mass, and retain it if it meets its bound. Form \(c_k\) by the
+binomial recurrence of the preceding subsection, \(w_k\) by the
+weak compositions above, and \(U_8,U_9,D\) by their displayed
+sums. Maximize
+\[
+                      \sum_gm_g h_g-a\cdot b-eE_v
+\]
+over \(-1\le a_j\le1\), \(0\le e\le1\), subject to
+\(h_g\le a\cdot U_g(q)+eD(q)\) for each enumerated row. A common
+positive rescaling puts any separating weights in this box.
+One may start with one inequality per group, maximize over the
+rationals, and at the maximizer insert a minimizing row from each
+group whose bound is violated. Every such iteration adds a new
+inequality. When none is violated the objective is the exact
+separation test. The positive margins displayed above give the
+contradiction for both the triangle and the tetrahedron.
+
+\subsection{Affine cores of size at least five}
+
+Call \(A\) a legal core if six copies at each of its sites have no
+seven-term zero-sum. A core of size at least five spans \(G\), since
+a plane has at most four sixfold sites. Encode \((x,y,z)\) by
+\([x]_7+7[y]_7+49[z]_7\). A spanning core contains an affine frame,
+which can be normalized to the encoded sites \(0,1,7,49\).
+Starting with this frame, extend a representative by every new
+site \(x\) passing
+\[
+                ix\notin T_{7-i}(6A)\qquad(1\le i\le6).
+\]
+Update the sets by \eqref{eq:seven-subset-recurrence}. To identify
+an orbit, normalize through every ordered nonsingular frame in the
+extended set and take the least sorted encoded tuple. This key is
+constant on affine orbits and determines the orbit, since every
+normalization is invertible. Every spanning core larger than a frame
+has a spanning predecessor obtained by deleting a nonframe site.
+The extension is therefore exhaustive. It gives
+\[
+\begin{array}{@{}c rrrrrr@{}}
+\toprule
+ |A|&5&6&7&8&9&10\\
+\midrule
+ \text{affine core orbits}&6&63&259&458&4&0\\
+\bottomrule
+\end{array}
+\]
+In particular, no ten-core exists. Taking subsets excludes every
+larger core as well. This is the length-independent bound used in
+shortening \(S_{\max}\).
+
+At \(L=5\) there are two coplanar-four-plus-one orbits. In the
+normalized frame their fifth encoded sites can be taken to be
+\(8\) and \(9\), respectively. The corresponding four-point planar
+templates have \(|C_5|=13\) and \(9\). For the first, the five-term
+sums in planar coordinates form \(\{0,\ldots,5\}^2\). For the
+second, the rows of the five-term sumset at heights \(0,\ldots,5\)
+have sizes \(6,7,7,7,7,6\). These distinguish the two planar orbits.
+Normalize the plane to height zero and the remaining sixfold site
+to height one. In each orbit the opposite-pair caps for \emph{light}
+mass are \((8,10,10)\): the first pair has cap \(14\) and already
+contains six anchor occurrences.
+
+For completeness we specify the finite exclusion on each core.
+The target light mass is \(k=55-6|A|\). At each site outside \(A\)
+one may add zero, one, or two occurrences. Maintain the sets \(T_j\)
+of the current multiset through degree six. An addition of \(m\)
+copies is allowed only if \(ix\notin T_{7-i}\) for \(1\le i\le m\).
+After the addition test the support for a progression and test each
+site of multiplicity at least two for a centered triple outside it.
+In the two coplanar-four-plus-one orbits also impose the three
+opposite-pair bounds. These tests use only occurrences already
+chosen, so a rejected partial selection cannot extend to a solution.
+
+A clique bound makes the remaining search small. Use vertices for
+the first and second possible occurrences at each eligible light
+site. Join occurrences at distinct sites only when they can coexist
+with the current multiset, and join the two vertices at one site
+only when doubling there is legal. Every completion supplies a
+clique, using the first vertex whenever it uses the second. A proper
+greedy coloring thus bounds the number of additional occurrences.
+The same bound on the vertices of an opposite slice pair may be
+intersected with its remaining light allowance. An equivalent
+branching rule is to choose one undecided site, try each of its
+multiplicities \(0,1,2\), update by \eqref{eq:seven-subset-recurrence},
+and discard a branch if the coloring bound falls below the remaining
+target. Trying all three multiplicities partitions the completions.
+A branch succeeds as soon as the target is attained. The resulting
+exact exclusions in \sevencert{} are
+\[
+\begin{array}{@{}c rrrrr r@{}}
+\toprule
+ L&5&6&7&8&9&\text{total}\\
+\midrule
+ \text{representatives tested}&6&63&259&458&4&790\\
+ \text{representatives admitting length }55&0&0&0&0&0&0\\
+\bottomrule
+\end{array}
+\]
+This exhausts \(L\ge5\). The pencil certificates exclude \(L\le3\)
+and the noncoplanar case of \(L=4\), and the opposite-slice bound
+excludes coplanar \(L=4\). Thus \(s(C_7^3)\le55\). The lower
+witnesses and padding give \(s(C_7^3)=55\) and \(\eta(C_7^3)=49\),
+proving Theorem~\ref{thm:seven}.
 
 \paragraph{Formal verification.}
-The Lean~4 development in \texttt{lean/} certifies the lattice points,
-facets, inequivalence tests, and prismatic nines in the twelve bounded
-AKW models, using the published classification for exhaustiveness.
-It certifies the arbitrary-denominator planar capacitated calculation
-on \(D\cup\{(2,2)\}\), the algebraic estimates for absorption at gain
-at least \(3/2\), the local defect identities, the nine-site instance
-of Lemma~\ref{lem:defabs} from the single-exception representations,
-and the odd-modulus lower bound with its padding argument. It uses
-Lean~4 without Mathlib, \texttt{sorry}, \texttt{native\_decide}, or
-custom axioms. The deformation and gain-two stability proof, the
-simultaneous-chart transfer at \(2^{962}\), and the analytic arguments
-at seven are proved in the text. The independent Python checks in
-\texttt{verify.py} and \effcert{} cover the exact finite enumerations
-and rational certificates specified above.
+The \(4{,}901\)-declaration Lean~4 development, independently
+kernel-checked with \texttt{nanoda\_bin}, certifies the lattice
+points, facets, inequivalence tests, and prismatic nines in the
+twelve bounded AKW models, using the published classification for
+exhaustiveness. It certifies the arbitrary-denominator planar
+capacitated calculation on \(D\cup\{(2,2)\}\), the algebraic
+estimates for absorption at gain at least \(3/2\), the local defect
+identities, the nine-site instance of Lemma~\ref{lem:defabs} from
+the single-exception representations, and the odd-modulus lower
+bound with its padding argument. The development uses Lean~4
+without Mathlib, \texttt{sorry}, \texttt{native\_decide}, or custom
+axioms. The deformation and gain-two stability argument, the chart
+and lifting lemmas, and the compression and Fourier identities at
+seven are proved in the text. The companion \texttt{verify.py}
+checks the finite lattice calculations, \threshcert{} checks the
+rational parameter inequalities at the large-prime threshold, and
+\sevencert{} checks the finite sumsets, planar capacities, pencil
+certificates, affine orbits, and length-\(55\) exclusions at seven.
 
 \section*{Author Contributions and Use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
