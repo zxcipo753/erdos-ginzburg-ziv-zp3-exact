@@ -1,9 +1,9 @@
 {
-  "title": "Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of Z_p^3 at Seven and for Large Primes",
+  "title": "Exact Erdős–Ginzburg–Ziv and Short Zero-Sum Constants of Z_p^3 for p = 7, p = 11, and Primes p ≥ 2^131",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-11",
-  "version": "4.0.0",
+  "publication_date": "2026-12-12",
+  "version": "5.0.0",
   "publisher": "Zenodo",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "For p = 7 and for every prime p ≥ 2^131, the Erdős–Ginzburg–Ziv and short zero-sum constants in rank three are s(C_p^3) = 9p − 8 and η(C_p^3) = 8p − 7; in particular, at the smallest previously open prime p = 7, s(C_7^3) = 55 and η(C_7^3) = 49. Subgroup induction gives s(C_n^3) = 9n − 8 whenever every prime divisor of n belongs to {3, 5, 7} ∪ {p ≥ 2^131}. For large primes, multiplicative-growth Fourier reservoirs with zero exception fraction, a four-dimensional Steinitz rearrangement lift decoupling determinant feasibility from per-site shaving, a Hurkens planar width reset, and three concentric planar rectangles lower the explicit threshold to p ≥ 2^131, feeding the sharp uniform lattice stability theorem across 0 ≤ δ < 1/8 and modular deficit absorption over a prismatic nine. At exponent seven, unrestricted multiplicity compression reduces extremal sequences to multiplicities in {1, 2, 6} with 3-AP-free support and no centered triple outside any site of multiplicity at least two; exhaustive planar capacities [10, 14, 18, 21, 24], saturation and C_5 cross bounds across all 15 four-sixfold planar templates, an exact rational Fourier certificate for L ≤ 2, exact nine-identity integer Fourier certificates combining seven forbidden simplex-sumset equalities with the anchor 3-AP equality and exact 3-AP-free cubic identity A_3(V) − 3D(V) for L = 3 and the noncoplanar L = 4 tetrahedron, and exhaustive clique/sumset exclusions across all 790 affine core orbits for L ∈ {5, 6, 7, 8, 9} exclude length 55 completely.",
+  "description": "The Erdős–Ginzburg–Ziv and short zero-sum constants in rank three satisfy s(C_p^3) = 9p − 8 and η(C_p^3) = 8p − 7 for p = 7, p = 11, and every prime p ≥ 2^131. In particular, s(C_11^3) = 91 and η(C_11^3) = 81. At eleven an extremal exchange leaves only multiplicities one through four and ten. Reducing the tenfold multiplicities to four forces a biased projection of any putative counterexample. Bounds on the support and on plane masses then allow the full multiplicities to be used in horizontal restricted sumsets. Their cardinalities and polynomial evaluation ranks exclude the remaining three-anchor and four-anchor configurations. At seven, progression counts and projected subset sums control the sites of multiplicity one or two. For large primes, quantitative stability of capacitated lattice sets and absorption of multiplicity deficits give the explicit threshold. Subgroup induction yields s(C_n^3) = 9n − 8 whenever every prime divisor of n lies in {3, 5, 7, 11} or is at least 2^131.",
   "keywords": [
     "Erdős-Ginzburg-Ziv constant",
     "zero-sum problems",

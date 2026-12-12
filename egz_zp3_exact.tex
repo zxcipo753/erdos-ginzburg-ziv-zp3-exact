@@ -8,7 +8,7 @@
 
 \hypersetup{
   pdftitle={Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants
-            of (Z/pZ) cubed at Seven and for Large Primes},
+            of (Z/pZ) cubed for p = 7, p = 11, and Primes p ≥ 2¹³¹},
   pdfauthor={Qian Peng and Peiwei Wu}
 }
 \allowdisplaybreaks
@@ -33,24 +33,26 @@
 \newcommand{\threshcert}{\texttt{verify\_threshold\_2\_131.py}}
 \newcommand{\sevencert}{\texttt{verify\_exact\_p7.py}}
 
-\title{Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants of \(\mathbb{Z}_p^3\) at Seven and for Large Primes}
+\title{Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum Constants of \(\mathbb{Z}_p^3\) for \(p=7\), \(p=11\), and Primes \(p\ge 2^{131}\)}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 11, 2026}
+\date{December 12, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For \(p=7\) and for every prime \(p\ge 2^{131}\), we prove that
-\(s(C_p^3)=9p-8\) and \(\eta(C_p^3)=8p-7\).
-For large primes, the proof transfers a uniform stability theorem
-for capacitated lattice sets to finite-field sequences. A table of
-mass \(9-\delta\), with \(0\le\delta<1/8\), concentrates on nine
-sites whose individual deficits can be absorbed by the terms outside
-them. At seven, multiplicity compression reduces the problem to
-sequences with multiplicities one, two, and six. Identities for
-projected subset sums and arithmetic progressions, together with
-a finite classification of the sixfold sites, exclude length \(55\).
+We prove \(s(C_p^3)=9p-8\) and \(\eta(C_p^3)=8p-7\) for
+\(p=7\), \(p=11\), and every prime \(p\ge 2^{131}\).
+For large primes a stability theorem for capacitated lattice sets
+locates nine sites whose multiplicity deficits can be absorbed by
+the remaining terms. For the two small primes we combine an
+extremal exchange with exact finite calculations. At eleven, reducing
+each tenfold multiplicity to four forces a projection with a large
+Fourier coefficient in any putative counterexample. We then recover
+the available multiplicities within its parallel planes. Cardinalities
+and polynomial evaluation ranks of restricted sumsets in these planes
+exclude every such projection. In particular,
+\(s(C_{11}^3)=91\) and \(\eta(C_{11}^3)=81\).
 \end{abstract}
 
 \section{Introduction and statements}
@@ -63,7 +65,7 @@ most \(n\). Subsequences are selections of indices. The mass of a
 set of sites counts all occurrences at those sites.
 
 \begin{theorem}[Main theorem]\label{thm:main}
-For \(p=7\) and for every prime \(p\ge 2^{131}\),
+For \(p=7\), \(p=11\), and every prime \(p\ge 2^{131}\),
 \[
                  s(C_p^3)=9p-8,\qquad \eta(C_p^3)=8p-7.
 \]
@@ -72,22 +74,37 @@ For \(p=7\) and for every prime \(p\ge 2^{131}\),
 \begin{corollary}[Odd composite exponents]\label{cor:product}
 Every positive integer \(n\) whose prime divisors belong to
 \[
-       \{3,5,7\}\cup\{p:p\text{ is prime and }p\ge 2^{131}\}
+       \{3,5,7,11\}\cup\{p:p\text{ is prime and }p\ge 2^{131}\}
 \]
 satisfies \(s(C_n^3)=9n-8\).
 \end{corollary}
 
+For odd \(n\ge3\), Elsholtz's construction gives the lower bounds
+\(9n-8\) and \(8n-7\), respectively \cite{Elsholtz,Edel}.
+Gao and Thangadurai conjectured equality in both bounds for every
+odd \(n\ge3\) \cite[discussion following Theorem~B]{Edel}.
 Alon and Dubiner proved a linear upper bound in every fixed rank
-\cite{AlonDubiner}. Lower constructions and their relation to affine
-caps are studied in \cite{Elsholtz,Edel}. Zakharov related the leading
-coefficient for prime moduli to a problem in convex geometry
-\cite{Zakharov}. Han and Zhang proved \(s(C_n^3)=9n+o(n)\) for odd
-\(n\) \cite{HanZhang}. The error term in this asymptotic formula
-permits an unbounded number of exceptional terms. Even when almost
-all terms lie over a triangular base, a deficit at one of its sites
-can obstruct the completion of an individual exception to a zero-sum.
-The local argument counts these deficits and combines exceptions
-whose representations require copies of the same site.
+\cite{AlonDubiner}. Zakharov related the leading coefficient for
+prime moduli to a problem in convex geometry \cite{Zakharov}.
+Han and Zhang proved \(s(C_n^3)=9n-8\) for all sufficiently large
+odd integers \(n\) \cite[Theorem~1.1]{HanZhang}. Their conclusion
+does not specify a range including seven or eleven. We give an
+explicit prime threshold and treat these two primes separately.
+
+At seven the sites left after removing the sixfold ones have
+multiplicity at most two in a suitably chosen extremal sequence.
+This makes a cubic count of progressions a function of the quadratic
+moment. At eleven the analogous multiplicities can reach four.
+Here a projection that contributes too few zero sums must itself
+have large parallel slices. We ask how many horizontal sums these
+slices can supply while their heights add to zero. The number of
+distinct sites and the number that occur twice or more both matter.
+
+For the explicit large-prime range, even when almost all terms lie
+over a triangular base, a deficit at one of its sites can obstruct
+completion of an individual exception to a zero-sum. The local
+argument counts the deficits and combines exceptions whose
+representations require copies of the same site.
 
 The corresponding geometric problem is to recover nine sites from a
 table with real capacities and no bound on its diameter. Deforming
@@ -225,8 +242,8 @@ The two conclusions give different ways to complete a zero-sum.
 The first controls terms outside six entire fibers. The second
 controls the deficits at nine individual sites.
 Section~\ref{sec:exact} uses both to obtain the exact constants.
-Section~\ref{sec:seven} treats the concentration and counting
-questions at seven.
+Sections~\ref{sec:seven} and~\ref{sec:eleven} give the finite
+arguments at seven and eleven, respectively.
 
 \paragraph{External inputs.}
 We use the cyclic Erd\H{o}s--Ginzburg--Ziv theorem \cite{EGZ} and
@@ -248,9 +265,8 @@ integral examples. Here \emph{hollow} means that the interior
 contains no lattice point. Section~\ref{sec:unit} specifies the finite
 calculation needed on these twelve classes. For
 Corollary~\ref{cor:product}, the evaluation at \(p=3\) is due to
-Harborth, the evaluation at \(p=5\) to Gao, Hou, Schmid, and
-Thangadurai \cite[Proposition~5.6]{GHST}, and the evaluation at
-\(p=7\) is proved in Section~\ref{sec:seven}.
+Harborth \cite{Harborth} and the evaluation at \(p=5\) to Gao,
+Hou, Schmid, and Thangadurai \cite[Proposition~5.6]{GHST}.
 
 \section{The effective local theorem}\label{sec:local}
 
@@ -1668,15 +1684,15 @@ nonempty short zero-sum gives a sequence with no \(n\)-term
 zero-sum: an \(n\)-term selection must use an original occurrence.
 Hence \(s(C_n^3)\ge\eta(C_n^3)+n-1\). Together with the large-prime
 upper bound this proves both equalities for \(p\ge2^{131}\).
-For \(p=7\) the required upper bound, and hence both equalities,
-follow from Theorem~\ref{thm:seven}.
+Theorems~\ref{thm:seven} and~\ref{thm:eleven} give both equalities
+for \(p=7\) and \(p=11\), respectively.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:product}]
 The prime cases are Harborth's \(s(C_3^3)=19\),
 \(s(C_5^3)=37\) of Gao, Hou, Schmid, and Thangadurai
-\cite[Proposition~5.6]{GHST}, and Theorem~\ref{thm:main} for \(7\)
-and the primes at least \(2^{131}\).
+\cite[Proposition~5.6]{GHST}, and Theorem~\ref{thm:main} for
+\(7\), \(11\), and the primes at least \(2^{131}\).
 
 Let \(n=ab\). Project \(C_{ab}^3\) onto \(C_b^3\) with kernel
 isomorphic to \(C_a^3\). Starting with
@@ -2251,29 +2267,1426 @@ excludes coplanar \(L=4\). Thus \(s(C_7^3)\le55\). The lower
 witnesses and padding give \(s(C_7^3)=55\) and \(\eta(C_7^3)=49\),
 proving Theorem~\ref{thm:seven}.
 
-\paragraph{Formal verification.}
-The \(4{,}901\)-declaration Lean~4 development, independently
-kernel-checked with \texttt{nanoda\_bin}, certifies the lattice
-points, facets, inequivalence tests, and prismatic nines in the
-twelve bounded AKW models, using the published classification for
-exhaustiveness. It certifies the arbitrary-denominator planar
-capacitated calculation on \(D\cup\{(2,2)\}\), the algebraic
-estimates for absorption at gain at least \(3/2\), the local defect
-identities, the nine-site instance of Lemma~\ref{lem:defabs} from
-the single-exception representations, and the odd-modulus lower
-bound with its padding argument. The development uses Lean~4
-without Mathlib, \texttt{sorry}, \texttt{native\_decide}, or custom
-axioms. The deformation and gain-two stability argument, the chart
-and lifting lemmas, and the compression and Fourier identities at
-seven are proved in the text. The companion \texttt{verify.py}
-checks the finite lattice calculations, \threshcert{} checks the
-rational parameter inequalities at the large-prime threshold, and
-\sevencert{} checks the finite sumsets, planar capacities, pencil
-certificates, affine orbits, and length-\(55\) exclusions at seven.
+\section{Exact constants at eleven}\label{sec:eleven}
+
+\begin{theorem}\label{thm:eleven}
+One has \(s(C_{11}^3)=91\) and \(\eta(C_{11}^3)=81\).
+\end{theorem}
+
+Write \(G=\F_{11}^3\), \(V=\F_{11}^2\), and let \(\Sigma_j(S)\)
+denote the set of sums of \(j\) distinct occurrences, with
+\(\Sigma_0(S)=\{0\}\). Call \(S\) \emph{avoiding} if
+\(0\notin\Sigma_{11}(S)\). We shall use two different amounts of
+information about a sequence. In a projection onto a height coordinate
+we count occurrences only up to multiplicity four. This keeps the
+second moment small enough to force a direction in which the counts
+of eleven-term sums are strongly biased. Having found the direction,
+we can use \emph{all} copies of a site to vary the horizontal sum
+without changing the height. The distinction matters most when four
+sites each occur ten times.
+
+Local restrictions first leave at most four tenfold sites. A count over the 133 directions of projection
+then excludes the case without such a site and reduces the others
+to two short lists. Finally, we use the sizes and polynomial ranks
+of horizontal sumsets to exclude both lists.
+
+Here is the obstruction at length \(90\). Take ten copies of each of
+\[
+ (0,0,0),\ (2,0,0),\ (0,2,0),\
+ (1,0,\pm1),\ (0,1,\pm1),\ (1,1,\pm1).
+\]
+An integral centroid of eleven terms must project to a lattice
+point of the triangle with vertices \((0,0),(2,0),(0,2)\), hence
+to its boundary. All selected terms must lie over a common side.
+In coordinates along that side and in height, the four sites are
+\((0,0),(2,0),(1,1),(1,-1)\). In the basis \((1,1),(1,-1)\)
+over \(\F_{11}\) they have binary coordinates. Eleven bits of sum
+zero modulo eleven are constant, so the eleven terms would coincide.
+Deleting the ten origins leaves 80 terms with no nonempty zero-sum
+of length at most eleven, by padding. Conversely adjoining ten zeros
+to any sequence with this latter property gives an avoiding sequence.
+It therefore suffices to exclude length \(91\).
+
+\subsection{An extremal exchange}
+
+Call a site of weight ten an \emph{anchor} and a site of weight
+one through four \emph{light}. A selection of \(j\) terms outside
+\(x\) is centered at \(x\) if its sum is \(jx\).
+
+\begin{lemma}\label{lem:eleven-exchange}
+There is a longest avoiding sequence in which every occupied site
+is light or an anchor. At a site of weight \(w\) no outside selection
+of size \(1\le j\le w+1\) is centered there.
+\end{lemma}
+\begin{proof}
+All weights are at most ten. Among longest avoiding sequences
+maximize the number of anchors, then minimize lexicographically the
+increasing list of all multiplicities, including zeros. An outside
+centered selection of size \(11-w\le j\le11\) would pad to eleven.
+This deals with anchors. Suppose \(w<10\) and a centered selection
+of size \(j\le w+1\) exists. It uses at least two values, since
+\(j<11\), and \(w+j\le10\).
+
+If it meets an anchor, remove only its nonanchor occurrences and add
+\(j\) copies of \(x\). This increases the length. A new eleven-sum
+using \(d>w\) copies of \(x\) could be restored with the centered
+selection and \(d-j\) old copies of \(x\), since \(0\le d-j\le w\).
+Exceeding the supply at a retained anchor would require all eleven
+restored terms there, whereas the selection uses two values.
+A sum using at most \(w\) copies already existed.
+
+Otherwise take as many disjoint repetitions of the selection, with
+the same site demands \(j_y\), as possible, say \(u\). The intervals
+\([ij,ij+w]\), \(0\le i\le u\), cover every integer from zero through
+\(uj+w\). Each length in them can be supplied with sum equal to that
+length times \(x\), so \(uj+w\le10\). Exchange the repetitions for
+\(uj\) copies of \(x\). The same intervals restore any proposed
+eleven-sum. No anchor was lost. Some donor ends with fewer than
+\(j_y\le j-1\le w\) copies. The smallest final donor weight is
+strictly below every changed site's initial weight. This improves
+the sorted list, a contradiction.
+
+If \(5\le w<10\), the two excluded ranges of \(j\) cover all lengths
+through eleven. Raising \(w\) to ten is then safe and increases the
+length. This proves the lemma.
+\end{proof}
+
+We call the avoidance and centering conditions of the lemma the
+\emph{local conditions}. They persist on deleting sites or reducing
+weights, including reducing an anchor to a light site. In particular
+the support has no nonconstant three-term progression. The conditions
+are invariant under affine changes of coordinates. We suppose henceforth
+that the extremal length is at least \(91\).
+
+\subsection{Planar capacities and the number of anchors}
+
+We give the finite recursions in detail because the same local
+tests will be used both for placing sites and for estimating the
+sumsets of a slice. Encode \((x,y,z)\) by \(x+11y+121z\), with
+digits from 0 to 10, omitting the last coordinate in a plane.
+Write \(R_i=-\Sigma_i\) for the current sequence, \(0\le i\le10\).
+Initially \(R_0=\{0\}\) and the other rows are empty. Appending an
+occurrence \(x\) replaces \(R_i\) in decreasing order by
+\(R_i\cup(R_{i-1}-x)\). A block of \(j\) copies taken together uses
+\(R_{i-j}-jx\) instead. Blocks of sizes \(1,2,4,\ldots\), shortening
+the last to the remainder, realize every count in a pile.
+
+For a new light site \(x\) of weight \(w\), test for \(1\le j\le w\)
+\begin{equation}\label{eq:eleven-local}
+\begin{aligned}
+ jx&\notin R_{11-j},\\
+ jx&\notin (w_y+1)y+R_{w_y+1-j}
+       &&(y\text{ an old light site},\ j\le w_y+1),\\
+ -(j+1)x&\notin R_{j+1}.
+\end{aligned}
+\end{equation}
+Indeed the full \((w_y+1)\)-sumset must omit \((w_y+1)y\).
+One can pad a shorter outside selection to this length, and a
+selection of this length uses an outside occurrence. The last test
+checks the new center against the old sequence. For a new anchor use
+the first two tests through \(j=10\). The first already forbids every
+centered outside selection there by padding.
+
+\paragraph{The planar list.}
+Record the numbers of light sites of weights \(4,3,2,1\) by
+\((a,c,d,s_1)\). At fixed anchor count, one histogram is obtained
+from another by deletion and reduction of light piles precisely
+when its four successive prefix sums are no larger. This follows
+by matching the weights in decreasing order. The planar enumeration
+gives the following table. A minimal exclusion is a minimal element
+outside the set dominated by the listed maxima.
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+\text{Anchors in the plane}&0&1&2&3&4\\ \midrule
+\text{Maximal light histograms}&52&21&10&5&1\\
+\text{Minimal exclusions}&59&30&14&7&1\\
+\text{Maximum light mass}&20&14&10&5&0\\
+\text{Maximum light mass with weights capped at two}&16&12&9&5&0\\
+\bottomrule
+\end{array}
+\]
+Thus four anchors exhaust their plane, and five cannot be coplanar
+(lower the fifth to one). In a plane without anchors the numbers of sites
+reaching weights \(1,2,3,4\) are at most \(16,8,6,5\), respectively.
+
+A light plane or line is one without anchors. The following steps
+specify how to regenerate the table.
+\begin{enumerate}
+\item On a line send two occupied sites to \(0,1\). Enumerate
+subsets of the other nine residues, rejecting progressions, then
+assign allowed weights and apply \eqref{eq:eleven-local}. There
+are at most four sites. The maximum masses on a light line after
+capping at \(1,2,3,4\) are \(4,6,8,9\).
+\item A support of size 17 would give an avoiding set of 17
+distinct points. In one of the twelve directions at most
+\(\binom{17}{11}/12\) eleven-subsets have projected sum zero,
+since every nonzero sum is killed by exactly one direction.
+Enumerate words of eleven line sizes in \([0,4]\) summing to 17
+with this property. Normalize the two largest entries to positions
+0 and 1, keeping the lexicographically largest affine reindexing.
+Scalar counts are obtained by the subset recurrence with addition
+of counts in place of union.
+For each line size \(m\) tabulate the minimum of
+\(|\Sigma_j(A)|-1\) over the progression-free \(m\)-sets on a
+line. If six terms can be taken with the height sum of the whole
+set and the corresponding minima sum to at least ten, the
+one-dimensional addition bound proved in
+Section~\ref{sec:eleven-addition} fills all horizontal residues.
+Their complement gives the forbidden eleven terms. For every word
+left, try all progression-free sets on the occupied lines, rejecting
+progressions and eleven-sums after each insertion. A horizontal
+scaling and a translation depending affinely on height normalize
+the first line up to affine equivalence and the second up to
+translation. No word admits a filling.
+\item For a prescribed histogram take the entire line through two
+heaviest sites, up to affine equivalence. If the second weight is
+one, choose the line through a heaviest site with the most other
+sites, at least the average over its twelve lines. If terms remain,
+send a heaviest point off the line to index 11 by a map fixing the
+line pointwise. Append the remaining piles by decreasing weight,
+ordering new ties by increasing index and starting afresh at each
+new weight. Test \eqref{eq:eleven-local} at every insertion.
+One can generate the maxima by trying all histograms of support
+at most 16 and light mass at most 64, retaining a witness for
+all maximal feasible choices. To check
+exhaustiveness, close these histograms downwards, add one copy at
+a time in every possible way to a member of the resulting set,
+and take the minimal elements outside it. None passes the search,
+using the preceding support bound for size at least 17.
+\end{enumerate}
+For later use the same enumeration at light masses \(17,18,19\)
+gives \(1142,61,1\) affine types, respectively. To identify duplicates,
+normalize each ordered affine basis to \(0,1,11\) and take the least
+weighted list among bases of lexicographically largest weight triple.
+
+The following are all 52 maxima for a light plane. Each pair
+\((d,s_1)\) in a row completes its indicated \((a,c)\). Every
+profile used in the rank tables is dominated by one of these rows.
+\[
+\begin{array}{@{}cl@{\qquad}cl@{}}
+\toprule
+(a,c)&(d,s_1)&(a,c)&(d,s_1)\\ \midrule
+(0,0)&(0,16),\,(2,12),\,(3,10),\,(4,8),\,(5,6),\,(6,4),\,(7,2),\,(8,0)&(1,3)&(2,1)\\
+(0,1)&(0,12),\,(2,9),\,(3,7),\,(4,5)&(1,4)&(0,2),\,(1,0)\\
+(0,2)&(0,10),\,(1,8),\,(2,6),\,(4,3),\,(5,1)&(2,0)&(0,8),\,(3,3)\\
+(0,3)&(0,7),\,(2,4),\,(3,2)&(2,1)&(0,6),\,(3,1)\\
+(0,4)&(0,5),\,(1,3),\,(3,0)&(2,2)&(0,4),\,(1,2),\,(2,0)\\
+(0,5)&(1,1)&(2,3)&(0,1)\\
+(0,6)&(0,0)&(3,0)&(0,5),\,(2,2),\,(3,0)\\
+(1,0)&(0,11),\,(2,8),\,(3,6)&(3,1)&(1,1)\\
+(1,1)&(0,9),\,(1,7),\,(3,4),\,(4,2),\,(5,0)&(4,0)&(0,2)\\
+(1,2)&(1,5),\,(2,3)&(5,0)&(0,0)\\
+\bottomrule
+\end{array}
+\]
+
+\paragraph{Branch bounds.}
+At a partial placement, a prospective \(j\)-th copy at \(x\)
+requires that the pile through level \(j\) be legal. Give each
+eligible level a vertex. Vertices of distinct sites are incompatible
+if their required piles together violate a local test. Any completion
+uses at most one vertex in each class of pairwise incompatible
+vertices. Greedily form such classes by starting with an unused
+vertex and adding unused vertices incompatible with all those
+already in the class. Their number bounds the additional mass.
+For a support bound use just the first levels. In particular two
+new sites \(x,z\) are incompatible if
+\begin{equation}\label{eq:eleven-pair}
+ x+z\in R_9\ \cup\!
+ \bigcup_{y\ {\rm light}}\big((w_y+1)y+R_{w_y-1}\big).
+\end{equation}
+Omitting an incompatibility only weakens the bound.
+
+For a union of planes sum their residual capacities, counting any
+overlap more than once. If \(r\) occurrences are required and the
+union has remaining capacity \(b<r\), at least \(r-b\) are required
+outside it. Apply the same counting or coloring bound there. One
+may branch on the first required outside vertex in any fixed order,
+trying every possible final pile reaching that level and deleting
+the site thereafter. Skipping a level deletes all higher levels at
+the site. Equivalently one may install one occurrence at a time
+and retain the remaining copies. These rules cover every extension
+by induction on \(r\), with success at \(r=0\). In a parallel
+class one can also sum the lesser of the remaining capacity and
+the number of available levels in each plane.
+
+\paragraph{Five or more anchors.}
+Two anchors at \(0,1\) on a line exclude every other site \(j\)
+there, since one \(j\), \(11-j\) ones and \(j-1\) zeros sum to zero.
+Five anchors span space. Send an ordered frame to \(0,1,11,121\).
+For a fifth site \(x=(x_1,x_2,x_3)\) the affine relation is
+\[
+ u_x=(x_1+x_2+x_3-1,-x_1,-x_2,-x_3,1).
+\]
+Classify up to a nonzero scalar and permutations preserving
+weights. This is complete since two surjective matrices of
+homogeneous coordinates with the same kernel differ by a row
+isomorphism, necessarily preserving the affine coordinate.
+Append one anchor at a time and identify images under all ordered
+spanning frames. Testing extensions gives
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+\text{Designated anchors}&7&6&5\\ \midrule
+\text{Affine classes}&2608&360&15\\
+\text{Additional occurrences required}&21&31&41\\
+\text{Classes admitting the extension}&0&0&0\\
+\bottomrule
+\end{array}
+\]
+For seven allow further sites of weight up to ten and use just
+avoidance and the plane bound 40. If there were more anchors, one
+could keep seven, shortening to 91 while retaining whole anchors
+and light sites (nine anchors and one extra term suffice if there
+are at least ten). For six and then five the other sites are light,
+so use the planar table and the local tests. When splitting a
+search by the heaviest further site one tries each possible weight
+and one point of every orbit under the stabilizer of the fixed
+sites. If orbits are considered successively, choose the first
+orbit met, allowing other members of that orbit before removing it
+from later trials. The remaining pool is unrestricted by this
+ordering for sites of lower weight.
+
+We may now keep all \(L\le4\) anchors and shorten to 91. Up to
+three anchors form part of a frame. Four have indices
+\(0,1,11,v\), where \(v=12,13,14\) or \(121\). Indeed, testing the
+fourth point in the plane of the first three leaves 27 choices.
+Their affine relations up to scaling and permutation have class
+sizes \(3,12,12\), represented by \(v=11+t\), \(t=1,2,3\).
+The last case is a tetrahedron.
+
+\subsection{How many repeated sites can coexist?}
+
+Let \(r_j\) count the light sites of weight at least \(j\).
+To bound \(r_j\) we may
+reduce all marked sites to weight \(j\). This gives the bounds
+\begin{equation}\label{eq:eleven-layers}
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+ L &0&1&2&3&4\\ \midrule
+ r_4&10&8&7&6&5\\
+ r_3&12&10&9&7&6\\
+ r_2&\text{---}&27&21&17&11\\
+\bottomrule
+\end{array}
+\end{equation}
+For each entry retain one more than the indicated number of sites
+at the stated weight and test extension with uniform piles.
+For \(L\le3\) the planar capacities force this configuration to
+span. Start a frame with the anchors and use the five-site
+classification above. To avoid repeating a configuration, order
+the five-site classes by the number of legal next sites of the
+required weight, then by the least representative fifth index.
+Choose the earliest spanning five-subset containing the anchors.
+For a possible sixth point \(y\), put \(u=(u_x,0)\) and insert
+a zero before the last coordinate of \(u_y\) to obtain \(v'\).
+Deleting column \(j\) leaves a spanning five-set exactly when
+\((u_j,v'_j)\ne(0,0)\), with relation given by restricting
+\(u_jv'-v'_ju\). Reject an earlier class on deleting a nonanchor.
+This tests the minimality condition using only six points.
+Complete the uniform piles by the preceding recursion.
+
+For four coplanar anchors the first further site can be sent to
+121 by a map fixing their plane pointwise. For the tetrahedron the
+stabilizer permutes barycentric coordinates. For example the test
+with twelve further doubles has \(3+61\) choices of a first site
+up to these symmetries. All the overlarge configurations in
+\eqref{eq:eleven-layers} fail.
+
+At length 91 and \(L=4\) one can improve \(r_4\) to zero.
+First mark two further fourfolds. The numbers of normalized
+placements in the four cases, in order of \(v\), are
+\(645,539,521,7595\). Restore all unoccupied sites to the pool.
+The remaining 43 terms can use at most four further third levels
+and three further fourth levels. The plane and coloring bounds
+and the occurrence recursion give no extension. Now mark one
+fourfold. There are \(1,1,1,53\) choices up to the stabilizer.
+The remaining 47 terms have weights at most three with at most
+five triples. All 56 tests again fail.
+
+\paragraph{Support required by the unmarked terms.}
+Write \(F,T,U\) for the numbers of sites reaching weights \(4,3,2\),
+now \emph{including} anchors. Thus
+\[
+ (F,T,U)=(L+a,L+a+c,L+a+c+d),\qquad
+ s_1=91-10L-4a-3c-2d .
+\]
+The light support has size \(91-10L-r_2-r_3-r_4\). This lower
+bound on the space that must be left for further sites can be
+tested long before the remaining occurrences are installed.
+For example, with two anchors and \(F\ge6,\ T\ge8\), mark four
+fourfolds and two triples. There must still be room for at least
+\(71-21-9-7-6=28\) other light sites. Compute all legal single
+sites using \eqref{eq:eleven-local} and color them using
+\eqref{eq:eleven-pair}. This takes account of their compatibility
+with both the anchors and the marked piles.
+
+The table gives the searches in the order needed. The exponents
+in the marks column count sites of that weight. The support
+requirement includes the marked light sites. The last column counts placements tested at the indicated depth.
+None passes the support test. For the last two rows the four entries correspond
+to \(v=12,13,14,121\).
+\[
+\begin{array}{@{}cclrr@{}}
+\toprule
+ L&\text{Marks}&\text{Light support}&\text{Depth}&\text{Final trials}\\ \midrule
+ 2&4^4\,3^2&34&8&617{,}802\\
+ 3&4^3\,3^2&31&8&1{,}386{,}870\\
+ 3&4^2\,3^3&35&8&2{,}318{,}826\\
+ 3&3^5&36&9&397{,}105\\
+ 3&4^4&36&9&448\\
+ 3&4^3\,3&37&9&9939\\
+ 4&3^4&34&8&328880,\ 230219,\ 222864,\ 798335\\
+ 4&3^2\,2^4&37&10&35765,\ 17944,\ 18067,\ 162995\\
+\bottomrule
+\end{array}
+\]
+Depth counts all installed sites. Use the five-site ordering on
+the heaviest marks together with the anchors for \(L=2,3\).
+They span by the planar bounds. With three anchors any two marks
+of weight at least three already exceed the remaining capacity
+of five in the anchor plane. Thus the same minimum-class check
+applies to any replacement pair of heaviest marks. For \(L=4\)
+normalize the first triple as above. The numbers of first choices
+are \(1,1,1,55\). Order further marks of the same weight by index
+after the normalized choices. At a change of weight restore every
+unoccupied position. Starting at depth seven, test support using
+the full unused space. Where the depth exceeds \(L\) plus the
+number of marks, choose extra support sites at weight one in
+increasing order, coloring only the unused suffix for further
+such choices. This covers the least remaining support indices of
+any completion.
+
+Here is how the requirements in the table apply. The first two
+rows exclude \(F\ge6,\ T\ge8\) for \(L=2,3\). If \(L=3,\ T\ge8\),
+then \(F=5\) would leave at least \(61-17-7-2=35\) light sites.
+After its exclusion \(F\le4\) gives at least 36. The next test
+therefore excludes \(T\ge8\) altogether. At \(T=7\) test \(F=7\)
+and \(F=6\) successively, using \(r_3=4\). We have proved
+\begin{equation}\label{eq:eleven-spatial}
+\begin{aligned}
+ L=2&\ \Longrightarrow\ F\le5\ \text{or}\ T\le7,\\
+ L=3&\ \Longrightarrow\ T\le6\ \text{or}\ (T=7,\ F\le5).
+\end{aligned}
+\end{equation}
+For \(L=4\), the absence of further fourfolds gives support at
+least \(51-11-6=34\), so the penultimate test gives \(c\le3\).
+Now the support is at least \(51-11-3=37\). If \(c\ge2\) and
+\(c+d\ge6\), keep two triples and four doubles, reducing a third
+triple if necessary. The last row rules this out. Thus for \(L=4\) we have
+\begin{equation}\label{eq:eleven-four}
+ a=0,\qquad c\le3,\qquad c+d\le11,\qquad
+ (c\ge2\ \Longrightarrow\ c+d\le5).
+\end{equation}
+
+\subsection{Horizontal addition and a uniform plane bound}\label{sec:eleven-addition}
+
+We record the addition facts used in the finite estimates. For
+nonempty subsets of \(\F_{11}\), a sum has size at least
+\(\min(11,1+\sum_i(|A_i|-1))\). For two sets of sizes \(a,b\)
+reduce \(a+b-2\) to ten by deletion if it is larger. A monic polynomial
+of degree \(a+b-2\) vanishing on their sum, evaluated at \(X+Y\),
+would have nonzero coefficient \(\binom{a+b-2}{a-1}\) at
+\(X^{a-1}Y^{b-1}\). This coefficient must vanish by interpolation
+on the product grid (reduce by the two monic grid polynomials).
+Iterate the two-set bound.
+
+For clarity we give the plane case of the addition theorem of
+Kneser, which also explains why two different size inequalities
+enter the proof. The stabilizer of \(W\) is
+\(\{x:W+x=W\}\). If \(A,B\subseteq V\) are nonempty and \(A+B\)
+has trivial stabilizer, then
+\begin{equation}\label{eq:eleven-addition}
+                       |A+B|\ge |A|+|B|-1 .
+\end{equation}
+Indeed, induct on \(|B|\), starting with a singleton. If no
+translate of \(B\) meets \(A\) in a nonempty proper subset of the
+translate, \(A\) is invariant under \(B-B\), which settles this
+case. Otherwise translate \(B\) to have such an intersection, and
+put \(C=A\cup B,\ J=A\cap B\). Then \(C+J\subseteq A+B\).
+Induction suffices if \(C+J\) has trivial stabilizer. Otherwise
+its stabilizer is a line \(H\), since \(A+B\ne V\). Write
+\(e_C=|C+H|-|C|\), and similarly for \(J\). In the quotient the
+sum is proper, so
+\[
+           |C+J|\ge |A|+|B|+e_C+e_J-11.
+\]
+Choose a sum outside \(C+J\) from cosets \(P,Q\) of \(H\).
+Neither coset meets \(J\). Write \(A_P=A\cap P\), and similarly
+for the other fibers. If \(P=Q\) then
+\(|A_P|+|B_Q|=|C\cap P|\ge11-e_C\). If \(P\ne Q\) and both
+cross pairs are nonempty, the larger of
+\(|A_P|+|B_Q|\) and \(|A_Q|+|B_P|\) is at least \(11-e_C\)
+by averaging. If only one pair is nonempty, one of its fibers
+contains all of \(C\) in that coset, with the same lower bound.
+Addition on the line thus supplies at least \(10-e_C\) new sums,
+proving \eqref{eq:eleven-addition}.
+
+Consequently nonempty \(D_i\subseteq V\) with \(|D_i|\ge v_i\)
+satisfy
+\begin{equation}\label{eq:eleven-size}
+ \sum_i(v_i-1)\ge120,\qquad
+ \sum_i\left\lfloor (v_i-1)/11\right\rfloor\ge10
+ \quad\Longrightarrow\quad \sum_iD_i=V .
+\end{equation}
+If the stabilizer is trivial, so are those of all partial sums,
+and the first inequality suffices. If it is a line, project to the
+quotient, where \(D_i\) meets at least \(\lceil v_i/11\rceil\)
+cosets. The second inequality gives all cosets. In particular,
+without any hypotheses on the stabilizer, the size of a sum in
+\(V\) is at least \(\min(11,1+\sum_i(v_i-1))\).
+
+\begin{lemma}\label{lem:eleven-plane}
+A light sequence satisfying the local conditions with a plane of
+mass at least 19 has length at most 66.
+\end{lemma}
+\begin{proof}
+Put the plane at height zero. For 19 terms in it, the unique
+planar type has restricted sumsets of sizes \(116,120,120\) at
+lengths \(7,8,9\), respectively, by the subset recurrence.
+Thus a zero-sum choice of \(k=2,3,4\) nonzero heights permits at
+most \(1,1,5\) horizontal sums, respectively, since they avoid
+the negatives of the complementary base sums. Each demand is at
+most three. From a height of mass \(m\) any such feasible demand
+gives at least \(\lceil m/4\rceil\) sums. For \(m\ge5\) reserve
+one occurrence at each of that many sites, fix the other demanded
+terms from the rest, and vary the reserved choice. For \(m<5\)
+nonemptiness suffices.
+
+Replace each nonzero height mass by the least upper endpoint
+\(x\) in \(0,2,4,8,12,16,20\). Enumerate these entries at heights
+1 through 10. At each prefix consider every multiset of two,
+three or four assigned nonzero heights of sum zero. Require the
+participating entries to be positive and any repeated height to have
+entry at least four, so the demand is certainly available.
+Reject if \(\sum\lfloor(x-1)/4\rfloor\), over the distinct
+participating heights, exceeds \(0,0,4\), respectively, by the
+preceding addition bound. The maximum sum of the ten entries is
+46, attained in this relaxation by \(20,20,4,2,0,\ldots,0\).
+The base contributes at most 20.
+\end{proof}
+
+\subsection{A projection with too few eleven-sums}
+
+Reduce each anchor to four copies. The resulting light sequence
+has length \(n=91-6L\ge67\), so each plane contains at most 18
+terms by Lemma~\ref{lem:eleven-plane}. The sum of the squared
+multiplicities and the mass lost on further reducing all weights
+to at most two are, respectively,
+\[
+                 M_2=n+6F+4T+2U,\qquad E=F+T .
+\]
+For a projective normal \(P\) choose a nonzero linear form in its
+class. Its eleven level planes form a pencil. Write \(q_h\) for
+the mass at height \(h\) and \(q_P=(q_h)_{h\in\F_{11}}\). For any
+such word \(q\) let \(c_{11}(q,0)\) count indexed eleven-selections
+of height sum zero, and set
+\[
+ B=\binom n{11},\quad H(q)=11c_{11}(q,0)-B,\quad
+ D(q)=11\sum_h q_h^2-n^2 .
+\]
+Of the 133 normals, twelve kill a given nonzero vector and all
+kill zero. Count eleven-selections, then ordered pairs of
+occurrences with replacement, applying this fact to their sums
+and differences, respectively. With \(N_{11}\) the number of
+actual eleven-term zero-sums, we get
+\begin{equation}\label{eq:eleven-traces}
+ B+\sum_P H(q_P)=1331 N_{11},\qquad
+ \sum_P D(q_P)=1331M_2-n^2 .
+\end{equation}
+For a bound \(M\ge M_2\) put \(K(M)=1331M-n^2+1\).
+Under avoidance,
+\[
+             \sum_P\big(K(M)H(q_P)+BD(q_P)\big)\le-B .
+\]
+Thus at least one word has a negative summand. Such a word has
+\(H<0\), and we can test any smaller moment bound using the same
+calculation, since
+\begin{equation}\label{eq:eleven-cut}
+ K(M)H+BD<0\quad\Longleftrightarrow\quad
+ C(q):=\left\lfloor\frac{\lfloor BD/(-H)\rfloor+n^2-1}{1331}
+            \right\rfloor<M\qquad(H<0).
+\end{equation}
+In particular we may enumerate at a common upper bound and demand
+\(C(q)<M_2\) for a particular histogram. The coefficient in
+\eqref{eq:eleven-traces} is then fixed for all its pencils.
+
+\paragraph{A common Fourier cutoff.}
+Let \(\sigma_j=\sum_hq_h\exp(2\pi\mathrm{i}jh/11)\), \(1\le j\le10\).
+We show that a negative summand requires
+\(\max_j|\sigma_j|>Q\), with the following parameters. The two rows
+at \(n=73\) allow a first test on a smaller range of moments and
+a second covering the entire three-anchor case.
+\[
+\begin{array}{@{}rrrrrrr@{}}
+\toprule
+ n&M&K(M)&R&Q&10^4\alpha\text{ at most}&10^4\beta\text{ at most}\\
+\midrule
+91&267&347{,}097&40&51&1713&7606\\
+85&239&310{,}885&40&49&3402&9910\\
+79&199&258{,}629&40&45&6682&9697\\
+73&170&220{,}942&35&41&5145&9968\\
+73&173&224{,}935&30&40&1624&9002\\
+67&141&183{,}183&30&36&3662&8992\\
+\bottomrule
+\end{array}
+\]
+Here are the two rational comparisons defining the last columns.
+By character orthogonality \(D=\sum_j|\sigma_j|^2\), and \(H\) is
+the sum of the elementary symmetric functions \(e_{11}\) on the
+\(n\) occurrence values of the ten characters. If every radius is
+at most \(R\), expand \(11!e_{11}\) over permutations with sign
+and one power sum for each cycle. This follows by extracting
+degree eleven in the exponential of
+\(\sum_{i\ge1}(-1)^{i-1}\sigma_{ij}Z^i/i\), where \(\sigma_0=n\).
+An eleven-cycle contributes positively. In every other term take
+two cycles and sum the absolute product of their power sums over
+\(j\). This costs at most \(D\) by Cauchy--Schwarz since each
+cycle length permutes the frequencies. Bound each remaining
+factor by \(R\). Thus the following comparison suffices, with
+\(\ell=\sum_i m_i\) for cycle counts \(m_i\):
+\[
+ \alpha=\frac{K(M)}{B}
+   \sum_{\substack{\sum i m_i=11\\ \ell\ge2}}
+        \frac{R^{\ell-2}}{\prod_i i^{m_i}m_i!}\le1 .
+\]
+
+For the intermediate range put
+\[
+ g(x)=\left(\frac{10n^2+(n-11)x}{(n-1)n^2}\right)^{11/2}.
+\]
+For unit inputs of sum \(s\) we have \(|e_{11}|/B\le g(|s|^2)\).
+Indeed, take the monic polynomial with those roots and differentiate
+down to degree eleven, making it monic at each step. At degree
+\(d\) the new roots are the eigenvalues of the diagonal root
+matrix compressed to the orthogonal complement of the unit constant
+vector. The characteristic polynomial of this compression is the
+corresponding cofactor, equal to the average of the \(d\) principal
+cofactors in the diagonal basis. The root mean is unchanged.
+Subtract this mean from the diagonal matrix. Its constant-to-constant
+entry is now zero, and each of the two off-diagonal blocks has
+squared Frobenius norm \(1/d\) times that of the centered matrix.
+The sum of squared eigenvalue moduli is bounded by the squared
+Frobenius norm by unitary triangularization. Hence the centered
+mean square contracts by a factor at most \((d-2)/(d-1)\).
+The final mean square about zero is at most
+\[
+   |s|^2/n^2+\frac{10}{n-1}(1-|s|^2/n^2).
+\]
+The product of the final roots is \(e_{11}/B\) by the constant
+term. The arithmetic-geometric mean inequality proves the estimate.
+
+If \(R<\max_j|\sigma_j|\le Q\), then \(D>2R^2\) by conjugacy. Use the
+upper chord of the convex function \(g\) on \([0,Q^2]\), replacing
+its endpoint values by the rational upper bounds
+\[
+ A_r=\frac{1+\lfloor\sqrt{10^{40}g(r^2)^2}\rfloor}{10^{20}}
+ \quad (r=0,Q).
+\]
+Summing over the characters gives
+\[
+ \frac{K(M)|H|}{B}\le D\beta,\qquad
+ \beta=K(M)\left(\frac{10A_0}{2R^2}+
+                     \frac{A_Q-A_0}{Q^2}\right)\le1 .
+\]
+The table follows by summing the partitions of eleven and taking
+integer square roots. This proves the cutoff.
+
+At \(n=91\) the reductions program also obtains the cutoff directly
+from the cycle expansion. After removing two factors as above,
+group the remaining lengths up to sign modulo eleven, with
+exponents \(v_i\). Bound their product by
+\(\sqrt{\max\prod_i t_i^{v_i}}\) for \(0\le t_i\le51^2\) and
+\(\sum_i t_i\le D_{\max}/2\). Here \(t_i\) are squared radii,
+and \(D_{\max}\) comes from filling one entry to 18 and the rest
+successively to 17, using the plane restriction proved below.
+Allocate the budget in proportion to \(v_i\), fixing any saturated
+coordinate at the cap and repeating, by weighted AM--GM.
+Use the next multiple of \(1/128\) as an upper bound and minimize
+over the two removed factors for each cycle type. This yields
+the same required nonnegativity for radii at most 51.
+
+\paragraph{Enumeration in one angular sector.}
+An affine reindexing of heights preserves \(H,D\). Make a large
+coefficient frequency one and translate and reflect heights so that
+its argument lies in \([0,\pi/11]\). In this sector the projection
+order of the roots on every ray is
+\[
+                         0,1,-1,2,-2,3,-3,4,-4,5,-5 .
+\]
+Enumerate integer entries in this order with the given mass and
+upper bounds. Fill a remaining suffix greedily to maximize projection
+on every ray in the sector. The norm of this completion bounds the
+norm of any normalized completion by considering that completion's own
+ray. When just one entry may reach 18, spend the extra unit at the
+first available position if still unused.
+
+For exact comparisons use scale \(10^6\). The cosines for indices
+0 through 5, multiplied by this scale, are within one unit of
+\[
+             1000000,\ 841254,\ 415415,\ -142315,\ -654861,\ -959493 .
+\]
+For the last five, sign changes at twice the corresponding interval
+endpoints after rescaling isolate the decreasing roots of
+\(X^5+X^4-4X^3-3X^2+3X+1\), by the eleventh cyclotomic identity.
+Squaring gives sine enclosures with error at most six units.
+Allow \(8n\) units in the norm test. A true unscaled resultant
+\((X,Y)\) must also satisfy
+\[
+             Y\ge0,\qquad 3X-10Y\ge0,\qquad 20X+3Y>20Q .
+\]
+Indeed \(\tan(\pi/11)<3/10\) by the cosine bounds, and
+\(\tan(\theta/2)\le3/20\) on the sector. Maximize each linear
+form separately on the suffix by filling in decreasing order of
+its coefficients, allowing errors \(6n,63n,38n\), respectively.
+These tests keep a representative of every required word.
+
+At a leaf use the coefficients of
+\(\prod_h(1+ZY^h)^{q_h}\) modulo \(Y^{11}-1\) through degree
+eleven in \(Z\). Multiply the blocks of five and six heights by
+matching complementary degrees and opposite residues to get
+\(c_{11}(q,0)\). One implementation packs eleven residue digits
+per degree and rotates the second block's residues by minus one.
+Digit \(11\cdot11+10\) then gives exactly the desired coefficient.
+A digit through that position receives terms from at most two
+adjacent degrees, so a width of two bits more than the bit length
+of \(B\) prevents carries.
+
+\subsection{Eliminating the case without anchors}
+
+Here \(n=91\) and \(M_2\le267\), by maximizing
+\(16a+9c+4d+s_1\) under \eqref{eq:eleven-layers} and the length
+constraint. We first show that at most one plane in a pencil
+has mass 18. The following pair test will also be used when the
+other masses in the pencil are prescribed.
+
+\paragraph{Two prescribed planes.}
+Place two slices at heights 0 and 1. Normalize their planar shapes
+independently up to translation, possible by a shear and a
+translation of space. Fix the first linear coordinates, leaving
+\(13200=(121-1)(121-11)\) relative linear maps \(A\) for the
+second slice. Write \(P_i,Q_i\) for the two negative horizontal
+\(i\)-sumsets before applying \(A\). A site of weight at least
+\(w\) at height \(h\ne0,1\) with horizontal coordinate \(x\)
+must satisfy, for every \(1\le m\le w\),
+\begin{equation}\label{eq:eleven-slice}
+ -kx\notin P_{k-j}+A Q_j,\quad
+ k\in\{m+1,11-m\},\quad j=kh\bmod 11,\quad 0\le j\le k .
+\end{equation}
+Indeed \(j\) terms at height one are necessary for a centered
+\(k\)-selection. The two lengths are excluded by local centering
+and padding, respectively. Use the least nonnegative residue for
+\(j\) and omit the test if it exceeds \(k\).
+
+For masses 18 and 18, try the pairs of the 61 types with the
+remaining quotas for \(r_3,r_4\) nonnegative. At each other height
+intersect the allowed sets in \eqref{eq:eleven-slice} for each
+level, truncating their sizes at \(16,8,6,5\) in order. Bound the
+mass by their sum capped at 20. Independently cap the sum of the
+first two levels at 16 and cap the totals of the third and fourth
+levels over all remaining planes by the two remaining quotas.
+No pair and map permits even 51 further terms. This falls short
+of the required \(91-36=55\).
+
+Two useful shortcuts follow directly from containment of translates.
+If \(X+W\subseteq C\), then
+\[
+ X-X\subseteq\{d:|C\cap(C+d)|\ge |W|\}.
+\]
+After translating a point of \(X\) to zero, this bounds its size,
+using also the four-site cap in each line partition when \(X\)
+is an affine image of a level of sites. In
+\eqref{eq:eleven-slice} one takes \(C=V\setminus P_{k-j}\)
+and translates of \(-A Q_j\). Moreover, if \(s\) distinct
+translates fit and \(|Q_j\cap(Q_j+d)|=b>0\), then
+\[
+ |C\cap(C+Ad)|\ge\max\{s,b,\min(11,s+b-1)\}.
+\]
+Indeed this intersection, up to a translation or reversal of the
+difference, contains the sum of the \(s\) translating vectors
+and the \(b\) common points. These bounds can discard a pair
+before trying all maps or a map before computing all its levels.
+
+\paragraph{Testing a single large slice.}
+The sector enumeration at \(M=267\), with entries at most 17
+except for one possible 18, gives 257 negative words up to affine
+reindexing. For each slice of mass 17 or 18 put its height at zero
+and try each shape \(A_0\) of that mass. For \(2\le k\le10\)
+enumerate demands
+\[
+ 0\le j_h\le q_h\ (h\ne0),\quad \sum j_h=k,\quad
+ \sum hj_h=0\ \text{in }\F_{11}.
+\]
+The sum of the horizontal \(j_h\)-sumsets must fit in
+\(C=V\setminus(-\Sigma_{11-k}(A_0))\). We give the precise
+bounds for this test.
+
+For mass \(m\) and demand \(j\) put \(r=\min(j,m-j)\) by
+complementation. Let \(u,v\) bound from below the size of the
+horizontal sumset and of its image under any nonzero scalar
+projection. Both are one for \(r=0\). For \(m\ge17\) use the
+minimum size from the shape list for \(u\). For \(m\le16\) take
+\(d_0=\lceil m/4\rceil\) distinct sites. If \(r\le d_0\) use
+\(1+r(d_0-r)\), and otherwise one. The only nontrivial case is
+two choices from four distinct sites. Of the three pairings at
+most one can have equal pair sums, so there are at least five sums.
+For \(v\) write \(m=9a'+b'\), \(0\le b'<9\), and use
+\[
+             \min(11,1-r+a'\min(9,r)+\min(b',r)).
+\]
+Indeed each projected pile has size \(l\le9\). Distribute
+\(\min(l,r)\) copies cyclically among \(r\) bins, continuing
+where the preceding pile ended. Every bin is nonempty and no bin
+repeats a value. Choosing one from each and adding on the line
+gives the bound, since concentrating the piles minimizes the sum
+of their truncations. Increase \(u\) to \(v\) if necessary.
+
+For trivial stabilizer the set \(C\) must have at least
+\(1+\sum_h(u_h-1)\) points by \eqref{eq:eleven-addition}. For
+a line stabilizer it must contain at least
+\(\min(11,1+\sum_h(v_h-1))\) whole parallel lines in some
+direction. The full plane cannot fit. Discard a shape if both
+alternatives fail for any demand. For the surviving shapes,
+maximize \(M_2\) by processing one slice at a time. Store the
+largest accumulated moment at each pair of used counts
+\((r_4,r_3)\le(10,12)\), adding the local squared weights for
+each surviving histogram. At smaller masses allow the entire
+planar list. Discard the word if the resulting maximum is at
+most \(C(q)\) of \eqref{eq:eleven-cut}.
+
+\paragraph{Completion of the test.}
+Where two large slices remain, choose the pair with fewest allowed
+shape pairs, reserving the minimum necessary counts at the other
+large slices. Apply \eqref{eq:eleven-slice} for the prescribed
+masses at all remaining heights. In each plane the level sizes
+must dominate a permitted histogram. If this holds, use the
+occurrence recursion within the four allowed sets to test that
+the required mass fits. The only words still requiring a test,
+in least affine order, are
+\[
+ (0,0,0,0,0,12,16,16,18,16,13),\quad
+ (0,0,0,0,0,12,16,18,16,16,13).
+\]
+Put the 18-slice at zero and opposite slices of mass 16 at
+\(1,-1\). By a shear put a heaviest site of the latter at
+horizontal zero. Their supports satisfy
+\(X+Y\subseteq C=V\setminus(-\Sigma_9(A_0))\), with \(0\in Y\).
+For each allowed histogram at 1 insert piles in \(C\) in decreasing
+weight, ordering ties by index. After each insertion at \(x\)
+intersect the possible \(Y\) with \(C-x\), bounding its mass in
+each parallel partition by the sum of line populations times
+four capped at nine per line. Retest the base centers and
+\eqref{eq:eleven-slice} using the partial slice at 1. If zero is
+ineligible for a level at \(-1\), that level is empty there by
+the heaviest-site choice. At each remaining height require room
+for a permitted histogram. Neither word admits a completion.
+This contradicts \eqref{eq:eleven-traces} for \(L=0\).
+
+In particular a longest avoiding sequence has a tenfold site,
+either by this argument or by the length-90 construction if the
+maximum is 90. Translating that site to zero and deleting it gives
+\(s(G)\le\eta(G)+10\). The reverse inequality follows by padding.
+
+\subsection{Polynomial ranks of restricted sumsets}
+
+For the cases with anchors we need lower bounds that combine
+several independent choices even when the size bound
+\eqref{eq:eleven-size} is inconclusive. For \(D\subseteq V\)
+write \(r_j(D)\) for the rank over \(\F_{11}\) of evaluation on
+\(D\) of polynomials of degree at most \(j\), and put
+\[
+ h_j(D)=r_j(D)-r_{j-1}(D),\qquad r_{-1}(D)=0 .
+\]
+We use an estimate \(h_j(D)\ge c+1\) through the integer \(c\),
+calling it a credit at degree \(j\). An unavailable estimate is
+recorded as \(-1\).
+
+\begin{lemma}\label{lem:eleven-rank}
+Let \(D_i\) be horizontal sumsets from independent choices, with
+credits \(c_i\ge0\) at degrees \(j_i\le10\). If \(\sum j_i=20\)
+and \(\sum c_i\ge10\), then \(\sum D_i=V\). If
+\(j=\sum j_i\le10\), then \(h_j(\sum D_i)\ge1+\sum c_i\).
+\end{lemma}
+\begin{proof}
+Work over the algebraic closure of \(\F_{11}\). In the group
+algebra write \([a,b]=(1+X)^a(1+Y)^b\), with
+\(X^{11}=Y^{11}=0\). For vectors supported on \(D_i\) whose
+parts below degree \(j_i\) vanish, the space of parts of degree
+\(j_i\) has dimension \(h_{j_i}(D_i)\). Indeed the coefficient
+rows are products of binomial polynomials, a triangular change of
+basis through degree ten. This description also proves monotonicity
+of \(h_j\) under inclusion. Translation preserves \(h_j\).
+
+Choose a subspace of dimension \(c_i+1\) of these binary forms.
+In common linear coordinates it has elements with first monomials
+\(X^{j_i-b}Y^b\) for all \(0\le b\le c_i\), in increasing order
+of \(Y\)-exponent. To see this, set \(X=1\) and take a basis of
+distinct degrees. The top coefficient of its Wronskian is the
+product of leading coefficients times a Vandermonde determinant
+on those degrees, nonzero since they are below eleven. Choose
+a point avoiding the finitely many Wronskian zeros. The Taylor
+coefficients through order \(c_i\) have full rank there. The
+corresponding shear works in all the spaces and preserves the
+truncation ideal in characteristic eleven.
+
+For total degree at most ten, products for distinct sums of the
+chosen \(b\)'s have distinct first monomials. At total degree
+twenty take the \(b\)'s to sum to ten. Only the first monomial
+\(X^{10}Y^{10}\) survives, with nonzero coefficient. The top
+homogeneous line in the original coordinates is generated by
+\[
+          X^{10}Y^{10}=\sum_{a,b\in\F_{11}}[a,b]
+\]
+by the geometric sum identity. Multiplication is convolution, so
+the product is supported in \(\sum D_i\). This proves both claims.
+\end{proof}
+
+For computing the ranks take independent evaluation columns
+greedily in graded lexicographic order. The retained monomials
+form a down-set in the \(11\)-by-\(11\) square. A dependence on
+earlier monomials persists upon multiplication, reducing powers
+by \(X^{11}=X,\ Y^{11}=Y\) for evaluation. Interpolation gives
+\(|D|\) retained monomials, with \(h_j(D)\) on diagonal \(j\).
+The immediate divisors of \(r\) monomials on diagonal \(j\le10\)
+occupy at least \(\min(r,j)\) places by considering consecutive
+runs. Thus a credit \(c\) descends to \(\min(c,i)\) at degree
+\(i\le j\), and
+\begin{equation}\label{eq:eleven-diagonal}
+\begin{aligned}
+ h_j(D)\ge r&\ \Longrightarrow\
+       |D|\ge (j+1)r-r(r-1)/2,\\
+ h_j(D)\le c&\ \Longrightarrow\
+       |D|\le j(j+1)/2+(11-j)c+c(c-1)/2
+                   \qquad (0\le c\le j\le10).
+\end{aligned}
+\end{equation}
+The first bound sums the forced lower diagonals. For the second,
+enumerate every proper subset of diagonal \(j\) and count the
+monomials in the square all of whose degree-\(j\) divisors belong
+to that subset. The displayed bound is the maximum at size \(c\).
+Where size does not suffice, eliminate the evaluation matrix
+modulo eleven in increasing degree and count the new pivots.
+
+\subsection{Rank estimates using the clipped multiplicities}
+
+In a slice let \(h,b,t,f\) count sites of weight at least
+\(1,2,3,4\), respectively, after clipping. Write
+\(m=h+b+t+f\), \(e=t+f\). For each \(1\le k\le5\) we seek three
+credits
+\[
+\begin{array}{@{}crr@{}}
+\toprule
+ &\text{Occurrences chosen}&\text{Degree}\\ \midrule
+ \gamma_0(k)&k&2k\\
+ \gamma_1(k)&k&2k-1\\
+ \gamma_2(k)&k+1&2k\\
+\bottomrule
+\end{array}
+\]
+To explain these degrees, order the
+slices by decreasing mass, breaking ties in sector order, and
+write \(z_i\) for their heights. Two ways of supplying degree
+twenty while forcing height sum zero will suffice.
+\begin{enumerate}
+\item Choose \(0\le k_i\le5\) totaling ten. The height
+\(z=-\sum k_i z_i\) must be occupied for this test. Use \(\gamma_0\)
+at the selected heights, replacing it by \(\gamma_2\) at \(z\) if
+already selected. Otherwise fix one occurrence at \(z\).
+\item Choose \(0\le k_i\le5\) totaling eleven with
+\(\sum k_i z_i=0\) in the field. Use \(\gamma_1\) at two distinct
+selected heights and \(\gamma_0\) at the others.
+\end{enumerate}
+If every requested credit is available and their sum is at least
+ten, Lemma~\ref{lem:eleven-rank} forces the desired zero-sum.
+A fixed occurrence translates the horizontal target.
+
+\paragraph{Disjoint choices in a plane.}
+Here are the elementary building blocks used to obtain enough
+rank from a slice. A packet consists of occurrences at distinct
+sites. A three-site packet must be noncollinear, and a five-site
+packet must have no four collinear. For the other sizes there is
+no further condition.
+\[
+\begin{array}{@{}lrrrrrr@{}}
+\toprule
+ \text{Packet size}&2&3&4&5&7&7\\
+ \text{Occurrences chosen}&1&1&1&1&1&2\\
+ \text{Degree}&1&1&2&2&3&4\\
+ \text{Credit}&0&1&0&1&0&2\\
+\bottomrule
+\end{array}
+\]
+For four and seven points the dimensions three and six through
+degrees one and two force a nonzero next increment by the down-set
+property. For five points the quadratics separate each point
+from the other four by a product of lines pairing the latter.
+A pairing missing the chosen point exists since at most two of
+the others lie on any line through it.
+
+The last column uses the following finite calculation for
+progression-free sets. Seven sites give \(h_4(\Sigma_2)\ge3\).
+Eight sites outside any union of two parallel lines give
+\(h_4(\Sigma_2),h_6(\Sigma_3)\ge4\). Normalize an ordered frame
+to \(0,1,11\), minimizing the fourth index over all choices of
+frame and fourth point. For each additional point the minimum
+obtained by renormalizing it with that frame cannot be smaller.
+Insert the remaining sites in increasing order, excluding all
+three possible progression completions for each pair. This gives
+\(14{,}974\), \(297{,}624\) and \(3{,}913{,}082\) trials
+of size six, seven and eight, respectively.
+Compute ranks on the restricted sumsets. No seven-set fails,
+and each of the 40 deficient eight-sets projects to at most two
+values in one of the twelve directions.
+
+To pack disjoint packets of sizes \(s_i\), give packet \(i\) a
+vector representation on the occurrences with parallel copies
+at equal sites. Use the affine and quadratic evaluation columns
+for sizes three and five, respectively, and Vandermonde columns
+for the uniform requirements, over an infinite extension. Truncate
+to size \(s_i\) by a generic projection preserving all independent
+sets of at most that size, possible by avoiding finitely many
+zero minors. Write \(\rho_i(A)\) for the rank on a subset \(A\)
+of the occurrences. Packing is possible exactly when
+\begin{equation}\label{eq:eleven-packet}
+                 m-|A|\ge\sum_i(s_i-\rho_i(A))\quad
+                 \text{for every }A .
+\end{equation}
+For a proof, maximize the total size of disjoint independent sets
+\(I_i\). Start paths at unused occurrences. From \(y\notin I_i\)
+in the span of \(I_i\) draw arrows to members of \(I_i\) with
+nonzero coefficient in its expansion. A shortest path to a vertex
+outside some span would augment the union. Replace each head by
+its preceding tail in the set of the head and insert the last
+vertex into a set whose span omits it. In each set the replacement
+matrix on the removed elements is triangular with nonzero diagonal,
+since a nonzero coefficient on a later head would shorten the path.
+Thus all former spans are preserved by the replacements. For the
+set \(A\) of reachable occurrences, \(I_i\cap A\) therefore spans
+\(A\) in representation \(i\), and all elements outside \(A\)
+are used. The total is \(m-|A|+\sum_i\rho_i(A)\), proving
+sufficiency. Necessity follows by counting inside and outside
+\(A\).
+
+It suffices to take whole piles in \eqref{eq:eleven-packet}.
+On \(u\) sites use rank \(\min(u,s_i)\), except for
+\((u,l)=(3,3),(4,4),(5,4)\) with \(l\) collinear. In these cases
+also cap the affine and quadratic ranks at \(2+u-l,3+u-l\),
+respectively. These are valid lower bounds by restriction to
+the line and, where present, the one point off it. Six distinct
+sites contain five with no four collinear, as two four-site lines
+require at least seven sites. Hence \(u=0,\ldots,6\) suffice for
+the displayed packets. Bound the mass on \(u\) sites by the
+heaviest \(u\) weights. In the exceptional cases also bound it
+by \(\min(9,6+t+f,8+f)\) plus the heaviest \(u-l\) weights, using
+the line capacities. Try multisets of at most five packets of
+total size at most \(m\). Add degrees and credits by
+Lemma~\ref{lem:eleven-rank} and descend to the desired degree.
+The total degree here is at most ten since each packet uses at
+least twice its degree in occurrences.
+
+\paragraph{Estimates from the first two levels.}
+The following extra bounds on \(\gamma_0\) depend only on the mass
+\(m-e\) after capping weights at two. Each row applies from the
+indicated mass onwards. A dash supplies no new estimate.
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+ m-e&k=2&k=3&k=4&k=5\\ \midrule
+10&2&-&-&-\\
+11&-&3&-&-\\
+13&3&4&4&-\\
+14&-&-&5&-\\
+15&-&-&-&5\\
+16&-&-&6&6\\
+\bottomrule
+\end{array}
+\]
+We detail how to check the entries. Discard terms down to the
+indicated mass. When splitting into two packets of distinct sites
+put every double in both packets.
+\begin{enumerate}
+\item At ten pack two five-site packets. At eleven pack six
+distinct sites and a five-site packet. In both cases
+\eqref{eq:eleven-packet} follows from at most two copies per site
+and at most six per line. For eleven, if the six give
+\(h_4(\Sigma_2)\ge3\), combine them with the five. For each of
+the 214 deficient normalized six-sets append five distinct sites,
+allowing overlap with the six, with no index restriction from the
+first packet. Prune as soon as \(h_6(\Sigma_3)\ge4\). Testing
+the local conditions at completion leaves no failure.
+\item At thirteen there are at least seven sites. For seven,
+six doubled, the minima of \(h_{2k}(\Sigma_k)\), \(1\le k\le5\),
+are \(2,5,7,8,8\) by the weighted enumeration below. Otherwise
+pack eight distinct sites and a five-site packet. For \(u\le5\)
+use the same bounds in \eqref{eq:eleven-packet}, and for \(u\ge6\)
+the five has full rank and the support supplies the deficit of
+the eight. If the eight lie on two parallel lines, four on each,
+the five has a site outside them since their joint capacity is
+twelve. Exchange it for a site of the eight absent from the five.
+There are at least three choices, of which at most one creates a
+four-site line in the five. Indeed the four remaining points
+have at most one three-site line and that line supports at most
+four sites. The seven unchanged points determine the old pair
+of lines, so the new eight cannot be covered by two parallel lines.
+Use the eight-site bounds alone and in combination with the five.
+\item At fourteen split into two sevens. If one packet in any
+split has \(h_4(\Sigma_2)\ge4\), the two credits total at least
+five. Otherwise the first seven is among 416 deficient normalized
+sets. Try each subset common to the two packets. An outside site
+of the second must preserve deficiency on replacing \emph{any}
+noncommon site of the first, since this still gives a split.
+Intersect these allowed sets and enumerate the remaining subset.
+There are 5453 intersection trials admitting enough sites and
+17,249 completions before the final rank and legality tests.
+None violates the claimed bound while legal.
+\item At fifteen split into eight and seven. If necessary exchange
+a site of the seven outside the two lines with a noncommon site
+of the eight. Use degrees six and four. At sixteen split into
+two eights. If one is on two parallel lines, fix a site of the
+other outside them. Some exchange with a noncommon site of the
+first makes both eights good. Otherwise the seven unchanged
+points of the second determine a unique parallel pair containing
+every possible replacement, as well as the common sites. It
+would then contain the first eight and the unchanged seven,
+exceeding capacity twelve. Use degrees four and four, or six
+and four.
+\end{enumerate}
+
+\paragraph{Weighted enumeration and padding.}
+Also measure \(h_{2k}(\Sigma_k)\) directly for \(1\le k\le5\)
+at \(m=17,18,19\), at \(m=16,\ e\ge1\), and at
+\(m=15,\ e\ge3\). Take every histogram in the planar list and
+its downward closure at the prescribed mass. Put two heaviest
+sites at 0 and 1. Insert in decreasing weight, sorting ties by
+index among the new sites. Until the first point off their line,
+use indices at most 11. The pointwise stabilizer of the line can
+send a heaviest remaining off-line site to 11, and all line
+indices precede 11. Thus the ordering covers all configurations.
+Apply \eqref{eq:eleven-local}, stopping when too few eligible
+sites remain for a tie. The numbers of completions at masses
+15 through 19 are \(1{,}029{,}264\), \(190{,}702\), \(8474\), \(529\)
+and \(12\), including affine repetitions. Use componentwise minima at fixed \((m,e)\).
+
+At each profile take the strongest estimates available, including
+descent from \(\gamma_0\) to \(\gamma_1\). For \(\gamma_2(k)\) one may descend
+from \(\gamma_1(k+1)\) when \(k<5\), or remove any one occurrence
+\emph{first}, use \(\gamma_0(k)\) on the smaller profile and put
+the removed term into every selection. This translates the sumset
+and avoids using an occurrence twice. For this step include profiles
+of mass six.
+
+\subsection{From the rank tests to two short lists}
+
+For each mass \(7\le m\le18\) group the credit rows by \(e\),
+taking componentwise minima within each group and then cumulative
+minima in increasing \(e\). Merge consecutive equal rows. For
+each resulting interval record the separate minima of \(e,t,f,b\)
+over its profiles. There are 62 rows. Every actual slice has a
+row giving lower bounds on both its credits and its contributions
+to \(E,T,F,U\). Independent minima can only enlarge the set of
+possibilities.
+
+For each negative word assign these rows, in decreasing order of
+mass, at all heights of mass at least seven. Charge zero for the
+others, which may still supply a fixed term. At each prefix add
+the four lower bounds and reject if any exceeds the specified
+budget. Reject also if either rank test succeeds using the prefix.
+The following table gives the budgets and the resulting counts.
+The last column counts decreases in the moment table described
+below.
+\[
+\begin{array}{@{}rrcrrr@{}}
+\toprule
+ n&M&(F,T,U,E)\text{ bounds}&\text{Sector leaves}&
+ \text{Negative visits}&\text{Decreases}\\ \midrule
+85&239&(9,11,28,20)&9{,}408{,}126&38{,}396&0\\
+79&199&(7,11,23,16)&32{,}159{,}400&216{,}439&0\\
+73&170&(7,10,20,15)&70{,}641{,}868&723{,}238&26\\
+\bottomrule
+\end{array}
+\]
+For each budget tuple initialize its entry to \(M\). A complete
+assignment still possible at \(q\) lowers every entry dominating
+its four accumulated minima to the lesser of its current value
+and \(C(q)\). Process words by increasing \(C(q)\). A prefix may
+be skipped if its own entry is already at most \(C(q)\), since
+all larger tuples then have entries at most that small. A
+histogram within budget is excluded when its moment is at most
+its final entry. Indeed a necessary word with \(C(q)<M_2\)
+would have lowered the entry strictly below \(M_2\).
+In forming the rank tests one can discard a choice whose credits
+would be insufficient even with the largest entries for each mass.
+Every rejection uses the credits of the assigned rows themselves.
+
+For \(L=1\) the bounds \eqref{eq:eleven-layers} give the first
+tuple and \(M_2\le85+6\cdot9+4\cdot11+2\cdot28=239\).
+For \(L=2\), \eqref{eq:eleven-spatial} gives \(F\le5\) or
+\(F\le T\le7\). Hence \(E\le16\) and
+\[
+ M_2\le79+\max(6\cdot5+4\cdot11,6\cdot7+4\cdot7)+2\cdot23=199.
+\]
+Thus the first two rows exclude all \(1353\) one-anchor and
+\(840\) two-anchor histograms allowed by the length and layer
+bounds. The first row in particular covers all 999 cases left by
+the separate one-anchor filter in the reductions program.
+The count \(999+840+469=2308\) refers to these cases and the
+initial lists for two and three anchors. The argument here
+does not depend on this preliminary filter.
+
+For \(L=3\) enumerate \(0\le a\le6,\ a+c\le7,\ a+c+d\le17\)
+with \(c,d,s_1\ge0\). Apply \eqref{eq:eleven-spatial} and the
+third row where the moment is at most 170. Of 469 histograms
+410 are excluded. The remaining 59 are precisely
+\begin{equation}\label{eq:eleven-list}
+\begin{array}{@{}c|rrrrrr@{}}
+ (a,c)&(1,2)&(1,3)&(2,0)&(2,1)&(2,2)&(3,0)\\ \midrule
+ d&14&1\text{--}13&14\text{--}15&1\text{--}14&
+      0\text{--}13&0\text{--}14 .
+\end{array}
+\end{equation}
+For \(L=4\), \(a=0,\ c\le6,\ c+d\le11\) gives 63 profiles per
+core. The restriction \(c\le3\) leaves 42, and the last support
+test in \eqref{eq:eleven-four} leaves \(12+11+4+3=30\) per core.
+Thus there are \(4\cdot42=168\) cases before the last support
+test and \(4\cdot30=120\) after it. We now rule out both lists.
+
+\subsection{Recovering all copies in the horizontal planes}
+
+The restriction to polynomial ranks can lose useful information.
+For example, take \((a,c,d,s_1)=(3,0,0,49)\) with three anchors.
+A possible numerical assignment has clipped masses
+\[
+           (15,16,11,9,0,0,0,0,2,6,14)
+\]
+in height order, with four clipped fourfolds at height 1 and
+one each at 2 and 10. The other sites are single. Here \(M_2=145\)
+and \(C(q)=119\). Yet heights 0 and 10 each contain at least
+eleven distinct sites. The calculation below gives at least
+65 horizontal four-sums from each. Since \(65+65>121\), their
+sum is \(V\). Fix three more terms at heights \(1,1,2\).
+The height sum is \(4\cdot10+1+1+2=44\), and the two four-sums
+can cancel any horizontal contribution of the three fixed terms.
+This is the advantage of allowing the horizontal choices to fill
+the plane before all eleven terms are selected.
+
+Hereafter use the clipped masses to find a pencil, but use the
+original sequence for its horizontal sumsets. If a slice contains
+\(A\) anchors, its key is \((A,f,t,b,h)\) and its full mass is
+\(m+6A\). A key that dominates another in each coordinate
+permits a subsequence with the smaller key by matching sorted weights, including matches
+that lower an anchor. Thus lower bounds on sizes and ranks at
+fixed selection size transfer to larger keys. We consider every
+clipped profile from the planar list with \(3\le m\le18\) and
+\(0\le A\le\min(f,4)\). The following two enumerations supply
+bounds for them.
+
+\paragraph{Distinct sites and duplicates.}
+For \(7\le h\le12\) take \(h\) distinct sites and double
+\(0\le b\le\min(h,16-h)\) of them. For each pair find lower
+bounds on the five sizes \(|\Sigma_k|\), \(2\le k\le6\), and
+on the three increments \(h_{2k}(\Sigma_k)\), \(2\le k\le4\),
+capped at \((27,47,65,74,65)\) and \((5,7,8)\), respectively.
+Some useful rows are
+\[
+\begin{array}{@{}rrcr@{}}
+\toprule
+ h&b&\text{Five sizes}&\text{Three increments}\\ \midrule
+ 7&5&(21,37,52,61,64)&(5,6,6)\\
+ 8&4&(23,36,46,52,53)&(3,4,5)\\
+ 9&3&(27,47,63,71,65)&(5,6,7)\\
+11&0&(27,47,65,74,65)&(5,7,8)\\
+\bottomrule
+\end{array}
+\]
+In particular the first three rows have equal mass but different
+guarantees for the number of four-sums.
+
+Normalize a frame to \(0,1,11\), then append sites in increasing
+order, excluding progressions and eleven-sums. For support sizes
+four through eight keep only a least list under all ordered changes
+of frame, comparing the sorted sites outside the frame. This
+retains a representative of every final support. Indeed, in a
+least full list a smaller image of a prefix would still be smaller
+when the omitted points were inserted. At each required size
+mark doubles in increasing order, excluding eleven-sums and
+testing the three-sum condition at all doubled centers. Once
+all eight caps hold, descendants need no further test by
+monotonicity. There are 43 pairs \((h,b)\) and \(17{,}108{,}944\)
+markings visited, including the undoubled supports.
+
+\paragraph{Full weights.}
+Use the weighted enumeration with the \(A\) tenfold sites first.
+Measure \(|\Sigma_k|\) for \(1\le k\le10\). Where indicated,
+measure also \(h_j(\Sigma_k)\) for \(1\le k\le5\) and
+\(\max(1,2k-2)\le j\le\min(10,2k+1)\). To specify the finite
+table precisely, the keys measured have \(4\le m\le18,\ h\ge2\)
+and the following properties.
+\begin{enumerate}
+\item For \(A=0\) measure both when \(h\le6\), or \(h=7,\ t\ge2\),
+or \(m\ge17\), or \(m=16,\ e\ge1\), or \(m=15,\ e\ge3\).
+Among the other keys with \(A=0\), measure sizes alone for
+\(h=7\) with \((b\ge4\ \text{or}\ t\ge1)\), and also for
+\(h\le9,\ t\ge2,\ m\ge14\).
+\item For \(A=1,2,3,4\), respectively, measure both if the
+light mass \(m-4A\) is at most \(14,10,5,0\), respectively,
+and at least one of \(A\ge2,\ h\le7,\ m\ge15\) holds.
+\end{enumerate}
+Of 582 keys tested, 559 contribute nonempty lists with
+\(42{,}008{,}285\) normalized completions in all. Use the separate
+minima for each quantity. Empty or unmeasured lists give no
+additional estimate and do not remove keys from the search.
+
+\paragraph{Combining the estimates.}
+A row stores the three arrays \(\gamma_0,\gamma_1,\gamma_2\), with zero entries
+at \(k=0\), and lower bounds \(v_k\) for \(|\Sigma_k|\) at
+\(0\le k\le10\). Start with \(v_0=1,\ v_1=h\), and otherwise
+one for \(k\le m+6A\), zero if unavailable. Take the best bounds
+from all dominated keys in the two enumerations. Descend in degree
+as in \eqref{eq:eleven-diagonal}, including from \(\gamma_1(k+1)\)
+to \(\gamma_2(k)\). For \(\gamma_2(k)\) we can use \(\gamma_0(k)\) of any
+dominated key at clipped mass \(m-1\), fixing one occurrence
+outside the whole smaller subsequence. Use the first inequality
+of \eqref{eq:eleven-diagonal} to improve sizes and then use
+\(|\Sigma_k|=|\Sigma_{m+6A-k}|\) whenever both indices are stored.
+
+At \(n=67\) require \(A=f,\ t-f\le3\) in each slice, and at
+\(n=73\) require \(A\le3,\ f-A\le3\). Group the rows first by
+\((m,e)\) for a coarse table and separately by \((m,f,t,b)\)
+for a fine table. Within each group take componentwise minima
+of the 29 entries and of \(e,t,f,b\). At \(n=67\) this gives 85 coarse
+and 379 fine rows. At \(n=73\) the corresponding numbers are
+86 and 402.
+
+\subsection{Exhaustion of the remaining projections}
+
+Substituting \eqref{eq:eleven-list} and \eqref{eq:eleven-four}
+in the moment formula gives the following upper bounds at each
+clipped length \(n\).
+\[
+\begin{array}{@{}lrrrrrr@{}}
+\toprule
+ & n& F&T&U&E&M_2\\ \midrule
+ L=3&73&6&7&20&12&173\\
+ L=4,\ c\le1&67&4&5&15&9&141\\
+ L=4,\ c\ge2&67&4&7&9&11&137\\
+\bottomrule
+\end{array}
+\]
+For \(L=3\) even \eqref{eq:eleven-spatial} with \(U\le20\)
+suffices. For \(L=4\) enumerate at \(M=141\), requiring
+\(C(q)<137\) whenever the assignment forces \(c\ge2\).
+This is valid because in that case we can choose a necessary
+projection at the smaller bound in the first place.
+
+For each negative word order heights \(z_i\) by decreasing
+clipped mass \(m_i\), with ties in sector order. Extend an
+assigned prefix by \emph{every} row at the next mass. Reject
+if the running totals of \(e,t,f,b\) exceed the global bounds
+for \(E,T,F,U\). In the four-anchor case start with
+\((11,7,4,15)\). When the accumulated \(t\) exceeds five, require
+accumulated \(b\le9\) and \(C(q)<137\). In the fine table the
+three counts \(t,f,b\) are exact and \(f\) counts anchors. Thus
+also test the accumulated differences \(t-f\le3,\ b-f\le11\).
+If the first is at least two, require the second to be at most
+five and \(C(q)<137\). Differences of separate coarse minima
+are never used.
+
+Apply both rank tests to the assigned prefix. For the size test
+take \(0\le k_i\le10\) on this prefix with \(\sum k_i\le11\).
+Require available sizes satisfying \eqref{eq:eleven-size}. If
+the prefix ends at \(l\), the remaining fixed terms can be taken
+from the suffix when
+\[
+ -\sum_{i\le l}k_i z_i\ \in\
+ S_{l+1,\,11-\sum_{i\le l} k_i},\qquad
+ S_{i,j}=\bigcup_{a=0}^{\min(j,m_i)}(a z_i+S_{i+1,j-a}),
+\]
+where \(S_{12,0}=\{0\}\) and \(S_{12,j}=\varnothing\) for \(j>0\).
+Clipped masses suffice for these fixed terms. Their disjointness
+from the varying choices ensures that a successful test rejects
+every extension of the prefix.
+
+The table counts a word at the first test that excludes every
+assignment. Each subsequent test starts the assignments afresh.
+The first test is used only if more than four masses reach seven.
+In generating possible selections one can bound their sizes and
+credits by maxima at each mass. At the point of rejection the
+actual assigned rows must satisfy all the required inequalities.
+Counts are visits, without division by symmetry factors.
+\[
+\begin{array}{@{}lrr@{}}
+\toprule
+ &n=73,\ M=173&n=67,\ M=141\\ \midrule
+\text{Sector leaves}&105{,}683{,}246&161{,}069{,}853\\
+\text{Negative visits}&767{,}073&1{,}259{,}441\\ \midrule
+\text{First four heights, coarse ranks}&248{,}667&185{,}644\\
+\text{Mass at least seven, coarse ranks and sizes}&518{,}406&1{,}051{,}774\\
+\text{Mass at least seven, fine ranks and sizes}&0&21{,}623\\
+\text{Mass at least three, fine ranks and sizes}&0&400\\ \midrule
+\text{Remaining}&0&0\\
+\bottomrule
+\end{array}
+\]
+Thus no pencil required by \eqref{eq:eleven-traces} exists for
+any of the 59 three-anchor histograms or for any of the four cores with \(L=4\). The preceding bounds excluded every
+other value of \(L\). This contradicts the existence of a longest
+avoiding sequence of length at least 91. The construction and
+padding at the start of the section now give
+\[
+                s(C_{11}^3)=91,\qquad \eta(C_{11}^3)=81,
+\]
+as claimed in Theorem~\ref{thm:eleven}.
+
+\clearpage
+\section*{Scope of verification}
+The companion Lean~4 development certifies the lattice points,
+facets, inequivalence tests and prismatic nines in the twelve bounded
+AKW models. Exhaustiveness uses the published classification.
+It also certifies the rational planar calculation on
+\(D\cup\{(2,2)\}\), algebraic estimates for absorption at gain at
+least \(3/2\), the local defect identities and the nine-site instance
+of Lemma~\ref{lem:defabs} assuming the single-exception
+representations. For the odd-modulus construction it proves that a
+zero-sum of the prescribed length on the nine sites must be constant
+when the midpoint heights are units. The padding argument is given
+in Section~\ref{sec:exact}.
+
+The deformation and gain-two stability argument, the chart and
+lifting lemmas, and the compression, projection and rank arguments
+are proved in the text. The finite calculations use separate
+programs. The lattice checks are in \texttt{verify.py}, the rational
+threshold inequalities in \threshcert{}, and the calculations at
+seven in \sevencert{}.
+
+For eleven, \texttt{verify\_exact\_p11\_reductions.py} checks the planar
+classification, multiplicity bounds, large anchor sets and the
+case without anchors. The other two programs use the resulting
+planar list. The spatial tests and the first rank bounds for
+one to four anchors are in \texttt{verify\_exact\_p11\_anchors.py}.
+The support restriction with four anchors, the full multiplicity
+tables and the last two projection enumerations are in
+\texttt{verify\_exact\_p11\_closure.py}. These finite calculations
+at seven and eleven are outside the Lean development.
+
+At eleven all scalar comparisons use integer or rational arithmetic.
+The two programs with native helpers store a plane as a 121-bit
+set, with eleven such sets for space. Evaluation ranks are computed
+modulo eleven. In the native projection counts the clipped length
+is at most 85. Each subset count through degree eleven and each
+partial convolution at degree eleven is at most \(\binom{85}{11}\).
+The scaled coordinates are bounded by \(85\cdot10^6\) in absolute
+value, so the sum of their squares fits in a signed 64-bit integer.
+Products in the comparison \eqref{eq:eleven-cut} use signed 128-bit
+integers. The case without anchors uses arbitrary-precision integers.
 
 \section*{Author Contributions and Use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
+\begingroup
+\hyphenpenalty=10000
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+\par\endgroup
 
+\clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
@@ -2338,7 +3751,7 @@ zero-sum subsequences II}}, Integers \textbf{7} (2007), \#A21,
 
 \bibitem{HanZhang}
 D. Han and H. Zhang,
-\emph{On the Erd\H{o}s--Ginzburg--Ziv problem for \(\Z_n^3\)},
+\emph{The Erd\H{o}s--Ginzburg--Ziv constant of \(\Z_n^3\)},
 \href{https://arxiv.org/abs/2611.25050}{arXiv:2611.25050} (2026).
 
 \bibitem{Harborth}
